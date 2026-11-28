@@ -1,0 +1,28 @@
+{
+ "name": "مملكة أمينة للمذاكرة",
+ "short_name": "مملكة المذاكرة",
+ "description": "صفحة مذاكرة الصف الرابع — تشتغل من غير إنترنت",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ 
+ "background_color": "#fff7ef",
+ "theme_color": "#ff7a59",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "../icons/kingdom-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "../icons/kingdom-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

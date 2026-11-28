@@ -1,0 +1,28 @@
+{
+ "name": "مطبخ أمينة للرياضيات",
+ "short_name": "الرياضيات",
+ "description": "صفحة مذاكرة الصف الرابع — تشتغل من غير إنترنت",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ 
+ "background_color": "#fff8ee",
+ "theme_color": "#f0884a",
+ "lang": "en",
+ "dir": "ltr",
+ "icons": [
+  {
+   "src": "../icons/math-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "../icons/math-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

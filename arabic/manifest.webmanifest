@@ -1,0 +1,28 @@
+{
+ "name": "واحة أمينة للعربي",
+ "short_name": "العربي",
+ "description": "صفحة مذاكرة الصف الرابع — تشتغل من غير إنترنت",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ 
+ "background_color": "#fff8e6",
+ "theme_color": "#c98a12",
+ "lang": "ar",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "../icons/arabic-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "../icons/arabic-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

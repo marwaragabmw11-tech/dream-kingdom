@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = '557eacfefa';
+const VERSION = '8328c12552';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -16,6 +16,7 @@ const FILES = [
 "arabic/aprint.js",
 "arabic/avocab.js",
 "arabic/index.html",
+"arabic/manifest.webmanifest",
 "english/e1.js",
 "english/e2.js",
 "english/e3.js",
@@ -24,11 +25,31 @@ const FILES = [
 "english/elearn.js",
 "english/eshuf.js",
 "english/index.html",
+"english/manifest.webmanifest",
+"icons/arabic-192.png",
+"icons/arabic-512.png",
+"icons/english-192.png",
+"icons/english-512.png",
 "icons/icon-192.png",
 "icons/icon-512.png",
+"icons/ict-192.png",
+"icons/ict-512.png",
+"icons/kingdom-192.png",
+"icons/kingdom-512.png",
+"icons/lessons-192.png",
+"icons/lessons-512.png",
+"icons/math-192.png",
+"icons/math-512.png",
+"icons/religion-192.png",
+"icons/religion-512.png",
+"icons/science-192.png",
+"icons/science-512.png",
+"icons/social-192.png",
+"icons/social-512.png",
 "ict/iengine.js",
 "ict/index.html",
 "ict/lessons.js",
+"ict/manifest.webmanifest",
 "ict/q1.js",
 "ict/q2.js",
 "index.html",
@@ -49,6 +70,7 @@ const FILES = [
 "math/index.html",
 "math/learn.js",
 "math/learn_en.js",
+"math/manifest.webmanifest",
 "math/mprint.js",
 "math/q1.js",
 "math/q2.js",
@@ -60,6 +82,7 @@ const FILES = [
 "math/steps_en.js",
 "math/times.js",
 "religion/index.html",
+"religion/manifest.webmanifest",
 "religion/r1.js",
 "religion/r2.js",
 "religion/r3.js",
@@ -82,7 +105,9 @@ const FILES = [
 "science/lessons/ch8.js",
 "science/lessons/index.html",
 "science/lessons/kit.js",
+"science/lessons/manifest.webmanifest",
 "science/lessons/tools.js",
+"science/manifest.webmanifest",
 "science/sprint.js",
 "shared/offline.js",
 "shared/print.js",
@@ -111,6 +136,7 @@ const FILES = [
 "social/img/w9damietta.webp",
 "social/img/xface.webp",
 "social/index.html",
+"social/manifest.webmanifest",
 "social/s1.js",
 "social/s2.js",
 "social/s3.js",
@@ -124,6 +150,7 @@ const FILES = [
 "study-kingdom/data.js",
 "study-kingdom/game.js",
 "study-kingdom/index.html",
+"study-kingdom/manifest.webmanifest",
 "study-kingdom/words.js"
 ];
 const NET_TIMEOUT = 3500;
