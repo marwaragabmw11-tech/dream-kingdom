@@ -34,6 +34,6 @@
   window.SPRINT = (qs, title, sub) => P().open({
     title, sub, lang: 'ar', dir: 'rtl',
     items: (() => { let last = null; return qs.map(q => { const it = item(q); if (q.sec && q.sec !== last) it.sec = q.sec; last = q.sec || last; return it; }); })(),
-    note: '✍️ في «بم تفسر» ابدئي بـ«لأن»، وفي «دلل» هاتي مثال. نموذج الإجابة فيه الكلمات المهمة 🔑 اللي ماما بتدوّر عليها وهي بتصحح.'
+    note: '✍️ في «بم تفسر» ابدئي بـ«لأن»، وفي «دلّل» اذكري مثالًا. ونموذج الإجابة فيه الكلمات المهمة 🔑 التي تبحث عنها ماما وهي تصحح.'
   });
 })();

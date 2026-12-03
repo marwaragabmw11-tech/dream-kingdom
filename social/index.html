@@ -164,9 +164,9 @@ h3{font-size:19px;margin:4px 0 8px}
 </header>
 <main id="app"></main>
 <nav class="tabs" id="tabs">
-  <button data-v="home"><b>🏠</b>البيت</button>
+  <button data-v="home"><b>🏠</b>الرئيسية</button>
   <button data-v="learn"><b>📚</b>الدروس</button>
-  <button data-v="keys"><b>✍️</b>إزاي أجاوب</button>
+  <button data-v="keys"><b>✍️</b>كيف أجيب؟</button>
   <button data-v="quiz"><b>📝</b>الكويزات</button>
   <button data-v="month"><b>🏆</b>الشهري</button>
 </nav>
@@ -174,11 +174,11 @@ h3{font-size:19px;margin:4px 0 8px}
   <img src="img/explorer.webp" alt="مشمش المستكشف">
   <h2>أهلاً يا أمينة! 🧭</h2>
   <p>أنا <b>مشمش</b> 🐱 تاني! والمرة دي هنسيب المطبخ شوية ونطلع مع بعض رحلة استكشاف في مصر 🎒🗺️.</p>
-  <p>الدراسات مش حفظ وبس، دي <b>حكايات حقيقية</b> عن بلدنا: إزاي أجدادنا عرفوا طريقهم بالنجوم ⭐، وليه المصانع بعيدة عن البيوت 🏭، وإيه معنى ألوان علمنا 🇪🇬.</p>
-  <p>كل درس هتلاقيه بخمس طرق: <b>حكاية</b> 📖، <b>صورة</b> تلعبي فيها 🎨، <b>أهم النقط</b> 📌، <b>حيلة للحفظ</b> ⚡، وسؤال صغير ✋.</p>
-  <p>وفي <b>✍️ إزاي أجاوب</b> هتعرفي «سر» كل نوع سؤال: «بم تفسر» نبدأها بـ«لأن»، و«دلل» نجيب مثال… زي الوصفة بالظبط 📝.</p>
-  <p>ولو مش بتحبي تكتبي كتير؟ تقدري تقولي إجابتك بصوتك 🎤 وبعدين تقارنيها بالإجابة النموذجية. والغلط هنا عادي جداً 🌸 محدش بيشوفه غيرك.</p>
-  <button class="btn big" id="wGo">يلا نبدأ الرحلة! 🚀</button>
+  <p>الدراسات ليست حفظًا فقط، بل <b>حكايات حقيقية</b> عن وطننا: كيف عرف أجدادنا طريقهم بالنجوم ⭐، ولماذا تُبنى المصانع بعيدًا عن البيوت 🏭، وما معنى ألوان علمنا 🇪🇬.</p>
+  <p>ستجدين كل درس بعدة طرق: <b>شرح المدرّسة</b> 👩‍🏫، و<b>حكاية</b> 📖، و<b>صورة</b> تلعبين بها 🎨، و<b>أهم النقاط</b> 📌، و<b>حيلة للحفظ</b> ⚡، وسؤال صغير ✋.</p>
+  <p>وفي <b>✍️ كيف أجيب؟</b> ستعرفين «سرّ» كل نوع من الأسئلة: «بم تفسر» نبدؤها بـ«لأن»، و«دلّل» نذكر فيها مثالًا… تمامًا مثل وصفة الطعام 📝.</p>
+  <p>وإن كنتِ لا تحبين الكتابة الكثيرة، يمكنكِ أن تقولي إجابتكِ بصوتكِ 🎤 ثم تقارنيها بالإجابة النموذجية. والخطأ هنا أمر عادي جدًّا 🌸 ولا يراه أحد غيركِ.</p>
+  <button class="btn big" id="wGo">هيا نبدأ الرحلة! 🚀</button>
 </div></div>
 <script src="sengine.js"></script>
 <script src="spics.js"></script>
@@ -192,6 +192,8 @@ h3{font-size:19px;margin:4px 0 8px}
 <script src="../shared/print.js"></script>
 <script src="../shared/uexam_ar.js"></script>
 <script src="sprint.js"></script>
+<script src="../shared/teach.js"></script>
+<script src="teach.js"></script>
 <script>
 (function(){
 const E = SE, H = E.H, S = E.S, app = document.getElementById('app');
@@ -222,9 +224,9 @@ const V = {};
 const uexamBtn = UEXAM_AR.mount({ V, H, E, go: (...a) => go(...a), back: (...a) => back(...a), app, WEEKS, SUNITS, SMONTH, print: (...a) => SPRINT(...a), brand: 'رحلة أمينة في الدراسات · الصف الرابع · الترم الأول' });
 V.home = () => {
   const n = E.count();
-  app.appendChild(H('div', 'hero', `<img src="img/explorer.webp" alt=""><div><b class="big">أهلاً يا مستكشفة أمينة! 🎒</b><p>معاكي <b>${n}</b> نجمة ⭐ ${n ? '— كمّلي، مشمش فخور بيكي!' : '— يلا نجمع أول نجمة!'}</p><p style="font-size:15px;opacity:.95">النهارده هنستكشف إيه؟ 🗺️</p></div>`));
+  app.appendChild(H('div', 'hero', `<img src="img/explorer.webp" alt=""><div><b class="big">أهلاً يا مستكشفة أمينة! 🎒</b><p>معكِ <b>${n}</b> نجمة ⭐ ${n ? '— واصلي، مشمش فخور بكِ!' : '— هيا نجمع أول نجمة!'}</p><p style="font-size:15px;opacity:.95">ماذا سنستكشف اليوم؟ 🗺️</p></div>`));
   const t = H('div', 'tiles');
-  [['learn', '📚', 'الدروس', '14 درس بحكاية وصورة وحيلة'], ['keys', '✍️', 'إزاي أجاوب', 'سر كل نوع سؤال'], ['quiz', '📝', 'كويزات الأسبوع', '14 أسبوع × 3 نماذج'], ['month', '🏆', 'التدريب الشهري', '3 تدريبات']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
+  [['learn', '📚', 'الدروس', '14 درسًا بشرح وحكاية وصورة وحيلة'], ['keys', '✍️', 'كيف أجيب؟', 'سرّ كل نوع من الأسئلة'], ['quiz', '📝', 'كويزات الأسبوع', '14 أسبوع × 3 نماذج'], ['month', '🏆', 'التدريب الشهري', '3 تدريبات']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
   app.appendChild(t);
   app.appendChild(H('div', 'section', `<h3>🧭 خطة كل أسبوع</h3><ul><li>اقري <b>حكاية</b> الدرس وشوفي <b>الصورة</b> والعبي فيها.</li><li>بصّي على <b>أهم النقط</b> و<b>الحيلة</b>، وحلّي السؤال الصغير ✋.</li><li>روحي <b>📝 كويز الأسبوع</b> وحلّي نموذج (أ).</li><li>في أسئلة «بم تفسر» و«دلل»: اكتبي أو قولي إجابتك، وبعدين قارنيها بالنموذج 👀.</li><li>بعد يومين نموذج (ب)، وبعدها (ج) 🌟</li></ul>`));
 };
@@ -239,7 +241,7 @@ V.learn = () => {
   });
   app.appendChild(g);
 };
-const WAYS = [['story', '📖 حكاية'], ['pic', '🎨 صورة'], ['points', '📌 أهم النقط'], ['trick', '⚡ حيلة للحفظ'], ['try', '✋ جربي']];
+const WAYS = [['teach', '👩‍🏫 الشرح'], ['story', '📖 حكاية'], ['pic', '🎨 صورة'], ['points', '📌 أهم النقاط'], ['trick', '⚡ حيلة للحفظ'], ['try', '✋ جرّبي']];
 V.unit = (id) => {
   const u = SUNITS.find(x => x.id === id), ui = SUNITS.indexOf(u);
   back('كل الوحدات', () => go('learn'));
@@ -250,15 +252,16 @@ V.unit = (id) => {
     const ways = H('div', 'ways'), body = H('div', 'wbody');
     const show = k => {
       [...ways.children].forEach(b => b.classList.toggle('on', b.dataset.k === k)); body.innerHTML = '';
+      if (k === 'teach') { const T = (window.SOC_TEACH || {})[u.id + 'l' + (li + 1)]; if (T) body.appendChild(TEACH.render(T)); }
       if (k === 'story') body.appendChild(H('div', '', l.story));
       if (k === 'pic') { const p = SPICS[l.pic] ? SPICS[l.pic]() : ''; if (typeof p === 'string') body.innerHTML = p; else body.appendChild(p); }
       if (k === 'points') body.appendChild(H('ul', '', l.points.map(p => `<li>${p}</li>`).join('')));
       if (k === 'trick') body.appendChild(H('div', 'trick', l.trick));
-      if (k === 'try') { body.appendChild(H('div', 'mini', 'سؤال صغير مني (مش من الكتاب) علشان تتأكدي إنك فهمتي:')); body.appendChild(E.card(l.try, 'l:' + u.id + ':' + li, '✋')); }
-      if (k !== 'try' && k !== 'pic') { const sp = H('button', 'btn ghost sm', '🔊 اسمعي'); sp.style.marginTop = '8px'; sp.onclick = () => E.speak(body.textContent); body.appendChild(sp); }
+      if (k === 'try') { body.appendChild(H('div', 'mini', 'سؤال صغير مني (ليس من الكتاب) لتتأكدي أنكِ فهمتِ:')); body.appendChild(E.card(l.try, 'l:' + u.id + ':' + li, '✋')); }
+      if (k !== 'try' && k !== 'pic' && k !== 'teach') { const sp = H('button', 'btn ghost sm', '🔊 استمعي'); sp.style.marginTop = '8px'; sp.onclick = () => E.speak(body.textContent); body.appendChild(sp); }
     };
     WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
-    c.append(hd, ways, body); app.appendChild(c); show('story');
+    c.append(hd, ways, body); app.appendChild(c); show((window.SOC_TEACH || {})[u.id + 'l' + (li + 1)] ? 'teach' : 'story');
   });
   const s = H('div', 'section', '<h3>📝 كويزات الوحدة دي</h3>');
   s.appendChild(uexamBtn(id));
@@ -266,14 +269,14 @@ V.unit = (id) => {
   app.appendChild(s);
 };
 V.keys = () => {
-  app.appendChild(H('h2', '', '✍️ إزاي أجاوب صح؟'));
-  app.appendChild(H('div', 'say', 'كل نوع سؤال له «مفتاح» 🔑 لو بدأتي بيه الإجابة بتبقى مظبوطة ومنظمة، والمدرّسة بتحب كده!'));
+  app.appendChild(H('h2', '', '✍️ كيف أجيب إجابة صحيحة؟'));
+  app.appendChild(H('div', 'say', 'لكل نوع من الأسئلة «مفتاح» 🔑؛ إذا بدأتِ به صارت إجابتكِ صحيحة ومنظمة، والمعلمة تحب ذلك!'));
   SKEYS.forEach(([t, how, ex]) => app.appendChild(H('div', 'keycard', `<h3>${t}</h3><div>${how}</div><div class="ex">مثال: ${ex}</div>`)));
-  app.appendChild(H('div', 'section', '<h3>🌟 نصايح مشمش</h3><ul><li>اقري السؤال مرتين وحطي خط تحت الكلمة المهمة (تفسر؟ دلل؟ قارن؟).</li><li>اكتبي جملة كاملة مش كلمة واحدة.</li><li>استخدمي كلمات الكتاب المهمة (هتلاقيها ملوّنة 🔑 بعد ما تقارني إجابتك).</li><li>«لا يعد» و«غير» في الاختيار = دوّري على الحاجة الغلط! ⚠️</li></ul>'));
+  app.appendChild(H('div', 'section', '<h3>🌟 نصائح مشمش</h3><ul><li>اقرئي السؤال مرتين، وضعي خطًّا تحت الكلمة المهمة (تفسر؟ دلّل؟ قارن؟).</li><li>اكتبي جملة كاملة، لا كلمة واحدة.</li><li>استخدمي كلمات الكتاب المهمة (ستجدينها ملوّنة 🔑 بعد أن تقارني إجابتكِ).</li><li>«لا يُعدّ» و«غير» في سؤال الاختيار تعني: ابحثي عن الإجابة الخطأ! ⚠️</li></ul>'));
 };
 V.quiz = () => {
   app.appendChild(H('h2', '', '📝 كويزات الأسبوع'));
-  app.appendChild(H('div', 'mini', 'كل كويز فيه 3 نماذج (أ، ب، ج) زي كتاب الأداءات بالظبط. ابدئي بنموذج (أ) 🌟'));
+  app.appendChild(H('div', 'mini', 'في كل اختبار ثلاثة نماذج (أ، ب، ج) مثل كتاب الأداءات تمامًا. ابدئي بالنموذج (أ) 🌟'));
   const ux = H('div', 'section', '<h3>📝 امتحان الوحدة كامل (للحل أو الطباعة)</h3>'); const uxl = H('div', 'list'); SUNITS.forEach(u => uxl.appendChild(uexamBtn(u.id))); ux.appendChild(uxl); app.appendChild(ux);
   const L = H('div', 'list');
   WEEKS.forEach((w, i) => { const tq = totalQ(w), got = E.count('w:' + w.id + ':');
@@ -296,7 +299,7 @@ V.week = (id, model) => {
   w.models[model].forEach((q, i) => app.appendChild(E.card(q, `w:${w.id}:${model}:${i}`, i + 1)));
   const nx = ks[ks.indexOf(model) + 1], end = H('div', 'section', `<h3>🎉 خلصتي نموذج (${model})؟</h3>`);
   if (nx) { const b = H('button', 'btn', `نموذج (${nx}) ←`); b.onclick = () => go('week', id, nx); end.appendChild(b); }
-  else { const i = WEEKS.indexOf(w); if (WEEKS[i + 1]) { const b = H('button', 'btn', 'الأسبوع اللي بعده ←'); b.onclick = () => go('week', WEEKS[i + 1].id); end.appendChild(b); } }
+  else { const i = WEEKS.indexOf(w); if (WEEKS[i + 1]) { const b = H('button', 'btn', 'الأسبوع التالي ←'); b.onclick = () => go('week', WEEKS[i + 1].id); end.appendChild(b); } }
   app.appendChild(end);
 };
 V.month = (id) => {
@@ -304,7 +307,7 @@ V.month = (id) => {
     const mo = SMONTH.find(x => x.id === id);
     back('التدريبات الشهرية', () => go('month'));
     app.appendChild(H('h2', '', '🏆 ' + mo.title));
-    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في كتاب الأداءات. خدي وقتك، مش لازم تخلّصيه مرة واحدة 🌸`));
+    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في كتاب الأداءات. خذي وقتكِ، فلا يلزم أن تنهيه مرة واحدة 🌸`));
     const pr = H('div', 'printb'), p1 = H('button', 'btn ghost', '🖨️ اطبعي التدريب ده'); p1.onclick = () => SPRINT(mo.qs, mo.title, `${mo.sub} · كتاب الأداءات ص ${mo.page}`); pr.appendChild(p1); app.appendChild(pr);
     mo.qs.forEach((q, i) => app.appendChild(E.card(q, `m:${mo.id}:${i}`, i + 1)));
     return;
@@ -315,7 +318,7 @@ V.month = (id) => {
     const b = H('button', 'item', `<b>🏆</b><div><span>${mo.title}</span><small>${mo.sub} — ص ${mo.page} — ${mo.qs.length} سؤال</small><div class="prog"><i style="width:${got / mo.qs.length * 100}%"></i></div></div><span class="pill">${got}/${mo.qs.length} ⭐</span>`);
     b.onclick = () => go('month', mo.id); L.appendChild(b); });
   app.appendChild(L);
-  app.appendChild(H('div', 'say', '💡 حلّي التدريب الشهري بعد ما تخلّصي كويزات الوحدة بتاعته.'));
+  app.appendChild(H('div', 'say', '💡 حلّي التدريب الشهري بعد أن تنهي اختبارات وحدته.'));
 };
 go('home');
 })();

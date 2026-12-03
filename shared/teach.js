@@ -17,6 +17,7 @@
      { type:'match', pairs:[['…','…'], …] }                               توصيل
      { type:'flip',  cards:[['وش','ضهر'], …] }                            بطاقات تتقلب
      { type:'pick',  q, o:[…], a, why }                                   سؤال سريع جوه البطاقة
+   جمل الامتحان العربية: <div class="examline ar"><span class="q">السؤال</span>الإجابة</div> (TEACH.A(سؤال، إجابة) بتعملها)
    الكلمات الإنجليزي جوه النص: <i class="en">word</i> → بتتقري بصوت إنجليزي لما تتلمس، وقراءة البطاقة بتقرا كل لغة بصوتها.
    opts: { onDone(stars), dir:'rtl', lang:'ar' }
    ===================================================================== */
@@ -55,6 +56,9 @@
   .tch .flow em{font-style:normal;font-size:20px;color:var(--c)}
   .tch .examline{direction:ltr;text-align:left;background:#fffbe6;border:2px dashed #e9c46a;border-radius:14px;padding:8px 12px;font-weight:700;margin:6px 0;color:#1f2a60}
   body.dark .tch .examline,html.dark .tch .examline{background:#2f2a1a;color:#ffe9a8}
+  .tch .examline.ar{direction:rtl;text-align:right;font-weight:600;line-height:1.9}
+  .tch .examline.ar b{color:#b45309}
+  .tch .examline .q{display:block;font-size:14px;color:#777;font-weight:700}
   .tch .nav{display:flex;gap:8px;margin-top:12px}
   .tch .nav button{flex:1;border:0;border-radius:14px;padding:11px;font-size:17px;font-weight:800;cursor:pointer}
   .tch .nav .nx{background:var(--c);color:#fff}.tch .nav .pv{background:#0000000f}
@@ -99,7 +103,7 @@
     const parts = [];
     const walk = n => { n.childNodes.forEach(c => {
       if (c.nodeType === 3) { const t = c.textContent.replace(/\s+/g, ' ').trim(); if (t) parts.push(['ar', t]); }
-      else if (c.nodeType === 1 && !c.matches('button,.nav,.tbar,.chips,.bins,.flips,.seq,.opts')) { if (c.matches('i.en,.examline,[dir=ltr]')) parts.push(['en', c.textContent.trim()]); else walk(c); }
+      else if (c.nodeType === 1 && !c.matches('button,.nav,.tbar,.chips,.bins,.flips,.seq,.opts')) { if (c.matches('i.en,.examline:not(.ar),[dir=ltr]')) parts.push(['en', c.textContent.trim()]); else walk(c); }
     }); };
     walk(node);
     const merged = []; parts.forEach(p => { const l = merged[merged.length - 1]; if (l && l[0] === p[0]) l[1] += ' ' + p[1]; else merged.push(p.slice()); });
@@ -205,5 +209,6 @@
     show(0);
     return root;
   }
-  window.TEACH = { render, speakNode, sayEn };
+  const A = (q, a) => `<div class="examline ar">${q ? `<span class="q">${q}</span>` : ''}${a}</div>`;
+  window.TEACH = { render, speakNode, sayEn, A };
 })();
