@@ -311,6 +311,8 @@ header h1 .face{width:42px;height:42px;border-radius:50%;object-fit:cover;border
 <script src="engine.js"></script>
 <script src="learn.js"></script>
 <script src="learn_en.js"></script>
+<script src="../shared/teach.js"></script>
+<script src="teach.js"></script>
 <script src="times.js"></script>
 <script src="q1.js"></script>
 <script src="q2.js"></script>
@@ -423,7 +425,7 @@ V.home = () => {
   const sec = H('div', 'section');
   sec.appendChild(H('h3', '', '🧭 How do I study here?'));
   sec.appendChild(biBlock(
-    `<ol><li>Open the lesson from <b>📚 Learn</b>, read the story and look at the picture.</li><li>Try the trick ⚡ and solve one ✋ question.</li><li>Go to the <b>📝 quiz</b> for the same week and solve Model A.</li><li>If you make a mistake, tap 👣 and look at the steps, then try again.</li><li>Want to practise writing? 🖨️ print the quiz and solve it on paper, then check with Mum.</li><li>At the end of the month, try the <b>🏆 monthly exam</b>.</li></ol>`,
+    `<ol><li>Open the lesson from <b>📚 Learn</b> and start with <b>👩‍🏫 Teacher</b>: card by card, with a solved exam example.</li><li>Try the trick ⚡ and solve one ✋ question.</li><li>Go to the <b>📝 quiz</b> for the same week and solve Model A.</li><li>If you make a mistake, tap 👣 and look at the steps, then try again.</li><li>Want to practise writing? 🖨️ print the quiz and solve it on paper, then check with Mum.</li><li>At the end of the month, try the <b>🏆 monthly exam</b>.</li></ol>`,
     `<ol><li>افتحي الدرس من <b>📚 Learn</b> واقري الحكاية وشوفي الصورة.</li><li>جربي الحيلة ⚡ وحلّي سؤال ✋ واحد بس.</li><li>روحي <b>📝 الكويز</b> بتاع نفس الأسبوع وحلّي Model A.</li><li>لو غلطتي اضغطي 👣 وشوفي الخطوات وجربي تاني.</li><li>عايزة تتمرني على الكتابة؟ 🖨️ اطبعي الكويز وحلّيه على الورق وصححيه مع ماما.</li><li>آخر الشهر جربي <b>🏆 امتحان الشهر</b>.</li></ol>`));
   app.appendChild(sec);
 };
@@ -440,7 +442,7 @@ V.learn = () => {
   app.appendChild(g);
 };
 
-const WAYS = [['story', '🍳 Story'], ['pic', '🎨 Picture'], ['steps', '🪜 Steps'], ['trick', '⚡ Trick'], ['try', '✋ Try it']];
+const WAYS = [['teach', '👩‍🏫 Teacher'], ['story', '🍳 Story'], ['pic', '🎨 Picture'], ['steps', '🪜 Steps'], ['trick', '⚡ Trick'], ['try', '✋ Try it']];
 V.unit = (id) => {
   const u = UNITS.find(x => x.id === id), ui = UNITS.indexOf(u);
   back('All units', () => go('learn'));
@@ -455,6 +457,7 @@ V.unit = (id) => {
       [...ways.children].forEach(b => b.classList.toggle('on', b.dataset.k === k)); body.innerHTML = '';
       const ol = a => '<ol>' + a.map(s => `<li>${s}</li>`).join('') + '</ol>';
       let blk = null;
+      if (k === 'teach') { const T = (window.MATH_TEACH || {})[u.id + 'l' + (li + 1)]; if (T) body.appendChild(TEACH.render(T)); return; }
       if (k === 'story') blk = biBlock(en.story, l.story);
       if (k === 'pic') blk = biBlock(en.pic || l.pic, l.pic);
       if (k === 'steps') blk = biBlock(en.steps ? ol(en.steps) : null, ol(l.steps));
@@ -464,7 +467,7 @@ V.unit = (id) => {
       if (k !== 'try') { const sp = H('button', 'btn ghost sm', '🔊 Listen'); sp.style.marginTop = '8px'; sp.onclick = () => { const t = body.firstChild.firstChild; E.speak(t.textContent, t.dir === 'rtl' ? 'ar-EG' : 'en-US'); }; body.appendChild(sp); }
     };
     WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
-    c.append(hd, ways, body); app.appendChild(c); show('story');
+    c.append(hd, ways, body); app.appendChild(c); show((window.MATH_TEACH || {})[u.id + 'l' + (li + 1)] ? 'teach' : 'story');
   });
   const qs = WEEKS.filter(w => w.unit.id === id);
   if (qs.length) {
