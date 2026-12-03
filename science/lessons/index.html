@@ -57,6 +57,7 @@ select.cb{appearance:none;text-align:center}
 .dots{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:thin}
 .dot{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:600 14px var(--f);cursor:pointer;min-height:36px}
 .dot.cur{background:var(--nile);border-color:var(--nile);color:#fff}
+#teach{margin-top:14px}#teach .tbtn{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#7b5cd6;color:#fff;cursor:pointer;margin-bottom:10px}#teach .tbtn small{opacity:.85;font-size:13px}
 #act{background:var(--card);border-radius:20px;padding:16px clamp(14px,3vw,24px);margin-top:12px;border:2px solid var(--line)}
 #act:empty{display:none}
 #act h2{margin:0 0 6px;font-size:22px;line-height:1.2}
@@ -263,6 +264,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(3vw,10px) 30px;color:var(--m
   </div>
   <nav class="dots" id="dots" aria-label="Scenes"></nav>
   <section id="act" aria-live="polite"></section>
+  <section id="teach" dir="rtl" lang="ar"></section>
 </main>
 <footer>Keys: ← → change scene · Space play/pause · C captions · A Arabic. Built from the Science Primary 4 book (Term 1), pages 6–103. All drawings are original.</footer>
 <script src="art.js"></script>
@@ -277,6 +279,21 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(3vw,10px) 30px;color:var(--m
 <script src="ch7.js"></script>
 <script src="ch8.js"></script>
 <script src="tools.js"></script>
+<script src="../../shared/teach.js"></script>
+<script src="teach.js"></script>
+<script>
+/* 👩‍🏫 شرح المدرّسة تحت كل درس متحرك (من teach.js) */
+window.renderTeach = function (l) {
+  const box = document.getElementById('teach'); if (!box) return; box.innerHTML = '';
+  const T = (window.SCI_TEACH || {})[l.id]; if (!T || !window.TEACH) return;
+  let open = true; try { open = localStorage.getItem('sci-teach-open') !== '0'; } catch (e) {}
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn';
+  const body = document.createElement('div');
+  const draw = () => { b.innerHTML = (open ? '▾' : '◂') + ' 👩‍🏫 شرح المدرّسة + إجابات الامتحان <small>(بعد مشاهدة الدرس)</small>'; body.innerHTML = ''; if (open) body.appendChild(TEACH.render(T)); };
+  b.onclick = () => { open = !open; try { localStorage.setItem('sci-teach-open', open ? '1' : '0'); } catch (e) {} draw(); };
+  box.append(b, body); draw();
+};
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -360,7 +377,7 @@ function renderLessons(){const C=les.ch;$('#htitle').firstChild.textContent=C.n=
 $('#chaps').innerHTML=CH.map(x=>`<button class="chap${x===C?' cur':''}" type="button" data-n="${x.n}" style="background:${x.color};color:${x.color}"><span style="color:#fff">${x.n===9?'Toolbox':'Ch '+x.n}</span></button>`).join('');
 $('#chaps').querySelectorAll('.chap').forEach(b=>b.onclick=()=>{const x=CH.find(y=>y.n===+b.dataset.n);if(x)openLesson(x.lessons[0].id,true)});const cc=$('#chaps .cur');if(cc)cc.scrollIntoView({block:'nearest',inline:'center'});
 $('#lessons').innerHTML=C.lessons.map(l=>`<button class="les${l.id===les.id?' cur':''}" type="button" data-id="${l.id}"><b>${/E$/.test(l.id)?'Enrichment':/^T/.test(l.id)?'Toolbox':'Lesson '+l.id}</b><span>${l.title.replace('Enrichment: ','')}</span><i></i></button>`).join('');
-$('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.id,true));updStars();const c=$('#lessons .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});updStars()}
+$('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.id,true));if(window.renderTeach)renderTeach(les);updStars();const c=$('#lessons .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});updStars()}
 function render(){const sc=les.scenes[cur];$('#scene').innerHTML=`<svg viewBox="0 0 800 450" role="img" aria-label="${sc.t}">${sc.svg()}</svg>`;setStep(0);cap(sc.L[0]);
 const a=$('#act');a.innerHTML='';if(sc.act)sc.act(a,K);if(sc.enter)sc.enter(K);
 $('#dots').innerHTML=les.scenes.map((s,i)=>`<button class="dot${i===cur?' cur':''}" type="button" data-i="${i}">${i+1}. ${s.t}</button>`).join('');
