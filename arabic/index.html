@@ -192,6 +192,7 @@ h3{font-size:19px;margin:4px 0 8px}
 <script src="a2.js"></script>
 <script src="a3.js"></script>
 <script src="a_rev.js"></script>
+<script src="a_book.js"></script>
 <script src="../shared/print.js"></script>
 <script src="../shared/uexam_ar.js"></script>
 <script src="aprint.js"></script>
@@ -311,18 +312,22 @@ V.month = (id) => {
     const mo = SMONTH.find(x => x.id === id);
     back('المراجعات', () => go('month'));
     app.appendChild(H('h2', '', '🏆 ' + mo.title));
-    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في كتاب الأداءات. خذي وقتكِ، فلا يلزم أن تنهيه مرة واحدة 🌸`));
-    const pr = H('div', 'printb'), p1 = H('button', 'btn ghost', '🖨️ اطبعي هذا التدريب'); p1.onclick = () => SPRINT(mo.qs, mo.title, `${mo.sub} · كتاب الأداءات ص ${mo.page}`); pr.appendChild(p1); app.appendChild(pr);
+    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في ${mo.book || 'كتاب الأداءات'}. خذي وقتكِ، فلا يلزم أن تنهيه مرة واحدة 🌸`));
+    const pr = H('div', 'printb'), p1 = H('button', 'btn ghost', '🖨️ اطبعي هذا التدريب'); p1.onclick = () => SPRINT(mo.qs, mo.title, `${mo.sub} · ${mo.book || 'كتاب الأداءات'} ص ${mo.page}`); pr.appendChild(p1); app.appendChild(pr);
     mo.qs.forEach((q, i) => app.appendChild(E.card(q, `m:${mo.id}:${i}`, i + 1)));
     return;
   }
   app.appendChild(H('h2', '', '🏆 المراجعات'));
-  const L = H('div', 'list');
-  SMONTH.forEach(mo => { const got = E.count('m:' + mo.id + ':');
-    const b = H('button', 'item', `<b>🏆</b><div><span>${mo.title}</span><small>${mo.sub} — ص ${mo.page} — ${mo.qs.length} سؤال</small><div class="prog"><i style="width:${got / mo.qs.length * 100}%"></i></div></div><span class="pill">${got}/${mo.qs.length} ⭐</span>`);
-    b.onclick = () => go('month', mo.id); L.appendChild(b); });
-  app.appendChild(L);
-  app.appendChild(H('div', 'say', '💡 حلّي مراجعة الوحدة بعد ما تخلّصي كويزاتها، والمراجعة العامة قبل الامتحان.'));
+  const item = mo => { const got = E.count('m:' + mo.id + ':');
+    const b = H('button', 'item', `<b>${mo.book ? (mo.id.startsWith('bku') ? '📗' : '✅') : '🏆'}</b><div><span>${mo.title}</span><small>${mo.sub} — ص ${mo.page} — ${mo.qs.length} سؤال</small><div class="prog"><i style="width:${got / mo.qs.length * 100}%"></i></div></div><span class="pill">${got}/${mo.qs.length} ⭐</span>`);
+    b.onclick = () => go('month', mo.id); return b; };
+  const L = H('div', 'list'); SMONTH.filter(mo => !mo.book).forEach(mo => L.appendChild(item(mo)));
+  app.appendChild(H('h3', '', '📘 مراجعات كتاب الأداءات')); app.appendChild(L);
+  const BK = SMONTH.filter(mo => mo.book);
+  if (BK.length) { app.appendChild(H('h3', '', '📗 تقييمات كتاب الطالب (المدرسة)'));
+    app.appendChild(H('div', 'mini', '«قيّمي نفسكِ» بعد كل درس، و«تقييم الوحدة» في آخرها: فيها استماع 🎧 وتعبير وقراءة وقواعد وإملاء وخط.'));
+    const L2 = H('div', 'list'); BK.forEach(mo => L2.appendChild(item(mo))); app.appendChild(L2); }
+  app.appendChild(H('div', 'say', '💡 حلّي «قيّمي نفسكِ» بعد كل درس، ومراجعة الوحدة وتقييمها بعد أن تُنهي أنشطتها، والمراجعة العامة قبل الامتحان.'));
 };
 go('home');
 })();

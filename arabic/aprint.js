@@ -30,6 +30,7 @@
         h += p.lines(nLines(q.model));
         key = (q.model || '') + (q.keys && q.keys.length ? `<br><small>🔑 الكلمات المهمة: ${q.keys.map(esc).join('، ')}</small>` : '');
     }
+    if (q.listen && window.APAS && APAS[q.listen]) { h = `<div class="pwRow">🎧 (تقرأ ماما النص من نموذج الإجابة أولًا)</div>` + h; key = `<small>🎧 النص: ${APAS[q.listen]}</small><br>` + key; }
     return { html: h, key, work: 0 };
   }
   window.SPRINT = (qs, title, sub) => P().open({

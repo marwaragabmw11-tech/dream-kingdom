@@ -155,6 +155,7 @@ E.card = (q, key, num) => {
   c.appendChild(head);
   c.appendChild(H('div', 'qtext', q.q));
   if (q.p && window.APAS && APAS[q.p]) { const d = H('details', 'passage', `<summary>📖 الفقرة</summary><div>${APAS[q.p]}</div>`); c.appendChild(d); }
+  if (q.listen && window.APAS && APAS[q.listen]) { const lb = H('button', 'btn ghost sm', '🎧 استمعي إلى النص'); lb.style.margin = '4px 0'; lb.onclick = () => E.speak(APAS[q.listen].replace(/<[^>]+>/g, ' ')); c.appendChild(lb); }
   if (q.fig) c.appendChild(H('div', 'figw', E.fig(q.fig)));
   if (q.img) { const im = H('img', 'qimg'); im.src = q.img; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); }
   const body = H('div', 'qbody'); c.appendChild(body);
