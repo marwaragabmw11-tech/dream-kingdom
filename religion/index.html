@@ -169,25 +169,27 @@ h3{font-size:19px;margin:4px 0 8px}
 </header>
 <main id="app"></main>
 <nav class="tabs" id="tabs">
-  <button data-v="home"><b>🏠</b>البيت</button>
+  <button data-v="home"><b>🏠</b>الرئيسية</button>
   <button data-v="learn"><b>📚</b>الدروس</button>
-  <button data-v="keys"><b>✍️</b>إزاي أجاوب</button>
+  <button data-v="keys"><b>✍️</b>كيف أجيب؟</button>
   <button data-v="quiz"><b>📝</b>الأنشطة</button>
   <button data-v="month"><b>🏆</b>المراجعات</button>
 </nav>
 <div id="welcome" class="hide"><div class="wbox">
   <div style="font-size:64px">🐱🕌</div>
   <h2>السلام عليكم يا أمينة! 🌙</h2>
-  <p>أنا <b>مشمش</b> 🐱، والمرة دي هنتعلم مع بعض <b>التربية الإسلامية</b> 🤲.</p>
-  <p>هنا كل دروس كتابك في الـ3 وحدات: <b>الدين والكرم</b> 🤲، <b>الأخوة في الدين</b> 🤝، <b>الدين وقبول الآخر</b> 🕊️.</p>
-  <p>كل درس فيه <b>حكاية</b> و<b>معاني الكلمات</b> و<b>أهم النقط</b> و<b>حيلة للحفظ</b> وسؤال صغير. ودروس السور فيها تبويب <b>📖 الحفظ</b> تسمّعي فيه لنفسك آية آية.</p>
-  <p>وفي <b>📝 الأنشطة</b> هتلاقي «الأنشطة والتدريبات» من كتابك، وفي <b>🏆 المراجعات</b> مراجعة كل وحدة والتقييمات العامة.</p>
-  <p>الغلط هنا عادي جدًا 🌸 محدش بيشوفه غيرك.</p>
-  <button class="btn big" id="wGo">بسم الله، يلا نبدأ! 🚀</button>
+  <p>أنا <b>مشمش</b> 🐱، وسنتعلم معًا هذه المرة <b>التربية الإسلامية</b> 🤲.</p>
+  <p>ستجدين هنا كل دروس كتابكِ في وحداته الثلاث: <b>الدين والكرم</b> 🤲، <b>الأخوة في الدين</b> 🤝، <b>الدين وقبول الآخر</b> 🕊️.</p>
+  <p>في كل درس <b>👩‍🏫 شرح المدرّسة</b> و<b>حكاية</b> و<b>معاني الكلمات</b> و<b>أهم النقاط</b> و<b>حيلة للحفظ</b> وسؤال صغير. وفي دروس السور تبويب <b>🕋 الحفظ</b> تُسمّعين فيه لنفسكِ آيةً آيةً.</p>
+  <p>وفي <b>📝 الأنشطة</b> ستجدين «الأنشطة والتدريبات» من كتابكِ، وفي <b>🏆 المراجعات</b> مراجعة كل وحدة والتقييمات العامة.</p>
+  <p>الخطأ هنا أمر عادي جدًّا 🌸، ولا يراه أحد غيركِ.</p>
+  <button class="btn big" id="wGo">بسم الله، هيا نبدأ! 🚀</button>
 </div></div>
 <script src="rengine.js"></script>
 <script src="rquran.js"></script>
 <script src="rlearn.js"></script>
+<script src="../shared/teach.js"></script>
+<script src="teach.js"></script>
 <script src="r1.js"></script>
 <script src="r2.js"></script>
 <script src="r3.js"></script>
@@ -227,11 +229,11 @@ const uexamBtn = UEXAM_AR.mount({ V, H, E, go: (...a) => go(...a), back: (...a) 
 const ML = k => k === 'الأنشطة' ? 'الأنشطة والتدريبات' : k;
 V.home = () => {
   const n = E.count();
-  app.appendChild(H('div', 'hero', `<div style="font-size:64px;line-height:1">🕌🌙</div><div><b class="big">السلام عليكم يا أمينة! 🌙</b><p>معاكي <b>${n}</b> نجمة ⭐ ${n ? '— كمّلي، مشمش فخور بيكي!' : '— يلا نجمع أول نجمة!'}</p><p style="font-size:15px;opacity:.95">النهارده هنتعلم إيه في الدين؟ ✨</p></div>`));
+  app.appendChild(H('div', 'hero', `<div style="font-size:64px;line-height:1">🕌🌙</div><div><b class="big">السلام عليكم يا أمينة! 🌙</b><p>معكِ <b>${n}</b> نجمة ⭐ ${n ? '— واصلي، مشمش فخور بكِ!' : '— هيا نجمع أول نجمة!'}</p><p style="font-size:15px;opacity:.95">ماذا سنتعلم اليوم في التربية الإسلامية؟ ✨</p></div>`));
   const t = H('div', 'tiles');
-  [['learn', '📚', 'الدروس', '21 درس + حفظ 3 سور'], ['keys', '✍️', 'إزاي أجاوب', 'سر كل نوع سؤال'], ['quiz', '📝', 'الأنشطة', 'أنشطة وتدريبات كل درس'], ['month', '🏆', 'المراجعات', 'الوحدات + التقييمات العامة']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
+  [['learn', '📚', 'الدروس', '21 درسًا: شرح المدرّسة + حفظ 3 سور'], ['keys', '✍️', 'كيف أجيب؟', 'سرّ كل نوع من الأسئلة'], ['quiz', '📝', 'الأنشطة', 'أنشطة وتدريبات كل درس'], ['month', '🏆', 'المراجعات', 'الوحدات + التقييمات العامة']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
   app.appendChild(t);
-  app.appendChild(H('div', 'section', `<h3>🧭 خطة كل أسبوع</h3><ul><li>اقري <b>حكاية</b> الدرس و<b>معاني الكلمات</b> 📒.</li><li>في دروس السور افتحي <b>📖 الحفظ</b> وسمّعي لنفسك آية آية، وراجعي دايمًا من المصحف أو مع المعلمة 🤍.</li><li>بصّي على <b>أهم النقط</b> و<b>الحيلة</b>، وحلّي السؤال الصغير ✋.</li><li>روحي <b>📝 الأنشطة</b> وحلّي أنشطة الدرس.</li><li>في آخر كل وحدة حلّي <b>مراجعة الوحدة</b> 🏆.</li></ul>`));
+  app.appendChild(H('div', 'section', `<h3>🧭 خطة كل أسبوع</h3><ul><li>ابدئي بـ<b>👩‍🏫 الشرح</b>: بطاقة بعد بطاقة، وحلّي الأنشطة والأسئلة في آخره.</li><li>في دروس السور افتحي <b>🕋 الحفظ</b> وسمّعي لنفسكِ آيةً آيةً، وراجعي دائمًا من المصحف أو مع المعلمة 🤍.</li><li>اقرئي <b>معاني الكلمات</b> 📒 و<b>الحيلة</b> ⚡.</li><li>اذهبي إلى <b>📝 الأنشطة</b> وحلّي أنشطة الدرس.</li><li>في آخر كل وحدة حلّي <b>مراجعة الوحدة</b> 🏆.</li></ul>`));
 };
 V.learn = () => {
   app.appendChild(H('h2', '', '📚 الدروس — اختاري وحدة'));
@@ -244,7 +246,7 @@ V.learn = () => {
   });
   app.appendChild(g);
 };
-const WAYS = [['story', '📖 حكاية'], ['hifz', '🕋 الحفظ'], ['words', '📒 معاني الكلمات'], ['points', '📌 أهم النقط'], ['trick', '⚡ حيلة للحفظ'], ['try', '✋ جربي']];
+const WAYS = [['teach', '👩‍🏫 الشرح'], ['story', '📖 حكاية'], ['hifz', '🕋 الحفظ'], ['words', '📒 معاني الكلمات'], ['points', '📌 أهم النقاط'], ['trick', '⚡ حيلة للحفظ'], ['try', '✋ جرّبي']];
 V.unit = (id) => {
   const u = SUNITS.find(x => x.id === id), ui = SUNITS.indexOf(u);
   back('كل الوحدات', () => go('learn'));
@@ -254,34 +256,35 @@ V.unit = (id) => {
     const ways = H('div', 'ways'), body = H('div', 'wbody');
     const show = k => {
       [...ways.children].forEach(b => b.classList.toggle('on', b.dataset.k === k)); body.innerHTML = '';
+      if (k === 'teach') { const T = (window.REL_TEACH || {})[u.id + 'l' + (li + 1)]; if (T) body.appendChild(TEACH.render(T)); }
       if (k === 'story') body.appendChild(H('div', '', l.story));
       if (k === 'hifz') { const su = RSURA[l.sura]; let hide = false;
-        const top = H('div', 'mini', `<b>${su.name}</b> · ${su.info} — دوسي «🙈 خبّي الآيات» وسمّعي لنفسك، واضغطي على الآية علشان تظهر. وراجعي دايمًا من المصحف 🤍`);
-        const tg = H('button', 'btn ghost sm', '🙈 خبّي الآيات'); tg.style.margin = '6px 0';
+        const top = H('div', 'mini', `<b>${su.name}</b> · ${su.info} — اضغطي «🙈 أخفي الآيات» وسمّعي لنفسكِ، ثم اضغطي على الآية لتظهر. وراجعي دائمًا من المصحف 🤍`);
+        const tg = H('button', 'btn ghost sm', '🙈 أخفي الآيات'); tg.style.margin = '6px 0';
         const box = H('div', 'ayat'); su.ayat.forEach((a, i) => { const d = H('div', 'aya', `${a} <span class="an">﴿${(i + 1).toLocaleString('ar-EG')}﴾</span>`); d.onclick = () => d.classList.toggle('show'); box.appendChild(d); });
-        tg.onclick = () => { hide = !hide; box.classList.toggle('hid', hide); [...box.children].forEach(c => c.classList.remove('show')); tg.textContent = hide ? '👀 أظهري الآيات' : '🙈 خبّي الآيات'; };
+        tg.onclick = () => { hide = !hide; box.classList.toggle('hid', hide); [...box.children].forEach(c => c.classList.remove('show')); tg.textContent = hide ? '👀 أظهري الآيات' : '🙈 أخفي الآيات'; };
         body.append(top, tg, box); }
       if (k === 'words') { const tb = (rows, a, b) => rows && rows.length ? `<table class="wt"><tr><th>${a}</th><th>${b}</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>` : '';
         const x = tb(l.words, 'الكلمة', 'معناها') + tb(l.opp, 'الكلمة', 'مضادها ↔️') + tb(l.pl, 'المفرد', 'الجمع');
-        body.innerHTML = x || '<div class="mini">الدرس ده قواعد، مفيهوش كلمات جديدة — شوفي «أهم النقط» 📌</div>'; }
+        body.innerHTML = x || '<div class="mini">ليس في هذا الدرس كلمات جديدة — انظري «أهم النقاط» 📌</div>'; }
       if (k === 'points') body.appendChild(H('ul', '', l.points.map(p => `<li>${p}</li>`).join('')));
       if (k === 'trick') body.appendChild(H('div', 'trick', l.trick));
-      if (k === 'try') { body.appendChild(H('div', 'mini', 'سؤال صغير مني (مش من الكتاب) علشان تتأكدي إنك فهمتي:')); body.appendChild(E.card(l.try, 'l:' + u.id + ':' + li, '✋')); }
-      if (k !== 'try' && k !== 'hifz') { const sp = H('button', 'btn ghost sm', '🔊 اسمعي'); sp.style.marginTop = '8px'; sp.onclick = () => E.speak(body.textContent); body.appendChild(sp); }
+      if (k === 'try') { body.appendChild(H('div', 'mini', 'سؤال صغير مني (ليس من الكتاب) لتتأكدي أنكِ فهمتِ:')); body.appendChild(E.card(l.try, 'l:' + u.id + ':' + li, '✋')); }
+      if (k !== 'try' && k !== 'hifz' && k !== 'teach') { const sp = H('button', 'btn ghost sm', '🔊 استمعي'); sp.style.marginTop = '8px'; sp.onclick = () => E.speak(body.textContent); body.appendChild(sp); }
     };
     WAYS.filter(([k]) => k !== 'hifz' || l.sura).forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
-    c.append(hd, ways, body); app.appendChild(c); show('story');
+    c.append(hd, ways, body); app.appendChild(c); show((window.REL_TEACH || {})[u.id + 'l' + (li + 1)] ? 'teach' : 'story');
   });
-  const s = H('div', 'section', '<h3>📝 كويزات الوحدة دي</h3>');
+  const s = H('div', 'section', '<h3>📝 أنشطة هذه الوحدة</h3>');
   s.appendChild(uexamBtn(id));
   WEEKS.filter(w => w.unit.id === id).forEach(w => { const b = H('button', 'btn ghost', `${w.title} <small>(ص ${w.page})</small>`); b.style.margin = '4px'; b.onclick = () => go('week', w.id); s.appendChild(b); });
   app.appendChild(s);
 };
 V.keys = () => {
-  app.appendChild(H('h2', '', '✍️ إزاي أجاوب صح؟'));
-  app.appendChild(H('div', 'say', 'كل نوع سؤال له «مفتاح» 🔑 لو بدأتي بيه الإجابة بتبقى مظبوطة ومنظمة، والمدرّسة بتحب كده!'));
+  app.appendChild(H('h2', '', '✍️ كيف أجيب إجابة صحيحة؟'));
+  app.appendChild(H('div', 'say', 'لكل نوع من الأسئلة «مفتاح» 🔑؛ إذا بدأتِ به صارت إجابتكِ صحيحة ومنظمة، والمعلمة تحب ذلك!'));
   SKEYS.forEach(([t, how, ex]) => app.appendChild(H('div', 'keycard', `<h3>${t}</h3><div>${how}</div><div class="ex">مثال: ${ex}</div>`)));
-  app.appendChild(H('div', 'section', '<h3>🌟 نصايح مشمش</h3><ul><li>اقري الفقرة مرتين قبل الأسئلة.</li><li>في «هات من الفقرة» الإجابة لازم تكون <b>من الفقرة نفسها</b>.</li><li>اكتبي جملة كاملة بالفصحى مش كلمة واحدة.</li><li>«لا» و«غير» في الاختيار = دوّري على الحاجة الغلط! ⚠️</li></ul>'));
+  app.appendChild(H('div', 'section', '<h3>🌟 نصائح مشمش</h3><ul><li>اقرئي الفقرة مرتين قبل الأسئلة.</li><li>في «استخرجي من الفقرة» يجب أن تكون الإجابة <b>من الفقرة نفسها</b>.</li><li>اكتبي جملة كاملة بالفصحى، لا كلمة واحدة.</li><li>إذا رأيتِ «لا» أو «غير» في السؤال، فابحثي عن الاختيار الخطأ! ⚠️</li></ul>'));
 };
 V.quiz = () => {
   app.appendChild(H('h2', '', '📝 الأنشطة والتدريبات'));
@@ -295,20 +298,20 @@ V.quiz = () => {
 };
 V.week = (id, model) => {
   const w = WEEKS.find(x => x.id === id); const ks = Object.keys(w.models); model = model || ks[0];
-  back('كل الكويزات', () => go('quiz'));
+  back('كل الأنشطة', () => go('quiz'));
   app.appendChild(H('h2', '', `${w.unit.emoji} ${w.title}`));
   app.appendChild(H('div', 'mini', `الأنشطة والتدريبات — صفحة ${w.page} في الكتاب`));
   const m = H('div', 'models');
   ks.forEach(k => { const got = E.count(`w:${w.id}:${k}:`); const b = H('button', k === model ? 'on' : '', `${ML(k)} <small>${got}/${w.models[k].length}⭐</small>`); b.onclick = () => go('week', id, k); m.appendChild(b); });
   app.appendChild(m);
   const wi = WEEKS.indexOf(w), pr = H('div', 'printb');
-  const p1 = H('button', 'btn ghost', '🖨️ اطبعي الورقة دي'); p1.onclick = () => SPRINT(w.models[model], `الدرس ${wi + 1}: ${w.title} — ${ML(model)}`, `روضة أمينة للتربية الإسلامية · الصف الرابع · الترم الأول · ص ${w.page}`);
-  const p2 = H('button', 'btn ghost', '🖨️ اطبعي الأسبوع كله'); p2.onclick = () => SPRINT(ks.flatMap(k => w.models[k].map((q, i) => i ? q : Object.assign({}, q, { sec: ML(k) }))), `الدرس ${wi + 1}: ${w.title} — كل الأوراق`, `روضة أمينة للتربية الإسلامية · ص ${w.page}`);
+  const p1 = H('button', 'btn ghost', '🖨️ اطبعي هذه الورقة'); p1.onclick = () => SPRINT(w.models[model], `الدرس ${wi + 1}: ${w.title} — ${ML(model)}`, `روضة أمينة للتربية الإسلامية · الصف الرابع · الترم الأول · ص ${w.page}`);
+  const p2 = H('button', 'btn ghost', '🖨️ اطبعي أوراق الدرس كلها'); p2.onclick = () => SPRINT(ks.flatMap(k => w.models[k].map((q, i) => i ? q : Object.assign({}, q, { sec: ML(k) }))), `الدرس ${wi + 1}: ${w.title} — كل الأوراق`, `روضة أمينة للتربية الإسلامية · ص ${w.page}`);
   pr.append(p1); app.appendChild(pr);
   w.models[model].forEach((q, i) => app.appendChild(E.card(q, `w:${w.id}:${model}:${i}`, i + 1)));
-  const nx = ks[ks.indexOf(model) + 1], end = H('div', 'section', `<h3>🎉 خلصتي ${ML(model)}؟</h3>`);
+  const nx = ks[ks.indexOf(model) + 1], end = H('div', 'section', `<h3>🎉 هل أنهيتِ ${ML(model)}؟</h3>`);
   if (nx) { const b = H('button', 'btn', `${ML(nx)} ←`); b.onclick = () => go('week', id, nx); end.appendChild(b); }
-  else { const i = WEEKS.indexOf(w); if (WEEKS[i + 1]) { const b = H('button', 'btn', 'الدرس اللي بعده ←'); b.onclick = () => go('week', WEEKS[i + 1].id); end.appendChild(b); } }
+  else { const i = WEEKS.indexOf(w); if (WEEKS[i + 1]) { const b = H('button', 'btn', 'الدرس التالي ←'); b.onclick = () => go('week', WEEKS[i + 1].id); end.appendChild(b); } }
   app.appendChild(end);
 };
 V.month = (id) => {
@@ -316,8 +319,8 @@ V.month = (id) => {
     const mo = SMONTH.find(x => x.id === id);
     back('المراجعات', () => go('month'));
     app.appendChild(H('h2', '', '🏆 ' + mo.title));
-    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في الكتاب. خدي وقتك، مش لازم تخلّصيه مرة واحدة 🌸`));
-    const pr = H('div', 'printb'), p1 = H('button', 'btn ghost', '🖨️ اطبعي التدريب ده'); p1.onclick = () => SPRINT(mo.qs, mo.title, `${mo.sub} · ص ${mo.page}`); pr.appendChild(p1); app.appendChild(pr);
+    app.appendChild(H('div', 'mini', `${mo.sub} — صفحة ${mo.page} في الكتاب. خذي وقتكِ، فليس ضروريًّا أن تُنهيه مرة واحدة 🌸`));
+    const pr = H('div', 'printb'), p1 = H('button', 'btn ghost', '🖨️ اطبعي هذا التدريب'); p1.onclick = () => SPRINT(mo.qs, mo.title, `${mo.sub} · ص ${mo.page}`); pr.appendChild(p1); app.appendChild(pr);
     mo.qs.forEach((q, i) => app.appendChild(E.card(q, `m:${mo.id}:${i}`, i + 1)));
     return;
   }
@@ -327,7 +330,7 @@ V.month = (id) => {
     const b = H('button', 'item', `<b>🏆</b><div><span>${mo.title}</span><small>${mo.sub} — ص ${mo.page} — ${mo.qs.length} سؤال</small><div class="prog"><i style="width:${got / mo.qs.length * 100}%"></i></div></div><span class="pill">${got}/${mo.qs.length} ⭐</span>`);
     b.onclick = () => go('month', mo.id); L.appendChild(b); });
   app.appendChild(L);
-  app.appendChild(H('div', 'say', '💡 حلّي مراجعة الوحدة بعد ما تخلّصي كويزاتها، والمراجعة العامة قبل الامتحان.'));
+  app.appendChild(H('div', 'say', '💡 حلّي مراجعة الوحدة بعد أن تُنهي أنشطتها، والمراجعة العامة قبل الامتحان.'));
 };
 go('home');
 })();

@@ -56,6 +56,7 @@
   .tch .flow em{font-style:normal;font-size:20px;color:var(--c)}
   .tch .examline{direction:ltr;text-align:left;background:#fffbe6;border:2px dashed #e9c46a;border-radius:14px;padding:8px 12px;font-weight:700;margin:6px 0;color:#1f2a60}
   body.dark .tch .examline,html.dark .tch .examline{background:#2f2a1a;color:#ffe9a8}
+  .tch .quran{font-family:'Amiri Quran','Amiri','Scheherazade New',serif;color:#0f6b4f;font-weight:700}
   .tch .examline.ar{direction:rtl;text-align:right;font-weight:600;line-height:1.9}
   .tch .examline.ar b{color:#b45309}
   .tch .examline .q{display:block;font-size:14px;color:#777;font-weight:700}
@@ -96,14 +97,14 @@
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ding = ok => { try { const A = window.__tchA || (window.__tchA = new (window.AudioContext || window.webkitAudioContext)()); const o = A.createOscillator(), g = A.createGain(); o.connect(g); g.connect(A.destination); o.frequency.value = ok ? 880 : 220; g.gain.setValueAtTime(.12, A.currentTime); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + .25); o.start(); o.stop(A.currentTime + .26); } catch (e) { } };
 
-  /* 🔊 قراءة بصوتين: العربي بصوت عربي والإنجليزي (<i class="en">) بصوت إنجليزي */
+  /* 🔊 قراءة بصوتين: العربي بصوت عربي والإنجليزي (<i class="en">) بصوت إنجليزي — والآيات (.quran) لا يقرؤها الصوت الآلي */
   const voice = lang => { try { const vs = speechSynthesis.getVoices(); return vs.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang)) || null; } catch (e) { return null; } };
   function speakNode(node) {
     try { speechSynthesis.cancel(); } catch (e) { return; }
     const parts = [];
     const walk = n => { n.childNodes.forEach(c => {
       if (c.nodeType === 3) { const t = c.textContent.replace(/\s+/g, ' ').trim(); if (t) parts.push(['ar', t]); }
-      else if (c.nodeType === 1 && !c.matches('button,.nav,.tbar,.chips,.bins,.flips,.seq,.opts')) { if (c.matches('i.en,.examline:not(.ar),[dir=ltr]')) parts.push(['en', c.textContent.trim()]); else walk(c); }
+      else if (c.nodeType === 1 && !c.matches('button,.nav,.tbar,.chips,.bins,.flips,.seq,.opts,.quran')) { if (c.matches('i.en,.examline:not(.ar),[dir=ltr]')) parts.push(['en', c.textContent.trim()]); else walk(c); }
     }); };
     walk(node);
     const merged = []; parts.forEach(p => { const l = merged[merged.length - 1]; if (l && l[0] === p[0]) l[1] += ' ' + p[1]; else merged.push(p.slice()); });

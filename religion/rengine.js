@@ -50,7 +50,7 @@ E.fig = (k) => {
 /* ---------- steps / explanation ---------- */
 function explain(steps) {
   const box = H('div', 'steps hide');
-  box.appendChild(H('div', 'stitle', '💡 ليه كده؟'));
+  box.appendChild(H('div', 'stitle', '💡 لماذا؟'));
   steps.forEach(s => box.appendChild(H('div', 'sline', s)));
   return box;
 }
@@ -87,7 +87,7 @@ W.fill = (q, b) => {
   row.appendChild(i); b.body.appendChild(row);
   i.onkeydown = e => { if (e.key === 'Enter') b.check(); };
   if (q.o) {
-    const help = H('button', 'btn ghost sm', '🤔 مش فاكرة؟ ساعديني'); const chips = H('div', 'chips hide');
+    const help = H('button', 'btn ghost sm', '🤔 لا أتذكر؟ ساعديني'); const chips = H('div', 'chips hide');
     q.o.forEach(o => { const c = H('button', 'chip', o); c.onclick = () => { i.value = o.replace(/^د\. /, ''); [...chips.children].forEach(x => x.classList.remove('sel')); c.classList.add('sel'); b.check(); }; chips.appendChild(c); });
     help.onclick = () => { chips.classList.remove('hide'); help.classList.add('hide'); b.helped = true; };
     b.body.append(help, chips);
@@ -114,24 +114,24 @@ W.multi = (q, b) => {
 };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 W.self = (q, b) => {
-  const ta = H('textarea', 'note'); ta.placeholder = q.open ? 'اكتبي رأيك أو فكرتك… ✏️' : 'اكتبي إجابتك هنا (أو قوليها بصوتك 🎤)…';
+  const ta = H('textarea', 'note'); ta.placeholder = q.open ? 'اكتبي رأيك أو فكرتك… ✏️' : 'اكتبي إجابتكِ هنا (أو قوليها بصوتكِ 🎤)…';
   b.body.appendChild(ta);
   const row = H('div', 'row');
   if (SR) {
-    const mic = H('button', 'btn ghost sm', '🎤 قوليها بصوتك');
-    mic.onclick = () => { try { const r = new SR(); r.lang = 'ar-EG'; r.interimResults = false; mic.textContent = '👂 سامعاكي…'; r.onresult = e => { ta.value = (ta.value + ' ' + e.results[0][0].transcript).trim(); }; r.onend = () => mic.textContent = '🎤 قوليها بصوتك'; r.start(); } catch(e) {} };
+    const mic = H('button', 'btn ghost sm', '🎤 قوليها بصوتكِ');
+    mic.onclick = () => { try { const r = new SR(); r.lang = 'ar-EG'; r.interimResults = false; mic.textContent = '👂 أستمع إليكِ…'; r.onresult = e => { ta.value = (ta.value + ' ' + e.results[0][0].transcript).trim(); }; r.onend = () => mic.textContent = '🎤 قوليها بصوتكِ'; r.start(); } catch(e) {} };
     row.appendChild(mic);
   }
   const cmp = H('button', 'btn', '👀 قارني بالإجابة النموذجية');
   row.appendChild(cmp); b.body.appendChild(row);
   const res = H('div', 'model hide'); b.body.appendChild(res);
-  const yes = H('button', 'btn ok hide', '✔ إجابتي فيها نفس المعنى'), no = H('button', 'btn ghost hide', '↺ هراجعها تاني');
+  const yes = H('button', 'btn ok hide', '✔ إجابتي تحمل المعنى نفسه'), no = H('button', 'btn ghost hide', '↺ سأراجعها مرة أخرى');
   const r2 = H('div', 'row'); r2.append(yes, no); b.body.appendChild(r2);
   let st = null;
   cmp.onclick = () => {
     const mine = E.norm(ta.value), keys = q.keys || [];
     const hits = keys.filter(k => mine.includes(E.norm(k)));
-    let html = `<div class="mtitle">📝 الإجابة النموذجية (اكتبيها كده في الامتحان):</div><div class="mans">${q.model}</div>`;
+    let html = `<div class="mtitle">📝 الإجابة النموذجية (اكتبيها هكذا في الامتحان):</div><div class="mans">${q.model}</div>`;
     if (keys.length) html += `<div class="kw">🔑 الكلمات المهمة: ${keys.map(k => `<span class="${hits.includes(k) ? 'hit' : ''}">${hits.includes(k) ? '✔ ' : ''}${k}</span>`).join(' ')}</div>`;
     res.innerHTML = html; res.classList.remove('hide'); E.pop();
     const enough = keys.length && mine && hits.length >= Math.max(1, Math.ceil(keys.length / 2));
@@ -144,14 +144,14 @@ W.self = (q, b) => {
 };
 
 /* ---------- card ---------- */
-const CHEERS = ['برافو يا أمينة! 🎉', 'شاطرة جداً! ⭐', 'الله عليكي! 🌟', 'مشمش فخور بيكي! 🐱', 'كده بالظبط! 👏', 'دماغك منوّرة! 💡'];
-const TRY = ['قربتي! جربي تاني 💪', 'مش مشكلة، شوفي «ليه كده؟» وجربي 🌸', 'خدي نفس وجربي تاني 🙂'];
+const CHEERS = ['أحسنتِ يا أمينة! 🎉', 'ممتازة جدًّا! ⭐', 'رائعة! 🌟', 'مشمش فخور بكِ! 🐱', 'هكذا تمامًا! 👏', 'عقلكِ مضيء! 💡'];
+const TRY = ['اقتربتِ! جرّبي مرة أخرى 💪', 'لا بأس، اقرئي «لماذا؟» ثم جرّبي 🌸', 'خذي نفسًا وجرّبي مرة أخرى 🙂'];
 E.card = (q, key, num) => {
   const c = H('div', 'qcard' + (S.stars[key] ? ' done' : ''));
   if (q.sec) c.appendChild(H('div', 'qsec', q.sec));
   const head = H('div', 'qhead');
   head.append(H('span', 'qn', num || ''), H('span', 'qstar', S.stars[key] ? '⭐' : '☆'));
-  const say = H('button', 'icon', '🔊'); say.title = 'اسمعي السؤال'; say.onclick = () => E.speak(q.q); head.appendChild(say);
+  const say = H('button', 'icon', '🔊'); say.title = 'استمعي إلى السؤال'; say.onclick = () => E.speak(q.q); head.appendChild(say);
   c.appendChild(head);
   c.appendChild(H('div', 'qtext', q.q));
   if (q.p && window.APAS && APAS[q.p]) { const d = H('details', 'passage', `<summary>📖 الفقرة</summary><div>${APAS[q.p]}</div>`); c.appendChild(d); }
@@ -162,7 +162,7 @@ E.card = (q, key, num) => {
   const b = { body, locked: false, tries: 0 };
   const w = (W[q.t] || W.self)(q, b);
   const ex = explain(q.s || []);
-  const chk = H('button', 'btn', 'تحقّقي ✔'), why = H('button', 'btn ghost', '💡 ليه كده؟'), ans = H('button', 'btn ghost hide', '🙈 وريني الإجابة');
+  const chk = H('button', 'btn', 'تحقّقي ✔'), why = H('button', 'btn ghost', '💡 لماذا؟'), ans = H('button', 'btn ghost hide', '🙈 أريني الإجابة');
   b.check = () => {
     const r = w.check(); if (r == null) { if (!w.self) { fb.className = 'fb info'; fb.textContent = 'اكتبي أو اختاري إجابتك الأول 🙂'; } return; }
     b.tries++;
@@ -172,7 +172,7 @@ E.card = (q, key, num) => {
       if (q.s && q.s.length) ex.classList.remove('hide');
       b.locked = q.t === 'mcq' || q.t === 'tf';
     } else {
-      if (w.self) { fb.className = 'fb info'; fb.textContent = 'تمام 🌸 اقري النموذج بصوت عالي مرتين وجربي تكتبيه من دماغك.'; return; }
+      if (w.self) { fb.className = 'fb info'; fb.textContent = 'جميل 🌸 اقرئي النموذج بصوت عالٍ مرتين، ثم حاولي أن تكتبيه من ذاكرتكِ.'; return; }
       fb.className = 'fb bad'; fb.textContent = TRY[Math.min(b.tries - 1, 2)]; E.boop();
       if (b.tries >= 2) ans.classList.remove('hide');
       if (q.t === 'mcq' || q.t === 'tf') setTimeout(() => [...body.querySelectorAll('.opt.bad')].forEach(o => o.classList.remove('bad', 'sel')), 900);

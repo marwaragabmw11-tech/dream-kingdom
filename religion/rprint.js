@@ -35,6 +35,6 @@
   window.SPRINT = (qs, title, sub) => P().open({
     title, sub, lang: 'ar', dir: 'rtl',
     items: (() => { let last = null; return qs.map(q => { const it = item(q); if (q.sec && q.sec !== last) it.sec = q.sec; last = q.sec || last; return it; }); })(),
-    note: '✍️ في «علّل» ابدئي بـ«لأن»، وفي «الدليل» هاتي آية أو حديث. نموذج الإجابة فيه الكلمات المهمة 🔑 اللي ماما بتدوّر عليها وهي بتصحح.'
+    note: '✍️ في «علّل» ابدئي بـ«لأن»، وفي «الدليل» اذكري آية أو حديثًا. في نموذج الإجابة الكلمات المهمة 🔑 التي تبحث عنها ماما وهي تصحح.'
   });
 })();
