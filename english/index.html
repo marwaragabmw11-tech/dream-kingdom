@@ -110,6 +110,8 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 </nav>
 <div id="welcome" class="hide"><div class="wbox"><img src="../social/img/explorer.webp" alt=""><div id="wtext"></div><button class="langb" id="wLang"></button><button class="btn big" id="wGo">Let’s go! 🚀</button></div></div>
 <script src="elearn.js"></script>
+<script src="../shared/teach.js"></script>
+<script src="teach.js"></script>
 <script src="e1.js"></script>
 <script src="e2.js"></script>
 <script src="e3.js"></script>
@@ -167,10 +169,10 @@ V.home = () => {
   [['lessons', '📚', 'Lessons', '15 lessons, story + trick'], ['practice', '✏️', 'Practice', 'All the book tasks'], ['exams', '🏆', 'Exams', 'Weekly quizzes, reviews & model exams'], ['words', '🔤', 'Words', 'Important words in Arabic']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
   app.appendChild(t);
   const sec = H('div', 'section'); sec.appendChild(H('h3', '', '🧭 How do I study here?'));
-  sec.appendChild(bi('<ol><li>Read the lesson in <b>📚 Lessons</b> (story, points, trick, words).</li><li>Solve the lesson exercises in <b>✏️ Practice</b>. Stuck? Tap <b>🔗 In the lesson</b>.</li><li>At the end of each unit, do the <b>Weekly quiz</b> and the <b>Review</b> in 🏆 Exams.</li><li>Before the exam, print a model exam 🖨️ and solve it on paper.</li></ol>', '<ol><li>اقري الدرس في <b>📚 Lessons</b> (حكاية، نقط، حيلة، كلمات).</li><li>حلّي تمارين الدرس في <b>✏️ Practice</b>. لو وقفتي دوسي <b>🔗 في الدرس</b>.</li><li>في آخر كل وحدة حلّي <b>الكويز الأسبوعي</b> و<b>المراجعة</b> من 🏆 Exams.</li><li>قبل الامتحان اطبعي نموذج 🖨️ وحلّيه على الورق.</li></ol>'));
+  sec.appendChild(bi('<ol><li>Read the lesson in <b>📚 Lessons</b>: start with <b>👩‍🏫 Teacher</b>, then story, points, trick and words.</li><li>Solve the lesson exercises in <b>✏️ Practice</b>. Stuck? Tap <b>🔗 In the lesson</b>.</li><li>At the end of each unit, do the <b>Weekly quiz</b> and the <b>Review</b> in 🏆 Exams.</li><li>Before the exam, print a model exam 🖨️ and solve it on paper.</li></ol>', '<ol><li>اقري الدرس في <b>📚 Lessons</b> (حكاية، نقط، حيلة، كلمات).</li><li>حلّي تمارين الدرس في <b>✏️ Practice</b>. لو وقفتي دوسي <b>🔗 في الدرس</b>.</li><li>في آخر كل وحدة حلّي <b>الكويز الأسبوعي</b> و<b>المراجعة</b> من 🏆 Exams.</li><li>قبل الامتحان اطبعي نموذج 🖨️ وحلّيه على الورق.</li></ol>'));
   app.appendChild(sec);
 };
-const WAYS = [['story', '📖 Story'], ['points', '📌 Key points'], ['trick', '⚡ Trick'], ['words', '🔤 Words'], ['try', '✏️ Exercises']];
+const WAYS = [['teach', '👩‍🏫 Teacher'], ['story', '📖 Story'], ['points', '📌 Key points'], ['trick', '⚡ Trick'], ['words', '🔤 Words'], ['try', '✏️ Exercises']];
 V.lessons = (uid) => {
   app.appendChild(H('h2', '', '📚 Lessons'));
   UNITS.forEach(u => {
@@ -180,6 +182,7 @@ V.lessons = (uid) => {
       const ways = H('div', 'ways'), body = H('div', 'wbody');
       const show = k => {
         [...ways.children].forEach(b => b.classList.toggle('on', b.dataset.k === k)); body.innerHTML = '';
+        if (k === 'teach') { const T = (window.ENG_TEACH || {})[u.id + 'l' + l.n]; if (T) body.appendChild(TEACH.render(T)); }
         if (k === 'story') body.appendChild(bi(l.story, l.storyAr));
         if (k === 'points') body.appendChild(bi('<ul>' + l.points.map(p => `<li>${p}</li>`).join('') + '</ul>', '<ul>' + l.pointsAr.map(p => `<li>${p}</li>`).join('') + '</ul>'));
         if (k === 'trick') body.appendChild(H('div', 'trick', l.trick));
@@ -188,7 +191,7 @@ V.lessons = (uid) => {
         if (k === 'story' || k === 'points') { const sp = H('button', 'btn ghost', '🔊 Listen'); sp.style.marginTop = '8px'; sp.onclick = () => { const t = body.firstChild.firstChild; E.speak(t.textContent, t.dir === 'rtl' ? 'ar' : 'en'); }; body.appendChild(sp); }
       };
       WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
-      c.append(hd, ways, body); app.appendChild(c); show('story');
+      c.append(hd, ways, body); app.appendChild(c); show((window.ENG_TEACH || {})[u.id + 'l' + l.n] ? 'teach' : 'story');
     });
   });
 };
