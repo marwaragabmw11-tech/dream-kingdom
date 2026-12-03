@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = 'c5e1b462c5';
+const VERSION = 'c6c4d11058';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -17,6 +17,7 @@ const FILES = [
 "arabic/avocab.js",
 "arabic/index.html",
 "arabic/manifest.webmanifest",
+"arabic/teach.js",
 "english/e1.js",
 "english/e2.js",
 "english/e3.js",
