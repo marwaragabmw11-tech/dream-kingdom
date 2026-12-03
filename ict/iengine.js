@@ -45,7 +45,7 @@
   E.findPoints = (q, unit, lessons) => {
     const qt = toks(qText(q) + ' ' + (q.o || []).join(' ') + ' ' + (q.L || []).join(' '));
     const cands = [];
-    (lessons && lessons.length ? lessons : [1, 2, 3, 4, 5, 6]).forEach(n => { const l = E.lessonOf(unit, n); if (!l) return; l.points.forEach((p, i) => { const pt = new Set(toks(p)); let sc = 0; qt.forEach(w => { if (pt.has(w)) sc++; }); cands.push({ l, n, i, sc }); }); });
+    (unit ? [unit] : [1, 2]).forEach(un => (lessons && lessons.length ? lessons : [1, 2, 3, 4, 5, 6]).forEach(n => { const l = E.lessonOf(un, n); if (!l) return; l.points.forEach((p, i) => { const pt = new Set(toks(p)); let sc = 0; qt.forEach(w => { if (pt.has(w)) sc++; }); cands.push({ l, n, i, sc }); }); }));
     cands.sort((a, b) => b.sc - a.sc);
     return cands.filter(c => c.sc > 0).slice(0, 2);
   };

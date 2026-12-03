@@ -111,6 +111,7 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 <script src="lessons.js"></script>
 <script src="q1.js"></script>
 <script src="q2.js"></script>
+<script src="q3.js"></script>
 <script src="../shared/print.js"></script>
 <script src="iengine.js"></script>
 <script src="../shared/teach.js"></script>
@@ -119,7 +120,7 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 (function(){
 const E = IE, H = E.H, S = E.S, L = E.L, esc = E.esc, app = document.getElementById('app');
 const UNITS = ICTL, SETS = ICTQ.sets;
-const KIND = { ex: 'Exercises', test: 'Test Yourself', month: 'Monthly exam', model: 'Model exam' };
+const KIND = { ex: 'Exercises', test: 'Test Yourself', month: 'Monthly exam', model: 'Model exam', final: 'Final exam 2026' };
 const setStars = s => E.count('set:' + s.id + ':');
 const pill = document.getElementById('starpill'), upd = () => pill.textContent = '⭐ ' + E.count();
 E.onStar = () => { upd(); pill.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], 400); }; upd();
@@ -191,7 +192,7 @@ V.lessons = (uid) => {
     });
   });
 };
-const setItem = (s, tab) => { const got = setStars(s); const b = H('button', 'item', `<b>${s.kind === 'ex' ? (E.lessonOf(s.unit, s.lesson) || {}).emoji || '✏️' : s.kind === 'model' ? '📝' : s.kind === 'month' ? '📅' : '🎯'}</b><div><span style="display:block">${esc(s.title)}</span><small>Unit ${s.unit}${s.lesson ? ' · ' + esc(E.lessonOf(s.unit, s.lesson).en) : ''} · ${s.qs.length} questions</small><div class="prog"><i style="width:${got / s.qs.length * 100}%"></i></div></div><span class="pill">${got}/${s.qs.length} ⭐</span>`); b.onclick = () => go('set', s.id, tab); return b; };
+const setItem = (s, tab) => { const got = setStars(s); const b = H('button', 'item', `<b>${s.kind === 'ex' ? (E.lessonOf(s.unit, s.lesson) || {}).emoji || '✏️' : s.kind === 'model' ? '📝' : s.kind === 'month' ? '📅' : s.kind === 'final' ? '🏛️' : '🎯'}</b><div><span style="display:block">${esc(s.title)}</span><small>${s.unit ? 'Unit ' + s.unit : 'Both units'}${s.lesson ? ' · ' + esc(E.lessonOf(s.unit, s.lesson).en) : ''} · ${s.qs.length} questions</small><div class="prog"><i style="width:${got / s.qs.length * 100}%"></i></div></div><span class="pill">${got}/${s.qs.length} ⭐</span>`); b.onclick = () => go('set', s.id, tab); return b; };
 V.practice = () => {
   app.appendChild(H('h2', '', '✏️ Practice — the book exercises'));
   app.appendChild(bi('All the questions of “Exercises on Lesson” from your book. Answers are checked with the book’s model answers.', 'كل أسئلة «Exercises on Lesson» من كتابك، والإجابات متراجعة على نموذج إجابة الكتاب.', 'mini'));
@@ -204,6 +205,10 @@ V.exams = () => {
   UNITS.forEach(u => { app.appendChild(H('div', 'uhead', `${u.emoji} Unit ${u.n}: ${u.en}`)).style.background = u.color; const Lst = H('div', 'list');
     const ux = unitExam(u.n), ub = H('button', 'item uexam', `<b>📝</b><div><span style="display:block">Unit ${u.n} — Full exam</span><small>${L('All the unit questions in one exam', 'كل أسئلة الوحدة في امتحان واحد')} · ${ux.length} questions · 🖨️</small></div>`); ub.onclick = () => go('uexam', u.n); Lst.appendChild(ub);
     SETS.filter(s => s.unit === u.n && s.kind !== 'ex').forEach(s => Lst.appendChild(setItem(s, 'exams'))); app.appendChild(Lst); });
+  const FX = SETS.filter(s => s.kind === 'final');
+  if (FX.length) { app.appendChild(H('div', 'uhead', `🏛️ Final Exams 2026 — ${FX.length} real exams from the governorates`)).style.background = '#5b3fa8';
+    app.appendChild(bi('Real end-of-term exams from 2026 (from the book). Solve one or two every day in the last weeks before the exam.', 'امتحانات آخر الترم الحقيقية لسنة 2026 (من الكتاب). حلّي امتحانًا أو اثنين كل يوم في الأسابيع الأخيرة قبل الامتحان.', 'mini'));
+    const Lst = H('div', 'list'); FX.forEach(s => Lst.appendChild(setItem(s, 'exams'))); app.appendChild(Lst); }
 };
 /* ---------- 📝 امتحان الوحدة: كل أسئلة الوحدة (التدريبات + الاختبارات + المراجعة) من غير تكرار، مرتبة زي الامتحان ---------- */
 function unitExam(n) {
@@ -240,8 +245,8 @@ V.set = (id, tab) => {
   const s = SETS.find(x => x.id === id), i = SETS.indexOf(s);
   back(tab === 'exams' ? 'Exams' : 'Practice', () => go(tab || 'practice'));
   app.appendChild(H('h2', '', esc(s.title)));
-  app.appendChild(H('div', 'mini', `Unit ${s.unit}: ${esc(UNITS[s.unit - 1].en)} · ${KIND[s.kind]} · ${s.qs.length} questions`));
-  const pr = H('div', 'printb'), p = H('button', 'btn ghost', '🖨️ ' + L('Print this quiz', 'اطبعي الكويز ده')); p.onclick = () => E.print(s.qs, s.title, `ICT · Primary 4 · Term 1 · Unit ${s.unit}`); pr.appendChild(p); app.appendChild(pr);
+  app.appendChild(H('div', 'mini', `${s.unit ? 'Unit ' + s.unit + ': ' + esc(UNITS[s.unit - 1].en) : 'Units 1 & 2'} · ${KIND[s.kind]} · ${s.qs.length} questions`));
+  const pr = H('div', 'printb'), p = H('button', 'btn ghost', '🖨️ ' + L('Print this quiz', 'اطبعي الكويز ده')); p.onclick = () => E.print(s.qs, s.title, `ICT · Primary 4 · Term 1 · ${s.unit ? 'Unit ' + s.unit : 'Final exam'}`); pr.appendChild(p); app.appendChild(pr);
   const box = H('div'); app.appendChild(box);
   runList(s.qs, `set:${s.id}:`, () => ({ unit: s.unit, lesson: s.lesson, lessons: s.lessons }), box);
   const nx = SETS.slice(i + 1).find(x => (x.kind === 'ex') === (s.kind === 'ex'));
