@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = 'cb7fcbfe8c';
+const VERSION = '47741a5b07';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -200,7 +200,7 @@ self.addEventListener('message', e => {
 
 const timeout = (p, ms) => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(v => { clearTimeout(t); res(v); }, err => { clearTimeout(t); rej(err); }); });
 const isFont = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
-const isAsset = u => /\.(webp|png|jpe?g|gif|svg|mp3|wav|ogg|woff2?)$/i.test(u.pathname);
+const isAsset = u => /\.(webp|png|jpe?g|gif|svg|mp3|wav|ogg|woff2?|pdf)$/i.test(u.pathname);
 
 self.addEventListener('fetch', e => {
   const req = e.request;

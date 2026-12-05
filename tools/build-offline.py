@@ -6,7 +6,7 @@ import hashlib, json, os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = ['study-kingdom', 'arabic', 'english', 'religion', 'math', 'science', 'social', 'ict', 'shared']
 files = subprocess.run(['git', 'ls-files', 'index.html', 'manifest.webmanifest', 'icons', *DIRS], cwd=ROOT, capture_output=True, text=True).stdout.split()
-files = sorted(f for f in files if not f.endswith('.md') and os.path.exists(os.path.join(ROOT, f)))
+files = sorted(f for f in files if not f.endswith(('.md', '.pdf')) and os.path.exists(os.path.join(ROOT, f)))  # ملفات PDF لا تُحفظ مسبقًا (كبيرة)؛ تُحفظ أول ما تُفتح
 h = hashlib.sha256(open(os.path.join(ROOT, 'tools', 'sw.template.js'), 'rb').read())
 for f in files:
     h.update(f.encode()); h.update(open(os.path.join(ROOT, f), 'rb').read())

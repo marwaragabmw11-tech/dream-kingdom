@@ -235,18 +235,20 @@ V.uexam = (n) => {
   app.appendChild(H('h2', '', `📝 Unit ${n} — Full exam`));
   app.appendChild(H('div', 'mini', `${esc(u.en)} · ${ex.length} questions`));
   app.appendChild(bi('Every question of the unit (exercises, Test Yourself, the monthly exam and the model exams) — no repeats.', 'كل أسئلة الوحدة (التمارين واختبر نفسك والامتحان الشهري ونماذج الامتحانات) من غير تكرار.', 'mini'));
-  const pr = H('div', 'printb'), p = H('button', 'btn', '🖨️ ' + L('Print the unit exam', 'اطبعي امتحان الوحدة')); p.onclick = () => E.print(ex.map(x => x.q), `Unit ${n} — Full exam`, `ICT · Primary 4 · Term 1 · Unit ${n}: ${u.en}`); pr.appendChild(p); app.appendChild(pr);
+  const pr = H('div', 'printb'), p = H('button', 'btn', '🖨️ ' + L('Print the unit exam', 'اطبعي امتحان الوحدة')); p.onclick = () => E.print(ex.map(x => x.q), `Unit ${n} — Full exam`, `ICT · Primary 4 · Term 1 · Unit ${n}: ${u.en}`); pr.append(p, pdfBtn('unit' + n, `Unit ${n} — Full exam`)); app.appendChild(pr);
   const box = H('div'); app.appendChild(box);
   let last = null;
   ex.forEach((x, k) => { const sec = x.q.sec || { mcq: 'Choose the correct answer:', odd: 'Cross out the odd word:', fill: 'Complete:', tf: 'Put (✓) or (✗):', match: 'Match:', sort: 'Classify:' }[x.q.t]; if (sec !== last) { box.appendChild(H('h3', 'usec', esc(sec))); last = sec; } box.appendChild(E.card(x.orig || x.q, `set:${x.s.id}:${x.i}`, k + 1, { unit: x.s.unit, lesson: x.s.lesson, lessons: x.s.lessons })); });
 };
 function runList(qs, keyBase, ctxOf, box) { qs.forEach((q, i) => box.appendChild(E.card(q, keyBase + i, i + 1, ctxOf(q)))); }
+/* ⬇️ نسخة PDF جاهزة من كل ورقة (تُصنع بـ tools/make-pdfs.js وتُحفظ في ict/pdf/) */
+const pdfBtn = (id, title, unit) => { const a = H('a', 'btn ok', '⬇️ ' + L('Save PDF to the device', 'احفظي PDF على الجهاز')); a.href = 'pdf/' + id + '.pdf'; a.download = ('ICT ' + (unit ? 'Unit ' + unit + ' ' : '') + String(title).replace(/&/g, 'and').replace(/[–—]/g, '-')).replace(/[^A-Za-z0-9 ()-]+/g, ' ').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').trim() + '.pdf'; a.style.textDecoration = 'none'; return a; };
 V.set = (id, tab) => {
   const s = SETS.find(x => x.id === id), i = SETS.indexOf(s);
   back(tab === 'exams' ? 'Exams' : 'Practice', () => go(tab || 'practice'));
   app.appendChild(H('h2', '', esc(s.title)));
   app.appendChild(H('div', 'mini', `${s.unit ? 'Unit ' + s.unit + ': ' + esc(UNITS[s.unit - 1].en) : 'Units 1 & 2'} · ${KIND[s.kind]} · ${s.qs.length} questions`));
-  const pr = H('div', 'printb'), p = H('button', 'btn ghost', '🖨️ ' + L('Print this quiz', 'اطبعي الكويز ده')); p.onclick = () => E.print(s.qs, s.title, `ICT · Primary 4 · Term 1 · ${s.unit ? 'Unit ' + s.unit : 'Final exam'}`); pr.appendChild(p); app.appendChild(pr);
+  const pr = H('div', 'printb'), p = H('button', 'btn ghost', '🖨️ ' + L('Print this quiz', 'اطبعي الكويز ده')); p.onclick = () => E.print(s.qs, s.title, `ICT · Primary 4 · Term 1 · ${s.unit ? 'Unit ' + s.unit : 'Final exam'}`); pr.append(p, pdfBtn(s.id, s.title, s.unit)); app.appendChild(pr);
   const box = H('div'); app.appendChild(box);
   runList(s.qs, `set:${s.id}:`, () => ({ unit: s.unit, lesson: s.lesson, lessons: s.lessons }), box);
   const nx = SETS.slice(i + 1).find(x => (x.kind === 'ex') === (s.kind === 'ex'));
@@ -271,6 +273,10 @@ V.words = () => {
   const draw = () => { const t = inp.value.trim().toLowerCase(); box.innerHTML = ''; UNITS.forEach(u => u.lessons.forEach(l => { const ws = l.words.filter(([e, a]) => !t || e.toLowerCase().includes(t) || a.includes(t)); if (!ws.length) return; box.appendChild(H('h3', '', `${l.emoji} ${l.en}`)); const g = H('div', 'wlist'); ws.forEach(([e, a]) => { const d = H('div', '', `<b>${esc(e)}</b><span dir="rtl">${esc(a)}</span>`); d.onclick = () => E.speak(e, 'en'); g.appendChild(d); }); box.appendChild(g); })); };
   inp.oninput = draw; draw();
 };
+/* لصانع ملفات PDF (tools/make-pdfs.js): كل الأوراق القابلة للطباعة */
+window.PRINTABLES = () => [1, 2].map(n => ({ id: 'unit' + n, title: `Unit ${n} — Full exam`, sub: `ICT · Primary 4 · Term 1 · Unit ${n}: ${UNITS[n - 1].en}`, qs: unitExam(n).map(x => x.q) }))
+  .concat(SETS.map(s => ({ id: s.id, title: s.title, sub: `ICT · Primary 4 · Term 1 · ${s.unit ? 'Unit ' + s.unit : 'Final exam'}`, qs: s.qs })));
+window.PRINT_FN = (qs, title, sub) => E.print(qs, title, sub);
 go('home');
 })();
 </script>
