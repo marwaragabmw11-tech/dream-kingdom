@@ -4,8 +4,8 @@
      html : the question as HTML (already escaped by the caller)
      key  : the answer for the answer key (HTML)
      work : height of a "show your work" box in lines (0 = none)
-   The page shows a preview with options, then calls window.print().
-   On a phone: Print → "Save as PDF" or a nearby printer.
+   The page shows a preview with options: «⬇️ Save PDF» (makes the file in the browser, works offline
+   and inside the installed app) or «🖨️ Print» (window.print()).
    ===================================================================== */
 (function () {
   const CSS = `
@@ -16,6 +16,8 @@
 #pwRoot .pwBar input{width:18px;height:18px}
 #pwRoot .pwBar button{border:0;border-radius:14px;padding:8px 16px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
 #pwRoot .pwGo{background:#ff7a59;color:#fff}
+#pwRoot .pwPdf{background:#2fa36b;color:#fff}
+#pwRoot .pwPdf[disabled]{opacity:.7}
 #pwRoot .pwX{background:#fff;color:#2d2a32}
 #pwRoot .pwHint{font-size:13px;opacity:.85;flex:1 1 100%}
 .pwSheet{background:#fff;max-width:800px;margin:14px auto 40px;padding:28px 30px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-size:15.5px;line-height:1.55}
@@ -76,12 +78,13 @@
       `<div class="pwQ"><div class="pwN">${i + 1}</div><div class="pwB">${it.html}${work(it.work || 0, lang)}</div></div>`).join('');
     const key = o.items.map(it => `<li>${it.key || '—'}</li>`).join('');
     root.innerHTML = `<div class="pwBar" dir="${dir}">
-        <b>🖨️ ${T(lang, 'Print the quiz to answer on paper', 'اطبعي الكويز علشان تحلّي كتابة')}</b>
+        <b>🖨️ ${T(lang, 'Print or save the sheet to answer on paper', 'اطبعي الورقة أو احفظيها PDF لتحلّيها كتابةً')}</b>
         <label><input type="checkbox" id="pwK"> ${T(lang, 'Answer key on the last page', 'نموذج الإجابة في آخر صفحة')}</label>
         <label><input type="checkbox" id="pwNm" checked> ${T(lang, 'Name & date', 'الاسم والتاريخ')}</label>
-        <button class="pwGo" id="pwGo">🖨️ ${T(lang, 'Print / Save PDF', 'اطبعي / احفظي PDF')}</button>
+        <button class="pwPdf" id="pwPdf">⬇️ ${T(lang, 'Save PDF to the device', 'احفظي PDF على الجهاز')}</button>
+        <button class="pwGo" id="pwGo">🖨️ ${T(lang, 'Print', 'اطبعي')}</button>
         <button class="pwX" id="pwX">✕ ${T(lang, 'Close', 'إغلاق')}</button>
-        <span class="pwHint">${T(lang, 'On a phone: choose “Save as PDF” or a printer. Tip: print the answer key separately for Mum.', 'على الموبايل: اختاري «حفظ كـ PDF» أو الطابعة. نصيحة: اطبعي نموذج الإجابة لوحده لماما.')}</span>
+        <span class="pwHint">${T(lang, '⬇️ saves a PDF file straight to Downloads (works offline). 🖨️ sends it to a printer. Tick «Answer key» to add the answers on the last page for Mum.', '⬇️ يحفظ ملف PDF مباشرة في «التنزيلات» (ويعمل بدون إنترنت). 🖨️ للطابعة. علّمي «نموذج الإجابة» لتُضاف الإجابات في آخر صفحة لماما.')}</span>
       </div>
       <div class="pwSheet pwNoKey" id="pwSheet">
         <div class="pwHead"><div><h1>${o.title}</h1><div class="pwSub">${o.sub || ''}</div></div><div class="pwSub">${o.items.length} ${T(lang, 'questions', 'سؤال')}</div></div>
@@ -96,8 +99,82 @@
     root.querySelector('#pwK').onchange = e => sh.classList.toggle('pwNoKey', !e.target.checked);
     root.querySelector('#pwNm').onchange = e => sh.classList.toggle('pwNoName', !e.target.checked);
     root.querySelector('#pwGo').onclick = () => window.print();
+    const pb = root.querySelector('#pwPdf');
+    pb.onclick = async () => {
+      const old = pb.innerHTML; pb.disabled = true; pb.innerHTML = '⏳ ' + T(lang, 'Making the PDF…', 'جارٍ تجهيز الملف…');
+      try { await savePdf(sh, o.title, dir); pb.innerHTML = '✅ ' + T(lang, 'Saved — check Downloads', 'تم الحفظ — في «التنزيلات»'); }
+      catch (e) { console.error(e); pb.innerHTML = '⚠️ ' + T(lang, 'Could not make the PDF — use Print', 'تعذّر صنع الملف — استخدمي «اطبعي»'); }
+      setTimeout(() => { pb.disabled = false; pb.innerHTML = old; }, 4000);
+    };
     root.querySelector('#pwX').onclick = close;
     root.scrollTop = 0;
+  }
+  /* ---------- ⬇️ حفظ PDF مباشرة على الجهاز (بدون نافذة الطباعة؛ يعمل داخل التطبيق المثبّت وبدون إنترنت) ----------
+     نرسم الورقة صفحةً صفحة (A4) في صورة، ثم نجمع الصور في ملف PDF ونحمّله. لا نقطع سؤالًا بين صفحتين. */
+  const A4W = 794, A4H = 1123, MG = 38, CW = A4W - 2 * MG, CH = A4H - 2 * MG, SCALE = 2;
+  const toDataURL = src => fetch(src).then(r => r.blob()).then(b => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }));
+  async function savePdf(sheet, title, dir) {
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;left:-20000px;top:0;width:${CW}px;background:#fff`;
+    const clone = sheet.cloneNode(true); clone.removeAttribute('id');
+    clone.style.cssText = 'margin:0;max-width:none;padding:0;box-shadow:none;width:' + CW + 'px';
+    clone.querySelectorAll('.pwKey').forEach(k => { if (sheet.classList.contains('pwNoKey')) k.remove(); else k.style.marginTop = '0'; });
+    if (sheet.classList.contains('pwNoName')) clone.querySelectorAll('.pwName').forEach(n => n.remove());
+    const wrap = document.createElement('div'); wrap.dir = dir; wrap.className = 'pwPdfWrap'; wrap.appendChild(clone); box.appendChild(wrap);
+    document.body.appendChild(box);
+    /* رسومات SVG داخل الأسئلة: ننسخ ألوانها المحسوبة من صفحة المادة (لأن ملف الصورة لا يرى تنسيقات الصفحة) */
+    const SVGP = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'font-family', 'text-anchor', 'dominant-baseline'];
+    clone.querySelectorAll('svg, svg *').forEach(el => { const cs = getComputedStyle(el); SVGP.forEach(k => { const v = cs.getPropertyValue(k); if (v) el.style.setProperty(k, v); }); });
+    for (const im of clone.querySelectorAll('img')) { try { im.src = await toDataURL(im.src); } catch (e) { im.remove(); } }
+    /* أماكن قطع الصفحات: عند حدود الأسئلة، ونموذج الإجابة يبدأ في صفحة جديدة */
+    const atoms = []; const base = clone.getBoundingClientRect().top;
+    const add = (el, force) => { const r = el.getBoundingClientRect(); atoms.push({ t: r.top - base, b: r.bottom - base, force }); };
+    [...clone.children].forEach(el => { if (el.classList.contains('pwKey')) { const h = el.querySelector('h2'); if (h) add(h, true); el.querySelectorAll('li').forEach(li => add(li)); } else add(el); });
+    const total = clone.getBoundingClientRect().height, pages = []; let start = 0;
+    atoms.forEach(a => { if ((a.force && a.t > start + 1) || (a.b - start > CH && a.t > start + 1)) { pages.push([start, a.t]); start = a.t; } });
+    pages.push([start, Math.max(start + 1, total)]);
+    /* نرسم كل صفحة: SVG فيه الورقة (foreignObject) ← صورة ← لوحة رسم ← JPEG */
+    const css = (document.getElementById('pwCss') || {}).textContent || '';
+    const cssScreen = css.replace(/@media print\{[\s\S]*$/, '') + `.pwPdfWrap{font-family:'Baloo 2','Baloo Bhaijaan 2','Noto Naskh Arabic','Noto Sans Arabic',system-ui,sans-serif;color:#222;background:#fff}.pwSheet{font-size:15.5px;line-height:1.55}`;
+    const html = new XMLSerializer().serializeToString(wrap);
+    const imgs = [];
+    for (const [y0, y1] of pages) {
+      const h = Math.ceil(y1 - y0);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW * SCALE}" height="${h * SCALE}" viewBox="0 0 ${CW} ${h}"><foreignObject x="0" y="0" width="${CW}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${CW}px;height:${h}px;overflow:hidden;background:#fff"><style>${cssScreen.replace(/</g, '\\3c ')}</style><div style="margin-top:${-y0}px">${html}</div></div></foreignObject></svg>`;
+      const img = new Image(); img.decoding = 'sync';
+      await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+      const cv = document.createElement('canvas'); cv.width = CW * SCALE; cv.height = h * SCALE;
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      const jpg = cv.toDataURL('image/jpeg', 0.88);
+      imgs.push({ bytes: Uint8Array.from(atob(jpg.split(',')[1]), c => c.charCodeAt(0)), w: cv.width, h: cv.height, ch: h });
+    }
+    box.remove();
+    const blob = buildPdf(imgs);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = String(title || 'worksheet').replace(/<[^>]+>/g, '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80) + '.pdf';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  /* ملف PDF بسيط: كل صفحة A4 فيها صورة JPEG */
+  function buildPdf(imgs) {
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (n, body) => { offs[n] = len; put(`${n} 0 obj\n`); body(); put('\nendobj\n'); };
+    const PW = 595.28, PH = 841.89, k = PW / A4W, n = imgs.length;
+    put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => put(`<< /Type /Pages /Count ${n} /Kids [${imgs.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`));
+    imgs.forEach((im, i) => {
+      const pg = 3 + i * 3, xo = pg + 1, cs = pg + 2;
+      const w = CW * k, h = im.ch * k, x = MG * k, y = PH - MG * k - h;
+      obj(pg, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${xo} 0 R >> >> /Contents ${cs} 0 R >>`));
+      obj(xo, () => { put(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`); put(im.bytes); put('\nendstream'); });
+      const c = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im${i} Do Q`;
+      obj(cs, () => put(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`));
+    });
+    const total = 3 + n * 3, xref = len;
+    let t = `xref\n0 ${total}\n0000000000 65535 f \n`; for (let i = 1; i < total; i++) t += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    put(t + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
   }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   window.PRINT = { open, close, lines, work, esc, opts: (arr, four) => `<div class="pwOpts${four ? ' four' : ''}">${arr.map(x => `<div>${x}</div>`).join('')}</div>`, blank: s => `<span class="pwBlank${s ? ' s' : ''}"></span>` };

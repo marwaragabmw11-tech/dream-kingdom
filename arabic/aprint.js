@@ -4,10 +4,12 @@
   const E = window.SE, P = () => window.PRINT;
   const esc = s => P().esc(s);
   const nLines = t => Math.max(2, Math.min(6, Math.ceil(String(t || '').length / 48) + 1));
+  let lastP = null;
   function item(q) {
     const p = P(), B = p.blank();
     let h = `<div class="pwT">${q.q}</div>`, key = '';
-    if (q.p && window.APAS && APAS[q.p]) h = `<div class="pwT" style="font-weight:400;border-right:3px solid #ccc;padding-right:8px">${APAS[q.p]}</div>` + h;
+    const showP = q.p && q.p !== lastP; lastP = q.p || null;  /* الفقرة مرة واحدة لأسئلتها المتتالية */
+    if (showP && window.APAS && APAS[q.p]) h = `<div class="pwT" style="font-weight:400;border-right:3px solid #ccc;padding-right:8px">${APAS[q.p]}</div>` + h;
     if (q.fig && E.fig) h += `<div class="pwFig">${E.fig(q.fig)}</div>`;
     if (q.img) h += `<img class="pwImg" src="${q.img}" alt="">`;
     switch (q.t) {
@@ -35,7 +37,7 @@
   }
   window.SPRINT = (qs, title, sub) => P().open({
     title, sub, lang: 'ar', dir: 'rtl',
-    items: (() => { let last = null; return qs.map(q => { const it = item(q); if (q.sec && q.sec !== last) it.sec = q.sec; last = q.sec || last; return it; }); })(),
+    items: (() => { let last = null; lastP = null; return qs.map(q => { const it = item(q); if (q.sec && q.sec !== last) it.sec = q.sec; last = q.sec || last; return it; }); })(),
     note: '✍️ في «علل» ابدئي بـ«لأن»، وفي «الجمال» قولي: «تعبير مجازي؛ حيث صوّر…». في نموذج الإجابة الكلمات المهمة 🔑 التي تبحث عنها ماما وهي تصحح.'
   });
 })();
