@@ -126,17 +126,32 @@
     const SVGP = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'font-family', 'text-anchor', 'dominant-baseline'];
     clone.querySelectorAll('svg, svg *').forEach(el => { const cs = getComputedStyle(el); SVGP.forEach(k => { const v = cs.getPropertyValue(k); if (v) el.style.setProperty(k, v); }); });
     for (const im of clone.querySelectorAll('img')) { try { im.src = await toDataURL(im.src); } catch (e) { im.remove(); } }
+    /* نرسم ونقيس بنفس التنسيق بالضبط: ملف الصورة لا يرى خطوط الصفحة ولا تنسيقاتها، فنقيس داخل إطار معزول فيه نفس التنسيق فقط،
+       وإلا اختلفت الأطوال وانقطع آخر سطر في الصفحة (وهو ما حدث في نموذج الإجابة). */
+    const css = (document.getElementById('pwCss') || {}).textContent || '';
+    const FONT = "system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif";
+    const cssScreen = css.replace(/@media print\{[\s\S]*$/, '') + `.pwPdfWrap,.pwPdfWrap *{font-family:${FONT}!important}.pwPdfWrap{color:#222;background:#fff;width:${CW}px}.pwSheet{font-size:15.5px;line-height:1.55}`;
+    const html = new XMLSerializer().serializeToString(wrap);
+    box.remove();
+    const fr = document.createElement('iframe');
+    fr.style.cssText = `position:fixed;left:-20000px;top:0;width:${CW}px;height:${A4H}px;border:0`;
+    document.body.appendChild(fr);
+    const fd = fr.contentDocument; fd.open();
+    fd.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff}${cssScreen}</style></head><body>${html}</body></html>`); fd.close();
+    await new Promise(ok => setTimeout(ok, 60));
+    if (fd.fonts && fd.fonts.ready) { try { await fd.fonts.ready; } catch (e) {} }
+    const mclone = fd.querySelector('.pwPdfWrap').firstElementChild;
     /* أماكن قطع الصفحات: عند حدود الأسئلة، ونموذج الإجابة يبدأ في صفحة جديدة */
-    const atoms = []; const base = clone.getBoundingClientRect().top;
-    const add = (el, force) => { const r = el.getBoundingClientRect(); atoms.push({ t: r.top - base, b: r.bottom - base, force }); };
-    [...clone.children].forEach(el => { if (el.classList.contains('pwKey')) { const h = el.querySelector('h2'); if (h) add(h, true); el.querySelectorAll('li').forEach(li => add(li)); } else add(el); });
-    const total = clone.getBoundingClientRect().height, pages = []; let start = 0;
-    atoms.forEach(a => { if ((a.force && a.t > start + 1) || (a.b - start > CH && a.t > start + 1)) { pages.push([start, a.t]); start = a.t; } });
+    const atoms = []; const base = mclone.getBoundingClientRect().top;
+    const add = (el, force) => { const r = el.getBoundingClientRect(); atoms.push({ t: r.top - base, b: r.bottom - base, force, sec: el.classList.contains('pwSec') }); };
+    [...mclone.children].forEach(el => { if (el.classList.contains('pwKey')) { const h = el.querySelector('h2'); if (h) add(h, true); el.querySelectorAll('li').forEach(li => add(li)); } else add(el); });
+    const total = mclone.getBoundingClientRect().height + 6, pages = []; let start = 0;
+    fr.remove();
+    atoms.forEach((a, i) => { if ((a.force && a.t > start + 1) || (a.b - start > CH && a.t > start + 1)) {
+      const pv = atoms[i - 1], cut = pv && pv.sec && pv.t > start + 1 ? pv.t : a.t;  /* عنوان القسم لا يبقى وحده في آخر الصفحة */
+      pages.push([start, cut]); start = cut; } });
     pages.push([start, Math.max(start + 1, total)]);
     /* نرسم كل صفحة: SVG فيه الورقة (foreignObject) ← صورة ← لوحة رسم ← JPEG */
-    const css = (document.getElementById('pwCss') || {}).textContent || '';
-    const cssScreen = css.replace(/@media print\{[\s\S]*$/, '') + `.pwPdfWrap{font-family:'Baloo 2','Baloo Bhaijaan 2','Noto Naskh Arabic','Noto Sans Arabic',system-ui,sans-serif;color:#222;background:#fff}.pwSheet{font-size:15.5px;line-height:1.55}`;
-    const html = new XMLSerializer().serializeToString(wrap);
     const imgs = [];
     for (const [y0, y1] of pages) {
       const h = Math.ceil(y1 - y0);
@@ -148,7 +163,6 @@
       const jpg = cv.toDataURL('image/jpeg', 0.88);
       imgs.push({ bytes: Uint8Array.from(atob(jpg.split(',')[1]), c => c.charCodeAt(0)), w: cv.width, h: cv.height, ch: h });
     }
-    box.remove();
     const blob = buildPdf(imgs);
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = String(title || 'worksheet').replace(/<[^>]+>/g, '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80) + '.pdf';
