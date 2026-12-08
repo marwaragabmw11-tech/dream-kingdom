@@ -265,6 +265,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(3vw,10px) 30px;color:var(--m
   <nav class="dots" id="dots" aria-label="Scenes"></nav>
   <section id="act" aria-live="polite"></section>
   <section id="teach" dir="rtl" lang="ar"></section>
+  <section id="weekly" dir="rtl" lang="ar"></section>
 </main>
 <footer>Keys: ← → change scene · Space play/pause · C captions · A Arabic. Built from the Science Primary 4 book (Term 1), pages 6–103. All drawings are original.</footer>
 <script src="art.js"></script>
@@ -281,6 +282,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(3vw,10px) 30px;color:var(--m
 <script src="tools.js"></script>
 <script src="../../shared/teach.js"></script>
 <script src="teach.js"></script>
+<script src="weekly.js"></script>
 <script>
 /* 👩‍🏫 شرح المدرّسة تحت كل درس متحرك (من teach.js) */
 window.renderTeach = function (l) {
@@ -377,7 +379,7 @@ function renderLessons(){const C=les.ch;$('#htitle').firstChild.textContent=C.n=
 $('#chaps').innerHTML=CH.map(x=>`<button class="chap${x===C?' cur':''}" type="button" data-n="${x.n}" style="background:${x.color};color:${x.color}"><span style="color:#fff">${x.n===9?'Toolbox':'Ch '+x.n}</span></button>`).join('');
 $('#chaps').querySelectorAll('.chap').forEach(b=>b.onclick=()=>{const x=CH.find(y=>y.n===+b.dataset.n);if(x)openLesson(x.lessons[0].id,true)});const cc=$('#chaps .cur');if(cc)cc.scrollIntoView({block:'nearest',inline:'center'});
 $('#lessons').innerHTML=C.lessons.map(l=>`<button class="les${l.id===les.id?' cur':''}" type="button" data-id="${l.id}"><b>${/E$/.test(l.id)?'Enrichment':/^T/.test(l.id)?'Toolbox':'Lesson '+l.id}</b><span>${l.title.replace('Enrichment: ','')}</span><i></i></button>`).join('');
-$('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.id,true));if(window.renderTeach)renderTeach(les);updStars();const c=$('#lessons .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});updStars()}
+$('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.id,true));if(window.renderTeach)renderTeach(les);if(window.renderWeekly)renderWeekly(les);updStars();const c=$('#lessons .cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});updStars()}
 function render(){const sc=les.scenes[cur];$('#scene').innerHTML=`<svg viewBox="0 0 800 450" role="img" aria-label="${sc.t}">${sc.svg()}</svg>`;setStep(0);cap(sc.L[0]);
 const a=$('#act');a.innerHTML='';if(sc.act)sc.act(a,K);if(sc.enter)sc.enter(K);
 $('#dots').innerHTML=les.scenes.map((s,i)=>`<button class="dot${i===cur?' cur':''}" type="button" data-i="${i}">${i+1}. ${s.t}</button>`).join('');
