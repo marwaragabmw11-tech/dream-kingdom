@@ -54,6 +54,9 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 .qsec{font-weight:800;color:var(--brand);font-size:14px;margin-bottom:4px}
 .qhead{display:flex;align-items:center;gap:8px}.qn{background:var(--brand);color:#fff;border-radius:99px;min-width:30px;text-align:center;font-weight:800;padding:0 8px}.qstar{flex:1;font-size:20px}.qhead .icon{width:36px;height:36px}
 .qtext{font-size:18px;font-weight:700;margin:8px 0;line-height:1.55}
+.qtr{direction:rtl;text-align:right;background:#f3f0ff;color:#45397a;border-radius:12px;padding:6px 11px;margin:-2px 0 10px;font-size:15.5px;line-height:1.85;font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",system-ui,sans-serif}
+.fix .qtr{margin:6px 0 0;background:#ffffffb0}
+.bitr{direction:rtl;text-align:right;background:#f3f0ff;color:#3d3170;border-radius:14px;padding:8px 12px;margin:8px 0 4px;line-height:1.9;font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",system-ui,sans-serif}.bitr>b{display:block;font-size:13px;color:#7a6bb5}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts.two{grid-template-columns:1fr 1fr}
 .opt{border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 10px;font-weight:800;font-size:16.5px;text-align:start}.opt.sel{border-color:var(--brand2)}.ol{color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.chip{border:3px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 13px;font-weight:800;font-size:16px}.chip.sel{background:var(--brand2);border-color:var(--brand2);color:#fff}
@@ -112,6 +115,7 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 <script src="q1.js"></script>
 <script src="q2.js"></script>
 <script src="q3.js"></script>
+<script src="ict_ar.js"></script>
 <script src="../shared/print.js"></script>
 <script src="iengine.js"></script>
 <script src="../shared/teach.js"></script>
@@ -133,12 +137,14 @@ arT.onclick = () => { S.ar = !S.ar; E.save(); paintAr(); go(cur.v, cur.a, cur.b,
 paintAr();
 function toast(t) { const d = H('div', 'say', t); d.dir = 'auto'; Object.assign(d.style, { position: 'fixed', insetInline: '12px', bottom: '84px', zIndex: 60, textAlign: 'center', fontWeight: 800 }); document.body.appendChild(d); setTimeout(() => d.remove(), 2300); }
 /* block with its own English / Arabic switch */
+/* الإنجليزية كما في الكتاب، وتحتها الترجمة العربية ظاهرة دائمًا (الزر يخفيها أو يُظهرها) */
 function bi(en, ar, cls) {
-  const wrap = H('div', cls || ''); let useAr = E.isAr();
-  const body = H('div'), sw = H('button', 'langb');
-  const paint = () => { body.innerHTML = useAr ? ar : en; body.dir = useAr ? 'rtl' : 'ltr'; sw.textContent = useAr ? 'English' : 'ع  اشرحي بالعربي'; };
-  sw.onclick = () => { useAr = !useAr; paint(); E.pop(); };
-  wrap.append(body, sw); paint(); return wrap;
+  const wrap = H('div', cls || ''); let showAr = true; try { showAr = localStorage.getItem('ict-tr') !== '0'; } catch (e) {}
+  const body = H('div'), tr = H('div', 'bitr'), sw = H('button', 'langb');
+  body.innerHTML = en; body.dir = 'ltr'; tr.innerHTML = '<b>🇪🇬 بالعربي:</b>' + ar; tr.dir = 'rtl';
+  const paint = () => { tr.style.display = showAr ? '' : 'none'; sw.textContent = showAr ? 'إخفاء الترجمة' : 'ع  أظهري الترجمة بالعربي'; };
+  sw.onclick = () => { showAr = !showAr; try { localStorage.setItem('ict-tr', showAr ? '1' : '0'); } catch (e) {} paint(); E.pop(); };
+  wrap.append(body, tr, sw); paint(); return wrap;
 }
 /* ---- welcome ---- */
 const WEL = {

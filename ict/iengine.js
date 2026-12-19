@@ -50,6 +50,8 @@
     return cands.filter(c => c.sc > 0).slice(0, 2);
   };
   const qText = E.qText = q => q.q || '';
+  /* 🇪🇬 الترجمة العربية الكاملة للسؤال (ict_ar.js) */
+  const AR = E.ar = t => { const M = window.ICT_AR || {}; t = String(t || '').trim(); return M[t] || null; };
 
   /* ---------- answer text (for key / feedback / print) ---------- */
   E.answer = q => {
@@ -78,7 +80,7 @@
     const box = H('div', 'opts two'); let pick = null;
     [[true, '✔ True'], [false, '✘ False']].forEach(([v, l]) => { const bt = H('button', 'opt', l); bt.onclick = () => { if (b.locked) return; pick = v; [...box.children].forEach(c => c.classList.remove('sel')); bt.classList.add('sel'); b.check(); }; box.appendChild(bt); });
     b.body.appendChild(box);
-    return { check: () => pick == null ? null : (mark(box.children[pick ? 0 : 1], pick === q.a), pick === q.a), show: () => mark(box.children[q.a ? 0 : 1], true), noBtn: true, after: () => !q.a && q.fix ? `<b>Correct it:</b> ${esc(q.fix)}` : '', reset: () => [...box.children].forEach(c => c.classList.remove('bad', 'sel')) };
+    return { check: () => pick == null ? null : (mark(box.children[pick ? 0 : 1], pick === q.a), pick === q.a), show: () => mark(box.children[q.a ? 0 : 1], true), noBtn: true, after: () => !q.a && q.fix ? `<b>Correct it:</b> ${esc(q.fix)}` + (AR(q.fix) ? `<div class="qtr" dir="rtl">🇪🇬 التصحيح: ${esc(AR(q.fix))}</div>` : '') : '', reset: () => [...box.children].forEach(c => c.classList.remove('bad', 'sel')) };
   };
   W.fill = (q, b) => {
     const box = H('div', 'chips'); let pick = -1;
@@ -140,6 +142,7 @@
     const say = H('button', 'icon', '🔊'); say.title = 'Listen'; say.onclick = () => E.speak(qText(q) + (q.o ? '. ' + q.o.join(', ') : ''), 'en'); head.appendChild(say);
     c.appendChild(head);
     c.appendChild(H('div', 'qtext', q.t === 'odd' ? 'Cross out the odd word:' : esc(qText(q))));
+    { const tq = AR(q.t === 'odd' ? 'Cross out the odd word:' : qText(q)); if (tq) { const t = H('div', 'qtr', '🇪🇬 ' + esc(tq)); t.dir = 'rtl'; c.appendChild(t); } }
     const body = H('div', 'qbody'); c.appendChild(body);
     const fb = H('div', 'fb'), bar = H('div', 'qbtns'), help = H('div', 'help hide');
     const b = { body, locked: false, tries: 0 };
