@@ -38,6 +38,9 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
 #weekly .wopt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
 #weekly .wopt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 #weekly .wshow{border:0;border-radius:99px;background:var(--nile);color:#fff;font:700 15px 'Baloo Bhaijaan 2',sans-serif;padding:8px 16px;min-height:42px;cursor:pointer;margin-top:6px}
+#weekly .wtr{direction:rtl;text-align:right;color:#5b4b8a;background:#f5f1ff;border-radius:10px;padding:6px 10px;margin:4px 0 6px;font-size:15px;line-height:1.8}
+#weekly .wara{direction:rtl;text-align:right;margin-top:6px;font-weight:600;line-height:1.8}
+#weekly .wsay{border:0;background:#eef;border-radius:8px;cursor:pointer;font-size:15px;padding:0 6px;vertical-align:middle}
 #weekly .wans{background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:12px;padding:10px 12px;margin-top:8px}
 #weekly .wans b{display:block;font-size:14px;color:var(--ok)}
 #weekly .wans .en{direction:ltr;text-align:left;font-weight:700;font-family:var(--f)}
@@ -90,6 +93,7 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
       body.appendChild(wrap); head();
     }
 
+    function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/_{2,}/g, ' blank ')); u.lang = 'en-US'; u.rate = .85; const v = speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
     /* 🖨️ ورقة مطبوعة / PDF: الأسئلة ثم مفتاح الإجابات (مع الصيغ الأخرى المقبولة) في آخر صفحة */
     function printSheet(gs) {
       const P = window.PRINT; if (!P) return;
@@ -115,9 +119,12 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
     function mark(k, v, el) { rec[k] = v; S[W.key] = rec; save(); el.classList.toggle('ok', v === 1); el.classList.toggle('no', v === 0); head(); const sc = body.querySelector('.wscore'); if (sc) sc.textContent = `✓ ${score()} / ${total}`; }
 
     function card(q, k, n) {
+      const TR = window.sciAr ? sciAr(q.q, q.a || (q.o && q.o[0]) || '') : null;
       const el = document.createElement('div'); el.className = 'wq' + (rec[k] === 1 ? ' ok' : rec[k] === 0 ? ' no' : '');
-      el.innerHTML = `<div class="wqh"><span class="wn">${n + 1}</span><span class="wt"><bdi dir="ltr">${esc(q.t)}</bdi> · ${AR[q.t] || ''}</span></div><p class="wtxt">${esc(q.q)}</p>${q.fig ? `<div class="wfig">${q.fig}</div>` : ''}`;
-      const why = (q.why ? `<div class="wwhy">💡 ${esc(q.why)}</div>` : '') + (q.note ? `<div class="wnote">⚠️ ${esc(q.note)}</div>` : '');
+      el.innerHTML = `<div class="wqh"><span class="wn">${n + 1}</span><span class="wt"><bdi dir="ltr">${esc(q.t)}</bdi> · ${AR[q.t] || ''}</span></div><p class="wtxt">${esc(q.q)} <button type="button" class="wsay" title="اسمعي السؤال بالإنجليزية">🔊</button></p>${TR ? `<p class="wtr">🇪🇬 ${esc(TR[0])}</p>` : ''}${q.fig ? `<div class="wfig">${q.fig}</div>` : ''}`;
+      el.querySelector('.wsay').onclick = () => say(q.q);
+      const arA = TR ? `<div class="wara">🇪🇬 بالعربية: ${esc(TR[1])}</div>` : '';
+      const why = arA + (TR && TR[2] ? `<div class="wwhy" dir="rtl" style="text-align:right">🧠 ببساطة: ${esc(TR[2])}</div>` : '') + (q.why ? `<div class="wwhy">💡 ${esc(q.why)}</div>` : '') + (q.note ? `<div class="wnote">⚠️ ${esc(q.note)}</div>` : '');
       const extra = (q.alt && q.alt.length ? `<div class="walt"><b>✅ صيغ أخرى صحيحة (أي واحدة منها تُقبل)</b><ul>${q.alt.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (q.kw && q.kw.length ? `<div class="wkw"><b>🔑 المهم أن تكون في إجابتك هذه الأفكار:</b> ${q.kw.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '');
       if (q.o) {

@@ -43,6 +43,8 @@ h2{margin:4px 0 8px;font-size:22px}h3{margin:8px 0 6px}
 .qc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
 .qtag{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.qtag i{font-style:normal;font-size:12px;background:var(--pri-l);color:#5b3f99;border-radius:999px;padding:2px 9px;font-weight:700}
 .qt{font-size:19px;font-weight:700;margin:6px 0 10px;line-height:1.5}
+.qar{direction:rtl;text-align:right;background:#f5f1ff;color:#4a3d7a;border-radius:12px;padding:7px 11px;margin:-4px 0 10px;font-size:15.5px;line-height:1.85;font-family:'Baloo Bhaijaan 2','Noto Naskh Arabic',system-ui,sans-serif}
+.fb .qar{margin:8px 0 0;background:#ffffffb0}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fffdf8;border-radius:16px;padding:11px 13px;margin:8px 0;font-size:16.5px;line-height:1.45;transition:transform .1s}
 .opt:active{transform:scale(.98)}
 .opt.g{background:var(--ok-l);border-color:var(--ok);font-weight:700}.opt.r{background:var(--no-l);border-color:var(--no)}
@@ -120,6 +122,7 @@ a.mini{display:inline-block;color:inherit}
 <main></main>
 <div id="pop"></div>
 <script src="bank.js"></script>
+<script src="bank_ar.js"></script>
 <script src="../shared/print.js"></script>
 <script src="sprint.js"></script>
 <script>
@@ -309,13 +312,14 @@ function play(){const R=RUN,i=R.list[R.k],q=Q[i],p=P();let top='';
  else if(R.mode=='light')top='<div class="row" style="margin:0 0 10px"><span class="timer">⏱ <span id="tm">'+R.t+'</span></span><span class="chip">✅ '+R.right+'</span></div>';
  else top='<div class="bar" style="margin:0 0 10px"><i style="width:'+Math.round(R.k/R.list.length*100)+'%"></i></div>';
  const pk=R.picked,ans=q[4][0],paperQ=R.paper&&q[4].length==1&&(R.mode=='stage'||R.mode=='review');
+ const TRq=window.sciAr?sciAr(q[3],q[4][0]):null;
  let h='<div class="top"><button class="hb" data-a="quit">✖</button><b class="grow">'+E(R.title)+'</b>'+(R.mode!='light'&&R.mode!='boss'?'<span class="chip">'+(R.k+1)+'/'+R.list.length+'</span>':'')+(R.combo>=3?'<span class="chip">🔥×'+R.combo+'</span>':'')+'</div>'+top+
- '<div class="qc" dir="ltr"><div class="qtag"><i>'+LANDS[q[0]].e+' '+E(LANDS[q[0]].en)+'</i><i>'+q[1]+'</i><i>'+L[q[2]]+'</i>'+(q[7]?'<i>'+E(q[7])+'</i>':'')+'</div><div class="qt">'+W(q[3])+'</div>'+(q[8]&&SV[q[8]]?'<div class="ill">'+SV[q[8]]+'<small>Illustration made to help you (not from the book).</small></div>':'')+
+ '<div class="qc" dir="ltr"><div class="qtag"><i>'+LANDS[q[0]].e+' '+E(LANDS[q[0]].en)+'</i><i>'+q[1]+'</i><i>'+L[q[2]]+'</i>'+(q[7]?'<i>'+E(q[7])+'</i>':'')+'</div><div class="qt">'+W(q[3])+'</div>'+(TRq?'<div class="qar" dir="rtl">🇪🇬 '+E(TRq[0])+'</div>':'')+(q[8]&&SV[q[8]]?'<div class="ill">'+SV[q[8]]+'<small>Illustration made to help you (not from the book).</small></div>':'')+
  (R.mode!='light'?'<button class="mini" data-a="say" data-t="'+E(q[3])+'">🔊 Question</button>':'')+
  (paperQ?paperCard(R,i,q):R.opts.map((o,n)=>{let c='';if(pk!=null){if(o===ans)c=' g';else if(n===pk)c=' r';else c=' dim'}return '<button class="opt'+c+'" data-a="pick" data-i="'+n+'">'+E(o)+'</button>'}).join(''));
  if(pk!=null&&R.mode!='light'){const ok=paperQ?R.gr!='again':R.opts[pk]===ans,g=paperQ?R.gain:[10,15,20][q[2]];
   const head=paperQ?{perfect:'✅ Perfect writing! +'+g+' 🪙',almost:'👍 Almost! +'+g+' 🪙',again:'🔁 Try again next time. +'+g+' 🪙 for trying',self:'🙂 Self-checked. +'+g+' 🪙'}[R.gr]:(ok?'🌟 Great job! +'+g+' 🪙':'💪 Good try! The answer is:');
-  h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+head+'</b>'+(ok&&!paperQ?'':'<p><b>'+W(ans)+'</b></p>')+'<p>💡 '+W(q[5])+'</p><p>🌍 '+W(q[6])+'</p>';
+  h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+head+'</b>'+(ok&&!paperQ?'':'<p><b>'+W(ans)+'</b></p>')+'<p>💡 '+W(q[5])+'</p><p>🌍 '+W(q[6])+'</p>'+(TRq?'<div class="qar" dir="rtl">🇪🇬 <b>الإجابة بالعربية:</b> '+E(TRq[1])+'<br>🧠 <b>ببساطة:</b> '+E(TRq[2])+'</div>':'');
   if(!paperQ&&q[4].length==1&&ok)h+='<div class="paper">'+(R.bonusDone?'✍️ ✔ Written!':'✍️ <b>Bonus:</b> write this answer on paper and show Mum: up to +20 🪙 <div class="row"><button class="mini" data-a="judge" data-t="bonus">I wrote it ✍️</button></div>')+'</div>';
   if(!paperQ&&!ok)h+='<div class="paper">'+(R.forfeitDone?'⚖️ ✔ Challenge done!':'⚖️ <b>Referee’s challenge:</b> write the correct answer on paper 2 times, then show Mum. +10 🪙 <div class="row"><button class="mini" data-a="judge" data-t="forfeit">I did it ✍️</button></div>')+'</div>';
   h+='<div class="row"><button class="mini" data-a="say" data-t="'+E((ok&&!paperQ?'':'The answer is: '+ans+'. ')+q[5]+' For example: '+q[6])+'">🔊 Explain</button><span style="flex:1"></span><button class="btn" data-a="next">Next ▶</button></div></div>'}
