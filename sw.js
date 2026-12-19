@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = 'e75e72cc73';
+const VERSION = 'b6767f7707';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -50,6 +50,7 @@ const FILES = [
 "icons/science-512.png",
 "icons/social-192.png",
 "icons/social-512.png",
+"ict/ict_ar.js",
 "ict/iengine.js",
 "ict/index.html",
 "ict/lessons.js",
