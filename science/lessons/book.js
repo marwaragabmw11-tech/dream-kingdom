@@ -9,7 +9,7 @@
 (function () {
   const P = window.PONY = { ch: [], add(c) { this.ch.push(c); this.ch.sort((a, b) => a.n - b.n); } };
   const KEY = 'sci-pony-v1';
-  let S = { at: '', hide: false, slow: false, stars: {} };
+  let S = { at: '1-1', hide: false, slow: false, stars: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -157,10 +157,10 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
       if (b.dataset.ok === '1') { b.classList.add('right'); q.classList.add('ok'); f.innerHTML = 'Correct! ' + md(why || ''); if (!q.dataset.miss) { (S.stars[l.id] = S.stars[l.id] || {})[q.dataset.i] = 1; save(); st(l); } }
       else { q.dataset.miss = 1; b.classList.add('wrong'); f.textContent = 'Not yet, try again. · حاولي مرة ثانية'; } }
   }
-  P.open = id => { if (document.body.classList.contains('playing')) { const p = document.getElementById('play'); p && p.click(); } document.body.classList.add('bookmode'); const h = document.getElementById('bookBtn'); if (h) h.textContent = '🎬 الدروس المتحركة'; const t = document.getElementById('htitle'); if (t && !P.ht) { P.ht = t.innerHTML; t.innerHTML = 'Pony · Science Primary 4<small dir="rtl" lang="ar">شرح الكتاب جملة بجملة مع الترجمة</small>'; } draw(id || S.at, true); };
+  P.open = id => { if (document.body.classList.contains('playing')) { const p = document.getElementById('play'); p && p.click(); } document.body.classList.add('bookmode'); const h = document.getElementById('bookBtn'); if (h) h.textContent = '🎬 الدروس المتحركة'; const t = document.getElementById('htitle'); if (t && !P.ht) { P.ht = t.innerHTML; t.innerHTML = 'Pony · Science Primary 4<small dir="rtl" lang="ar">شرح دروس الكتاب إنجليزي وعربي</small>'; } draw(id || S.at, true); };
   P.close = () => { hush(); document.body.classList.remove('bookmode', 'hidear'); V.innerHTML = ''; const t = document.getElementById('htitle'); if (t && P.ht) { t.innerHTML = P.ht; P.ht = ''; } const h = document.getElementById('bookBtn'); if (h) h.textContent = '📘 كتاب Pony'; };
   /* زر تحت كل درس متحرك يفتح نفس الدرس من ركن الكتاب */
-  P.link = l => { const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
+  P.link = l => { const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.id === l.id) || all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
   P.start = () => {
     V = document.createElement('section'); V.id = 'bookView'; V.setAttribute('aria-label', 'Pony book'); document.querySelector('main').after(V); V.addEventListener('click', click);
     const h = document.createElement('button'); h.type = 'button'; h.id = 'bookBtn'; h.className = 'bookBtn'; h.textContent = '📘 كتاب Pony'; document.getElementById('openW').before(h);

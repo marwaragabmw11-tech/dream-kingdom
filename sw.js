@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = 'eb177fe0d5';
+const VERSION = '3816a52cac';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -106,6 +106,12 @@ const FILES = [
 "science/lessons/art.js",
 "science/lessons/art2.js",
 "science/lessons/book.js",
+"science/lessons/book_1.js",
+"science/lessons/book_2.js",
+"science/lessons/book_3.js",
+"science/lessons/book_4.js",
+"science/lessons/book_5.js",
+"science/lessons/book_6.js",
 "science/lessons/book_7.js",
 "science/lessons/book_8.js",
 "science/lessons/ch1.js",
