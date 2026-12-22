@@ -135,6 +135,7 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
     V.querySelectorAll('.bpic [data-r]').forEach(e => e.classList.add('shown')); V.querySelectorAll('.bpic [data-a]').forEach(e => e.classList.add('act'));
     V.querySelectorAll('.bpic .lstars').forEach(e => e.textContent = '');
     if (top) scrollTo(0, 0);
+    if (window.INK) INK.refresh();
   }
   const st = l => { const e = document.getElementById('bSt'); if (e) e.textContent = `نجومك هنا: ${Object.keys(S.stars[l.id] || {}).length} من ${l.q.length}`; };
   function readAll(btn) {
@@ -158,9 +159,10 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
       else { q.dataset.miss = 1; b.classList.add('wrong'); f.textContent = 'Not yet, try again. · حاولي مرة ثانية'; } }
   }
   P.open = id => { if (document.body.classList.contains('playing')) { const p = document.getElementById('play'); p && p.click(); } document.body.classList.add('bookmode'); const h = document.getElementById('bookBtn'); if (h) h.textContent = '🎬 الدروس المتحركة'; const t = document.getElementById('htitle'); if (t && !P.ht) { P.ht = t.innerHTML; t.innerHTML = 'Pony · Science Primary 4<small dir="rtl" lang="ar">شرح دروس الكتاب إنجليزي وعربي</small>'; } draw(id || S.at, true); };
-  P.close = () => { hush(); document.body.classList.remove('bookmode', 'hidear'); V.innerHTML = ''; const t = document.getElementById('htitle'); if (t && P.ht) { t.innerHTML = P.ht; P.ht = ''; } const h = document.getElementById('bookBtn'); if (h) h.textContent = '📘 كتاب Pony'; };
+  P.close = () => { hush(); document.body.classList.remove('bookmode', 'hidear'); V.innerHTML = ''; if (window.INK) setTimeout(INK.refresh, 0); const t = document.getElementById('htitle'); if (t && P.ht) { t.innerHTML = P.ht; P.ht = ''; } const h = document.getElementById('bookBtn'); if (h) h.textContent = '📘 كتاب Pony'; };
   /* زر تحت كل درس متحرك يفتح نفس الدرس من ركن الكتاب */
   P.link = l => { const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.id === l.id) || all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
+  window.INK_KEY = () => document.body.classList.contains('bookmode') ? 'sci-book-' + S.at : location.pathname + location.hash;
   P.start = () => {
     V = document.createElement('section'); V.id = 'bookView'; V.setAttribute('aria-label', 'Pony book'); document.querySelector('main').after(V); V.addEventListener('click', click);
     const h = document.createElement('button'); h.type = 'button'; h.id = 'bookBtn'; h.className = 'bookBtn'; h.textContent = '📘 كتاب Pony'; document.getElementById('openW').before(h);

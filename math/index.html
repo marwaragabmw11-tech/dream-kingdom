@@ -400,7 +400,7 @@ const tabs = document.getElementById('tabs');
 tabs.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
 document.getElementById('home-t').onclick = () => go('home');
 let cur = { v: 'home' };
-function go(v, a, b, keepScroll) {
+function go(v, a, b, keepScroll) { if (window.INK) INK.view(v, a, b);
   try { speechSynthesis.cancel(); } catch(e) {}
   const y = window.scrollY;
   cur = { v, a, b };
@@ -593,5 +593,6 @@ go('home');
 })();
 </script>
 <script src="../shared/offline.js"></script>
+<script src="../shared/ink.js"></script>
 </body>
 </html>
