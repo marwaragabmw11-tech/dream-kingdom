@@ -25,6 +25,12 @@
 .us-alt{margin:2px 0 0;padding-top:4px;border-top:1px dashed light-dark(#ddd,#444)}.us-alt i{display:block;font-style:normal;font-size:13px;font-weight:700;opacity:.65;direction:rtl;text-align:right}
 .us-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:8px}
 .us-g .us-ln{margin:0;text-align:center}.us-g .us-ln .e,.us-g .us-ln .a{text-align:center}.us-g .us-ln .e{font-weight:800}
+.us.top{margin:12px 0 18px;border:3px solid #f2a900;box-shadow:0 6px 18px rgba(242,169,0,.25)}
+.us.top summary{font-size:21px;padding:16px;background:linear-gradient(90deg,#ffd76a,#ffeeb0);color:#1d2a3a}
+.us.top details+details summary{background:linear-gradient(90deg,#9fd3ff,#d9eeff)}
+.us.top summary .hint{display:block;font-size:13px;font-weight:700;opacity:.7}
+.us.top summary>span{flex:1}
+.us-jump{display:block;width:100%;margin:14px 0;border:3px dashed #f2a900;background:light-dark(#fff8df,#2d2614);color:inherit;border-radius:18px;padding:12px;font:800 18px "Baloo Bhaijaan 2",system-ui,sans-serif;cursor:pointer}
 .us-ln:focus-visible,.us summary:focus-visible{outline:3px solid #f2a900;outline-offset:1px}`;
   document.head.appendChild(css);
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -39,18 +45,34 @@
     u.onend = u.onerror = () => el.classList.remove('now'); syn.speak(u);
   }
   const ln = (x, cls, tag) => `<button type="button" class="us-ln ${cls || ''}">${tag ? `<span class="us-tag">${tag}</span>` : ''}<span class="e" lang="en">${md(x[0])}</span><span class="a" lang="ar">${md(x[1])}</span>${x[2] && x[2].length ? `<span class="us-alt"><i>إجابة مقبولة أيضًا:</i>${x[2].map(y => `<span class="e" lang="en">${md(y[0])}</span><span class="a" lang="ar">${md(y[1])}</span>`).join('')}</span>` : ''}</button>`;
-  function render(d) {
-    const box = document.createElement('section'); box.className = 'us'; box.dir = 'rtl';
-    let h = `<details open><summary>📝 Unit summary <small>ملخص الوحدة</small></summary><div class="in">`;
+  function render(d, o) {
+    o = o || {};
+    const box = document.createElement('section'); box.className = 'us' + (o.top ? ' top' : ''); box.dir = 'rtl';
+    const hint = o.top ? '<small class="hint">👆 اضغطي هنا لتفتحي · اضغطي على أي جملة لتسمعيها</small>' : '';
+    let h = `<details${o.top ? '' : ' open'}><summary><span>📝 Unit summary <small>ملخص الوحدة${o.top ? ': أهم المعلومات + علّلي + النتيجة' : ''}</small>${hint}</span></summary><div class="in">`;
     if (d.facts) h += `<h4>⭐ Key facts · أهم المعلومات</h4>` + d.facts.map(x => ln(x, 'us-k')).join('');
     if (d.why) h += `<h4>🔍 Give reason · علّلي (because / لأن)</h4>` + d.why.map(x => ln(x, 'us-w')).join('');
     if (d.ifs) h += `<h4>➡️ What happens if…? · النتيجة</h4>` + d.ifs.map(x => ln(x, 'us-i')).join('');
     if (d.tips) h += `<h4>⚠️ Be careful · انتبهي</h4>` + d.tips.map(x => ln(x, 'us-t')).join('');
     h += `</div></details>`;
-    if (d.words && d.words.length) h += `<details><summary>🔤 Quiz words <small>كلمات الكويزات اللي مش في الشرح</small></summary><div class="in"><div class="us-g">${d.words.map(x => ln(x)).join('')}</div>${d.exam ? `<h4>❓ Question words · كلمات الأسئلة</h4><div class="us-g">${EXAM.map(x => ln(x)).join('')}</div>` : ''}</div></details>`;
+    if (d.words && d.words.length) h += `<details><summary><span>🔤 Quiz words <small>كلمات الكويزات اللي مش في الشرح</small>${hint}</span></summary><div class="in"><div class="us-g">${d.words.map(x => ln(x)).join('')}</div>${d.exam ? `<h4>❓ Question words · كلمات الأسئلة</h4><div class="us-g">${EXAM.map(x => ln(x)).join('')}</div>` : ''}</div></details>`;
     box.innerHTML = h;
     box.addEventListener('click', e => { const b = e.target.closest('.us-ln'); if (!b) return; const a = e.target.closest('.a'); const t = a ? a.textContent : (b.querySelector('.e').textContent || b.querySelector('.a').textContent); speak(t, !!a || !b.querySelector('.e').textContent, b); });
     return box;
   }
-  window.UNITSUM = { render, EXAM };
+  // زرار في آخر الوحدة يرجّعها للملخص اللي في أولها ويفتحه
+  function jump(box) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'us-jump'; b.dir = 'rtl';
+    b.textContent = '⬆️ 📝 راجعي ملخص الوحدة وكلمات الكويزات';
+    b.onclick = () => { const d = box.querySelector('details'); if (d) d.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    return b;
+  }
+  // يحط الملخص بعد عنوان الوحدة مباشرة، وزرار الرجوع له في آخرها
+  function place(d, after, end) {
+    const box = render(d, { top: true });
+    if (after && after.parentNode) after.after(box);
+    if (end) end.appendChild(jump(box));
+    return box;
+  }
+  window.UNITSUM = { render, jump, place, EXAM };
 })();

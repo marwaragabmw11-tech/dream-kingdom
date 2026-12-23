@@ -179,6 +179,7 @@ V.lessons = (uid) => {
   app.appendChild(H('h2', '', '📚 Lessons'));
   UNITS.forEach(u => {
     app.appendChild(H('div', 'uhead', `${u.emoji} Unit ${u.n}: ${u.en}<small dir="rtl">${u.ar}</small>`)).style.background = u.color;
+    const sumBox = window.UNITSUM && window.ENG_SUM && ENG_SUM[u.id] ? app.appendChild(UNITSUM.render(ENG_SUM[u.id], { top: true })) : null;
     u.lessons.forEach(l => {
       const c = H('div', 'lesson'); const hd = H('div', 'lhead', `<h3>${l.emoji} ${l.n}. ${l.en}</h3>`); hd.style.background = u.color; hd.appendChild(H('small', '', l.ar)).dir = 'rtl';
       const ways = H('div', 'ways'), body = H('div', 'wbody');
@@ -195,7 +196,7 @@ V.lessons = (uid) => {
       WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
       c.append(hd, ways, body); app.appendChild(c); show((window.ENG_TEACH || {})[u.id + 'l' + l.n] ? 'teach' : 'story');
     });
-    if (window.UNITSUM && window.ENG_SUM && ENG_SUM[u.id]) app.appendChild(UNITSUM.render(ENG_SUM[u.id]));
+    if (sumBox) app.appendChild(UNITSUM.jump(sumBox));
   });
 };
 const setItem = (s, tab) => { const got = setStars(s); const b = H('button', 'item', `<b>${s.kind === 'ex' ? (E.lessonOf(s.unit, s.lesson) || {}).emoji || '✏️' : s.kind === 'model' ? '📝' : s.kind === 'month' ? '📅' : '🎯'}</b><div><span style="display:block">${esc(s.title)}</span><small>Unit ${s.unit}${s.lesson ? ' · ' + esc(E.lessonOf(s.unit, s.lesson).en) : ''} · ${s.qs.length} questions</small><div class="prog"><i style="width:${got / s.qs.length * 100}%"></i></div></div><span class="pill">${got}/${s.qs.length} ⭐</span>`); b.onclick = () => go('set', s.id, tab); return b; };

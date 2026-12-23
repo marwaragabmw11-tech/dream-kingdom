@@ -253,6 +253,7 @@ V.unit = (id) => {
   const u = SUNITS.find(x => x.id === id), ui = SUNITS.indexOf(u);
   back('كل الوحدات', () => go('learn'));
     app.appendChild(H('h2', '', `${u.emoji} الوحدة ${['الأولى', 'الثانية', 'الثالثة'][ui]}: ${u.t}`));
+  if (window.UNITSUM && window.AR_SUM && AR_SUM[id]) app.appendChild(UNITSUM.render(AR_SUM[id], { top: true }));
   u.lessons.forEach((l, li) => {
     const c = H('div', 'lesson'); const hd = H('div', 'lhead', `<h3>${l.icon} الدرس ${li + 1}: ${l.t}</h3>`); hd.style.background = u.color;
     const ways = H('div', 'ways'), body = H('div', 'wbody');
@@ -280,7 +281,7 @@ V.unit = (id) => {
     const sp = H('button', 'btn ghost sm', '🔊 استمعي إلى القصة'); sp.onclick = () => E.speak(st.story); body.appendChild(sp);
     c.append(hd, body); app.appendChild(c);
   });
-  if (window.UNITSUM && window.AR_SUM && AR_SUM[id]) app.appendChild(UNITSUM.render(AR_SUM[id]));
+  if (window.UNITSUM && window.AR_SUM && AR_SUM[id]) app.appendChild(UNITSUM.jump(app.querySelector('.us.top')));
   const s = H('div', 'section', '<h3>📝 كويزات هذه الوحدة</h3>');
   s.appendChild(uexamBtn(id));
   WEEKS.filter(w => w.unit.id === id).forEach(w => { const b = H('button', 'btn ghost', `${w.title} <small>(ص ${w.page})</small>`); b.style.margin = '4px'; b.onclick = () => go('week', w.id); s.appendChild(b); });
