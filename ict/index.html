@@ -117,6 +117,8 @@ h2{font-size:23px;margin:6px 0 10px}h3{font-size:18px;margin:6px 0}
 <script src="q3.js"></script>
 <script src="ict_ar.js"></script>
 <script src="../shared/print.js"></script>
+<script src="../shared/unitsum.js"></script>
+<script src="summary.js"></script>
 <script src="iengine.js"></script>
 <script src="../shared/teach.js"></script>
 <script src="teach.js"></script>
@@ -196,6 +198,7 @@ V.lessons = (uid) => {
       WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
       c.append(hd, ways, body); app.appendChild(c); show((window.ICT_TEACH || {})['u' + u.n + 'l' + l.n] ? 'teach' : 'story');
     });
+    if (window.UNITSUM && window.ICT_SUM && ICT_SUM[u.id]) app.appendChild(UNITSUM.render(ICT_SUM[u.id]));
   });
 };
 const setItem = (s, tab) => { const got = setStars(s); const b = H('button', 'item', `<b>${s.kind === 'ex' ? (E.lessonOf(s.unit, s.lesson) || {}).emoji || '✏️' : s.kind === 'model' ? '📝' : s.kind === 'month' ? '📅' : s.kind === 'final' ? '🏛️' : '🎯'}</b><div><span style="display:block">${esc(s.title)}</span><small>${s.unit ? 'Unit ' + s.unit : 'Both units'}${s.lesson ? ' · ' + esc(E.lessonOf(s.unit, s.lesson).en) : ''} · ${s.qs.length} questions</small><div class="prog"><i style="width:${got / s.qs.length * 100}%"></i></div></div><span class="pill">${got}/${s.qs.length} ⭐</span>`); b.onclick = () => go('set', s.id, tab); return b; };
