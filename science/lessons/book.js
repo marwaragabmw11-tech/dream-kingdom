@@ -65,6 +65,11 @@ body:not(.bookmode)>#bookView{display:none}
 .bgr{border:2px dashed var(--bk);border-radius:16px;padding:6px;margin:12px 0}
 .bgr .show{border:0;background:#0f7f78;color:#fff;border-radius:99px;padding:6px 16px;font:700 15px "Baloo Bhaijaan 2",sans-serif;min-height:44px;cursor:pointer;margin:2px 10px 8px}
 .bgr .ans .ln{background:color-mix(in srgb,var(--ok) 11%,transparent)}
+.bbc,.brs{border-radius:16px;padding:4px 6px;margin:10px 0;background:color-mix(in srgb,#1d6fa5 10%,var(--card));border-inline-start:5px solid #1d6fa5}
+.brs{background:color-mix(in srgb,#f28c28 12%,var(--card));border-inline-start-color:#f28c28}
+.bbc::before{content:"🔍 Because · السبب";display:block;font:700 14px "Baloo Bhaijaan 2","Baloo 2",sans-serif;padding:6px 10px 0;color:light-dark(#1d6fa5,#7cc0ee)}
+.brs::before{content:"➡️ If… → Result · النتيجة";display:block;font:700 14px "Baloo Bhaijaan 2","Baloo 2",sans-serif;padding:6px 10px 0;color:light-dark(#a95600,#ffb46b)}
+.balt{margin:0 10px 6px;padding-top:4px;border-top:1px dashed var(--line)}.balt>span{display:block;font:700 13px "Baloo Bhaijaan 2",sans-serif;color:var(--muted);text-align:right}
 .bnote{direction:rtl;text-align:right;font:600 17px/1.8 "Baloo Bhaijaan 2",sans-serif;background:color-mix(in srgb,#7b5cd6 13%,var(--card));border-radius:16px;padding:10px 14px;margin:12px 0}
 .bwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:8px;margin:8px 0}
 .bwords .ln{background:var(--card);border:2px solid var(--line);margin:0;text-align:center;font-weight:800}
@@ -105,6 +110,9 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
     steps: x => `<div class="bsteps">${x.map(y => ln(y[0], y[1])).join('')}</div>`,
     flow: x => `<div class="bflow">${x.map(y => ln(y[0], y[1])).join('<div class="dn" aria-hidden="true">⬇</div>')}</div>`,
     tbl: (h, r) => `<div class="btw"><table class="bt"><tr>${h.map(c => `<th>${cell(c)}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`,
+    bc: (e, a, alt) => `<div class="bbc">${ln(e, a)}${alt ? `<div class="balt"><span dir="rtl" lang="ar">إجابة مقبولة أيضًا:</span>${alt.map(x => ln(x[0], x[1])).join('')}</div>` : ''}</div>`,
+    rs: (e, a, alt) => `<div class="brs">${ln(e, a)}${alt ? `<div class="balt"><span dir="rtl" lang="ar">إجابة مقبولة أيضًا:</span>${alt.map(x => ln(x[0], x[1])).join('')}</div>` : ''}</div>`,
+    qw: w => `<div class="bwords">${w.map(x => ln(x[0], x[1])).join('')}</div>`,
     pic, note: a => `<div class="bnote">🐱 ${md(a)}</div>`,
     gr: (q, qa, an) => `<div class="bgr">${ln(q, qa)}<button type="button" class="show">فكّري ثم اضغطي: ${an.length > 1 ? 'إجابات مقبولة' : 'الإجابة'}</button><div class="ans" hidden>${an.map(x => ln(x[0], x[1])).join('')}</div></div>`
   };
