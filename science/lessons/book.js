@@ -21,7 +21,10 @@ body.bookmode>main,body.bookmode>footer,body.bookmode #openW,body.bookmode .star
 body:not(.bookmode)>#bookView{display:none}
 .bookBtn{border:0;background:#ffd166;color:#1d2a3a;border-radius:99px;padding:4px 14px;font:800 15px "Baloo Bhaijaan 2","Baloo 2",sans-serif;cursor:pointer;min-height:40px}
 #bookGo{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#0f7f78;color:#fff;cursor:pointer;margin-top:14px}
-#bookGo small{opacity:.9;font-size:13px}
+#bookGo small,#sumGo small{opacity:.9;font-size:13px}
+#sumGo{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#f2a900;color:#1d2a3a;cursor:pointer;margin-top:10px}#sumGo small{display:block}
+.les.sumchip{background:#fff1c9!important;border-color:#f2a900!important;color:#1d2a3a!important}
+#bookView .bl button[data-l$='-S'],#bookView .bl button[data-l$='-W']{background:#fff1c9;border-color:#f2a900;color:#1d2a3a}#bookView .bl button.cur[data-l$='-S'],#bookView .bl button.cur[data-l$='-W']{background:#f2a900}
 #bookView{--bk:light-dark(#0f7f78,#4fc4bb);--hl:light-dark(#fff3cf,#3b3218);max-width:860px;margin:0 auto;padding:12px max(3vw,12px) 60px}
 #bookView .ar{display:block;font-family:"Baloo Bhaijaan 2","Baloo 2",sans-serif}
 #bookView .bnav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
@@ -169,7 +172,15 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
   P.open = id => { if (document.body.classList.contains('playing')) { const p = document.getElementById('play'); p && p.click(); } document.body.classList.add('bookmode'); const h = document.getElementById('bookBtn'); if (h) h.textContent = '🎬 الدروس المتحركة'; const t = document.getElementById('htitle'); if (t && !P.ht) { P.ht = t.innerHTML; t.innerHTML = 'Pony · Science Primary 4<small dir="rtl" lang="ar">شرح دروس الكتاب إنجليزي وعربي</small>'; } draw(id || S.at, true); };
   P.close = () => { hush(); document.body.classList.remove('bookmode', 'hidear'); V.innerHTML = ''; if (window.INK) setTimeout(INK.refresh, 0); const t = document.getElementById('htitle'); if (t && P.ht) { t.innerHTML = P.ht; P.ht = ''; } const h = document.getElementById('bookBtn'); if (h) h.textContent = '📘 كتاب Pony'; };
   /* زر تحت كل درس متحرك يفتح نفس الدرس من ركن الكتاب */
-  P.link = l => { const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.id === l.id) || all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
+  P.link = l => {
+    const c = P.ch.find(x => x.n === +String(l.id)[0]), nav = document.getElementById('lessons');
+    let sb = document.getElementById('sumGo');
+    if (!sb) { sb = document.createElement('button'); sb.type = 'button'; sb.id = 'sumGo'; sb.dir = 'rtl'; sb.lang = 'ar'; const g = document.getElementById('bookGo'); if (g) g.after(sb); }
+    if (c && c.lessons.some(x => x.id === c.n + '-S')) {
+      sb.hidden = false; sb.innerHTML = `📝 ملخص Chapter ${c.n} (علّلي + النتيجة) <small>و🔤 كلمات الكويزات المترجمة</small>`; sb.onclick = () => P.open(c.n + '-S');
+      if (nav && !nav.querySelector('.sumchip')) [[c.n + '-S', '📝 Summary', 'ملخص الشابتر'], [c.n + '-W', '🔤 Quiz Words', 'كلمات الكويزات']].forEach(([id, t, a]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'les sumchip'; b.innerHTML = `<b>${t}</b><span dir="rtl">${a}</span><i></i>`; b.onclick = () => P.open(id); nav.appendChild(b); });
+    } else sb.hidden = true;
+    const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.id === l.id) || all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
   window.INK_KEY = () => document.body.classList.contains('bookmode') ? 'sci-book-' + S.at : location.pathname + location.hash;
   P.start = () => {
     V = document.createElement('section'); V.id = 'bookView'; V.setAttribute('aria-label', 'Pony book'); document.querySelector('main').after(V); V.addEventListener('click', click);
