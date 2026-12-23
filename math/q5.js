@@ -45,19 +45,19 @@ C:[
 
 {id:'w11',title:'Weekly Assessment: Estimation, multiplication & division',page:57,models:{
 A:[
-{t:'mcq',q:'The estimation of the product 673 × 4, using the first digit on the left, is ……',o:['2,800','2,400','280','240'],a:1,s:['نسيب أول رقم من الشمال ونصفّر الباقي: 673 ← 600','600 × 4 = 6 × 4 مع صفرين = 2,400']},
+{t:'mcq',q:'The estimation of the product 673 × 4, using the first digit on the left, is ……',o:['2,800','2,400','280','240'],a:0,s:['نقرّب 673 لأقرب مئة (خانة أول رقم من الشمال): الرقم اللي بعد الـ6 هو 7 ← نزوّد ← 700','700 × 4 = 7 × 4 مع صفرين = 2,800']},
 {t:'num',q:'Find the result: 60 × 60',a:'3600',s:['6 × 6 = 36','عندنا صفرين (واحد من كل 60) ← 3,600']},
 {t:'num',q:'Find the result: 492 ÷ 4',a:'123',s:['نقسم 492 لحتت سهلة: 400 + 80 + 12','400 ÷ 4 = 100 ، 80 ÷ 4 = 20 ، 12 ÷ 4 = 3','100 + 20 + 3 = 123','نتأكد: 123 × 4 = 492 ✔']},
 {t:'mult',how:'pp',x:158,y:3,q:'Find the result: 158 × 3'},
 {t:'num',q:'Aya sold 6 paintings, and the price of each painting is 275 pounds. How much did Aya earn?',a:'1650',unit:'pounds',s:['كل لوحة 275 وباعت 6 ← نضرب: 275 × 6','200 × 6 = 1,200','70 × 6 = 420','5 × 6 = 30','1,200 + 420 + 30 = 1,650 جنيه']}],
 B:[
-{t:'mcq',q:'The estimation of the product 875 × 3, using the first digit on the left, is ……',o:['2,700','2,400','270','240'],a:1,s:['875 ← 800','800 × 3 = 2,400']},
+{t:'mcq',q:'The estimation of the product 875 × 3, using the first digit on the left, is ……',o:['2,700','2,400','270','240'],a:0,s:['875 ← 900 (الرقم اللي بعد الـ8 هو 7، أكبر من 5)','900 × 3 = 2,700']},
 {t:'num',q:'Find the result: 50 × 50',a:'2500',s:['5 × 5 = 25','صفرين ← 2,500']},
 {t:'num',q:'Find the result: 545 ÷ 5',a:'109',s:['545 = 500 + 45','500 ÷ 5 = 100 ، 45 ÷ 5 = 9','100 + 9 = 109']},
 {t:'mult',how:'pp',x:198,y:6,q:'Find the result: 198 × 6'},
 {t:'num',q:'Hossam wants to know the number of tires in 532 cars; each car has 4 tires. What is the total number of tires?',a:'2128',unit:'tires',s:['كل عربية 4 كاوتش ← 532 × 4','500 × 4 = 2,000','30 × 4 = 120','2 × 4 = 8','2,000 + 120 + 8 = 2,128']}],
 C:[
-{t:'mcq',q:'The estimation of the product 475 × 6, using the first digit on the left, is ……',o:['3,000','2,400','300','240'],a:1,s:['475 ← 400','400 × 6 = 2,400']},
+{t:'mcq',q:'The estimation of the product 475 × 6, using the first digit on the left, is ……',o:['3,000','2,400','300','240'],a:0,s:['475 ← 500 (الرقم اللي بعد الـ4 هو 7، أكبر من 5)','500 × 6 = 3,000']},
 {t:'num',q:'Find the result: 70 × 70',a:'4900',s:['7 × 7 = 49','صفرين ← 4,900']},
 {t:'num',q:'Find the result: 378 ÷ 6',a:'63',s:['378 = 360 + 18','360 ÷ 6 = 60 ، 18 ÷ 6 = 3','60 + 3 = 63']},
 {t:'mult',how:'pp',x:503,y:8,q:'Find the result: 503 × 8'},

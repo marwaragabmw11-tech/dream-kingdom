@@ -93,14 +93,14 @@ u7: {
   facts: [
     ['**Area model:** 36 × 7 → (30 × 7) + (6 × 7) = 210 + 42 = **252**.', '**نموذج المساحة:** 36 × 7 ← (30 × 7) + (6 × 7) = 210 + 42 = **252**.'],
     ['**Distributive property / partial products:** 375 × 4 = 1,200 + 280 + 20 = **1,500**.', '**خاصية التوزيع / النواتج الجزئية:** 375 × 4 = 1,200 + 280 + 20 = **1,500**.'],
-    ['**Estimating** with the first digit on the left: 673 × 4 ≈ 600 × 4 = **2,400**.', '**التقدير** بأول رقم من اليسار: 673 × 4 ≈ 600 × 4 = **2,400**.'],
+    ['**Estimating products:** round to the place of the first digit on the left, then multiply: 673 × 4 ≈ 700 × 4 = **2,800**.', '**تقدير حاصل الضرب:** نقرّب لخانة أول رقم من اليسار ثم نضرب: 673 × 4 ≈ 700 × 4 = **2,800**.'],
     ['**Division** with partial quotients: 784 ÷ 7 = (700 ÷ 7) + (84 ÷ 7) = 100 + 12 = **112**.', '**القسمة** بالنواتج الجزئية: 784 ÷ 7 = 100 + 12 = **112**.'],
     ['The **remainder** is always **less than** the divisor: 29 ÷ 4 = 7 **R 1**.', '**الباقي** دائمًا **أصغر من** المقسوم عليه: 29 ÷ 4 = 7 والباقي 1.']],
   ifs: [
     ['**If** we multiply a number with zeros, we multiply the digits and **put the zeros back**: 60 × 60 = 36 → **3,600**.', '**إذا** ضربنا أعدادًا فيها أصفار نضرب الأرقام و**نُرجع الأصفار**: 60 × 60 ← **3,600**.'],
     ['**If** we want to check a division, we **multiply**: 112 × 7 = 784 ✔', '**إذا** أردنا التأكد من القسمة **نضرب**: 112 × 7 = 784 ✔'],
     ['**If** some people are left after dividing, we need **one more** car or bus.', '**إذا** تبقّى أشخاص بعد القسمة نحتاج عربية أو أتوبيس **زيادة**.']],
-  tips: [['The estimate is not the real answer. 673 × 4 ≈ 2,400 but 673 × 4 = 2,692.', 'التقدير ليس الإجابة الحقيقية: 673 × 4 ≈ 2,400 لكن الناتج الحقيقي 2,692.']],
+  tips: [['The estimate is not the real answer: 673 × 4 ≈ 2,800, but 673 × 4 = 2,692.', 'التقدير ليس الإجابة الحقيقية: 673 × 4 ≈ 2,800، لكن الناتج الحقيقي 2,692.'], ['Round, don\'t just cut: 875 → **900** (not 800), because the next digit 7 is 5 or more.', 'قرّبي ولا تقطعي: 875 ← **900** وليس 800، لأن الرقم التالي 7 أكبر من 5.']],
   words: [['Distributive property', 'خاصية التوزيع'], ['Partial products', 'النواتج الجزئية'], ['Price', 'سعر'], ['Earn', 'يكسب'], ['Painting(s)', 'لوحة / لوحات'], ['Tires', 'إطارات العربية'], ['Garage', 'جراج'], ['Hotel', 'فندق'], ['Floors', 'أدوار'], ['Rooms', 'غرف'], ['Train', 'قطار'], ['Carriage(s)', 'عربة القطار'], ['Seats', 'مقاعد'], ['Distributed equally', 'موزعة بالتساوي'], ['Contains', 'يحتوي على']], exam: true },
 u8: {
   facts: [
