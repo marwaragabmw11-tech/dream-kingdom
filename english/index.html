@@ -161,7 +161,7 @@ const tabs = document.getElementById('tabs');
 tabs.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
 document.getElementById('home-t').onclick = () => go('home');
 let cur = { v: 'home' };
-function go(v, a, b, keep) { if (window.INK) INK.view(v, a, b); try { speechSynthesis.cancel(); } catch (e) {} const y = window.scrollY; cur = { v, a, b }; [...tabs.children].forEach(t => t.classList.toggle('on', t.dataset.v === v || (v === 'set' && t.dataset.v === (b || 'practice')))); app.innerHTML = ''; (V[v] || V.home)(a, b); window.scrollTo(0, keep ? y : 0); }
+function go(v, a, b, keep) { if (window.INK) INK.view(v, a, b, () => go(v, a, b)); try { speechSynthesis.cancel(); } catch (e) {} const y = window.scrollY; cur = { v, a, b }; [...tabs.children].forEach(t => t.classList.toggle('on', t.dataset.v === v || (v === 'set' && t.dataset.v === (b || 'practice')))); app.innerHTML = ''; (V[v] || V.home)(a, b); window.scrollTo(0, keep ? y : 0); }
 const back = (label, fn) => { const b = H('button', 'back', '← ' + label); b.onclick = fn; app.appendChild(b); };
 const V = {};
 /* 🦊 ركن أسئلة المعاصر (صفحة مستقلة) */

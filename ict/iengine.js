@@ -135,10 +135,10 @@
   const TRY = ['So close! Try again 💪', 'No problem — tap 🔗 to find it in the lesson', 'Take a breath and try again 🌸'], TRY_AR = ['قربتي جدًا! جربي تاني 💪', 'مش مشكلة — دوسي 🔗 وشوفيها في الدرس', 'خدي نفس وجربي تاني 🌸'];
   const pickL = (en, ar, i) => { const L = S.ar ? ar : en; return L[i == null ? Math.floor(Math.random() * L.length) : i]; };
   E.card = (q, key, num, ctx) => {
-    const c = H('div', 'qcard' + (S.stars[key] ? ' done' : ''));
+    const c = H('div', 'qcard'); if (S.stars[key]) c.dataset.was = 1;
     if (q.sec) c.appendChild(H('div', 'qsec', esc(q.sec)));
     const head = H('div', 'qhead');
-    head.append(H('span', 'qn', num || ''), H('span', 'qstar', S.stars[key] ? '⭐' : '☆'));
+    head.append(H('span', 'qn', num || ''), H('span', 'qstar', '☆'));
     const say = H('button', 'icon', '🔊'); say.title = 'Listen'; say.onclick = () => E.speak(qText(q) + (q.o ? '. ' + q.o.join(', ') : ''), 'en'); head.appendChild(say);
     c.appendChild(head);
     c.appendChild(H('div', 'qtext', q.t === 'odd' ? 'Cross out the odd word:' : esc(qText(q))));
@@ -153,7 +153,7 @@
       b.tries++;
       if (r) {
         fb.className = 'fb good'; fb.innerHTML = pickL(CHEERS, CHEERS_AR) + (w.after && w.after() ? `<div class="fix">${w.after()}</div>` : ''); E.ding();
-        if (!S.stars[key] && b.tries <= 2) { S.stars[key] = 1; E.save(); head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); E.onStar(); }
+        if (b.tries <= 2) { const nw = !S.stars[key]; if (nw) { S.stars[key] = 1; E.save(); } c.dataset.now = 1; head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); if (nw) E.onStar(); }
         b.locked = true;
       } else {
         if (w.self) { fb.className = 'fb info'; fb.textContent = E.L('OK 🌸 read the model twice, then try to write it from memory.', 'تمام 🌸 اقري النموذج مرتين وجربي تكتبيه من دماغك.'); return; }

@@ -147,10 +147,10 @@ W.self = (q, b) => {
 const CHEERS = ['أحسنتِ يا أمينة! 🎉', 'ممتازة جدًّا! ⭐', 'رائعة! 🌟', 'مشمش فخور بكِ! 🐱', 'هكذا تمامًا! 👏', 'عقلكِ مضيء! 💡'];
 const TRY = ['اقتربتِ! جرّبي مرة أخرى 💪', 'لا بأس، اقرئي «لماذا؟» ثم جرّبي 🌸', 'خذي نفسًا وجرّبي مرة أخرى 🙂'];
 E.card = (q, key, num) => {
-  const c = H('div', 'qcard' + (S.stars[key] ? ' done' : ''));
+  const c = H('div', 'qcard'); if (S.stars[key]) c.dataset.was = 1;
   if (q.sec) c.appendChild(H('div', 'qsec', q.sec));
   const head = H('div', 'qhead');
-  head.append(H('span', 'qn', num || ''), H('span', 'qstar', S.stars[key] ? '⭐' : '☆'));
+  head.append(H('span', 'qn', num || ''), H('span', 'qstar', '☆'));
   const say = H('button', 'icon', '🔊'); say.title = 'استمعي إلى السؤال'; say.onclick = () => E.speak(q.q); head.appendChild(say);
   c.appendChild(head);
   c.appendChild(H('div', 'qtext', q.q));
@@ -169,7 +169,7 @@ E.card = (q, key, num) => {
     b.tries++;
     if (r) {
       fb.className = 'fb good'; fb.innerHTML = CHEERS[Math.floor(Math.random() * CHEERS.length)] + (w.after ? `<div class="fix">${w.after}</div>` : ''); E.ding();
-      if (!S.stars[key] && b.tries <= 2) { S.stars[key] = 1; E.save(); head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); E.onStar(); }
+      if (b.tries <= 2) { const nw = !S.stars[key]; if (nw) { S.stars[key] = 1; E.save(); } c.dataset.now = 1; head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); if (nw) E.onStar(); }
       if (q.s && q.s.length) ex.classList.remove('hide');
       b.locked = q.t === 'mcq' || q.t === 'tf';
     } else {

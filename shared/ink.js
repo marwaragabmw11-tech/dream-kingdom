@@ -16,6 +16,12 @@
   let MID = 0;
   const TOOLS = [['hand', '✋', 'قراءة'], ['pen', '✏️', 'قلم'], ['hl', '🖍️', 'تظليل'], ['line', '╱', 'خط'], ['arrow', '➜', 'سهم'], ['rect', '▭', 'مستطيل'], ['ell', '◯', 'دائرة'], ['text', '🔤', 'كتابة'], ['rub', '🧽', 'ممحاة'], ['erase', '✂️', 'حذف رسمة'], ['move', '✥', 'تحريك'], ['copy', '📋', 'نسخ']];
   const FONT = '"Baloo Bhaijaan 2","Baloo 2",system-ui,sans-serif';
+  /* شاشات الأسئلة تُفتح نظيفة كل مرة: الكتابة القديمة تتحفظ جانبًا (آخر مرتين) وزر 📂 يرجّعها */
+  let AGAIN = null, showOld = false;
+  const isQ = () => /(^|\|)(week\|.|month\|.|uexam|set\||final)/.test(VIEW) || (/\/moasser\//.test(location.pathname) && /^#set-/.test(location.hash));
+  const stash = (d, list) => { const L = list || d.o; if (!L.some(x => x.t !== 'rub')) { if (!list) d.o = []; return false; } d.old = (d.old || []).concat([L]).slice(-2); d.o = list ? d.o.filter(x => !list.includes(x)) : []; return true; };
+  const setOld = (d, on) => { if (on) { d.tmp = d.o; d.o = (d.old && d.old.pop()) || []; } else if (d.tmp) { if (d.o.length) d.old = (d.old || []).concat([d.o]).slice(-2); d.o = d.tmp; delete d.tmp; } };
+  const down = (o, y) => o.forEach(x => { if (x.p) x.p.forEach(p => { p[1] += y; }); if (x.a) { x.a[1] += y; x.a[3] += y; } if (x.t === 'text') x.y += y; });
   let open = false, tool = 'hand', saveT = 0;
   const saveNow = () => { try { localStorage.setItem(LS, JSON.stringify(DB)); localStorage.setItem(LP, JSON.stringify(PD)); localStorage.setItem(LU, JSON.stringify(U)); } catch (e) { toast('مساحة الحفظ امتلأت. امسحي رسومات قديمة 🗑'); } };
   const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); };
@@ -60,6 +66,9 @@ body.ink-open{padding-bottom:140px}
 .ink-toast button{border:0;border-radius:10px;background:#ffd166;color:#1d2a3a;font:700 14px ${FONT};padding:6px 10px;min-height:38px;cursor:pointer;white-space:nowrap}
 .ink-flash{outline:3px solid #0f9d58!important;outline-offset:2px;border-radius:6px}
 body.ink-copy{cursor:copy}
+.ink-fresh{display:flex;gap:8px;height:60px;align-items:center;box-sizing:border-box;margin:0;direction:rtl}
+.ink-fresh button{border:2px solid #0f7f78;background:#0f7f78;color:#fff;border-radius:99px;height:46px;padding:0 16px;font:700 16px ${FONT};white-space:nowrap;cursor:pointer}
+.ink-fresh .ol{background:transparent;color:inherit}.ink-fresh .ol.on{background:#ffd166;color:#1d2a3a}.ink-fresh [hidden]{display:none}
 .ink-pad{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#fffdf6;color:#1d2a3a;direction:rtl;font:700 15px ${FONT}}
 .ink-pad[hidden]{display:none}
 .ink-ph{display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px;background:#0f7f78;color:#fff;overflow-x:auto}
@@ -233,7 +242,25 @@ body.ink-padopen{overflow:hidden}
     try { new ResizeObserver(() => { fit(); if (W() !== w) { w = W(); page.render(); } }).observe(document.body); } catch (e) { addEventListener('resize', () => { fit(); page.render(); }); }
     refresh();
   }
-  function refresh() { const k = key(); if (k !== K) { K = k; page.hist = []; page.fut = []; } page.render(); INK.fit && INK.fit(); svg.classList.toggle('hid', !!U.hide); }
+  const FH = 60;
+  function refresh() {
+    const k = key(), q = isQ();
+    if (k !== K) { K = k; page.hist = []; page.fut = []; showOld = false; if (q && DB[K]) { setOld(DB[K], false); if (!DB[K].f) down(DB[K].o, FH); if (stash(DB[K])) save(); } if (q) pageData().f = 1; }
+    if (q) freshBar(); page.render(); INK.fit && INK.fit(); svg.classList.toggle('hid', !!U.hide); }
+  /* شريط «من جديد»: ارتفاعه ثابت علشان الكتابة ماتتحركش من مكانها */
+  function freshBar() {
+    const app = document.getElementById('app'); if (!app) return; let b = app.querySelector('.ink-fresh');
+    if (!b) { b = h('div', 'ink-fresh', '<button type="button" class="ag">🔄 من جديد</button><button type="button" class="ol"></button>'); b.dir = 'rtl'; b.querySelector('.ag').onclick = again; b.querySelector('.ol').onclick = old; app.prepend(b); }
+    const d = pageData(), o = b.querySelector('.ol'); o.hidden = !(d.old && d.old.length) && !app.querySelector('[data-was]'); o.textContent = showOld ? '📄 الصفحة النضيفة' : '📂 حلّي القديم'; o.classList.toggle('on', showOld);
+    if (showOld) marks(true);
+  }
+  const marks = on => document.querySelectorAll('#app [data-was]').forEach(c => { if (c.dataset.now) return; c.classList.toggle('done', on); const s = c.querySelector('.qstar,.qh .s'); if (s) s.textContent = on ? '⭐' : '☆'; });
+  function old() { if (!isQ()) return; showOld = !showOld; setOld(pageData(), showOld); page.hist = []; page.fut = []; save(); marks(showOld); freshBar(); page.render(); toast(showOld ? 'ده حلّك القديم' : 'رجعنا للصفحة النضيفة'); }
+  function again() { if (!isQ()) return; closeEd(); setOld(pageData(), false); showOld = false; stash(pageData()); page.hist = []; page.fut = []; save(); const f = AGAIN || window.INK_AGAIN; if (f) f(); scrollTo(0, 0); setTimeout(() => { refresh(); toast('الصفحة نضيفة، حلّي من جديد ✏️ (نجومك محفوظة)'); }, 30); }
+  /* نفس الفكرة لجزء أسئلة داخل صفحة شرح (العلوم): نحفظ جانبًا الكتابة اللي فوق العنصر ده بس */
+  const SEEN = {};
+  const inside = e => { const r = e.getBoundingClientRect(), t = r.top + scrollY, b = r.bottom + scrollY; return pageData().o.filter(x => { const y = (x.p ? x.p[0][1] : x.a ? x.a[1] : x.y) + (x.ty || 0); return y >= t && y <= b; }); };
+  function freshPart(e, force) { if (!page || !e || !e.isConnected) return; const k = K + '|' + e.id; if (SEEN[k] && !force) return; SEEN[k] = 1; const L = inside(e); if (L.length && stash(pageData(), L)) { save(); page.hist = []; page.fut = []; page.render(); } }
   addEventListener('hashchange', () => setTimeout(refresh, 60));
 
   /* ---------- الصفحة البيضاء ---------- */
@@ -329,8 +356,8 @@ body.ink-padopen{overflow:hidden}
     paint();
   }
 
-  const INK = window.INK = { view: (...a) => { VIEW = a.slice(0, 3).filter(x => x != null && x !== '').map(x => typeof x === 'object' ? JSON.stringify(x) : String(x)).join('|'); if (VIEW === 'home') VIEW = ''; setTimeout(() => INK.refresh(), 0); },
-    refresh: () => page && refresh(), openPad, toast, get tool() { return tool; }, get key() { return K; } };
+  const INK = window.INK = { view: (...a) => { AGAIN = typeof a[3] === 'function' ? a[3] : null; VIEW = a.slice(0, 3).filter(x => x != null && x !== '').map(x => typeof x === 'object' ? JSON.stringify(x) : String(x)).join('|'); if (VIEW === 'home') VIEW = ''; setTimeout(() => INK.refresh(), 0); },
+    refresh: () => page && refresh(), openPad, toast, again, fresh: freshPart, get tool() { return tool; }, get key() { return K; } };
   const start = () => { hookGo(); mountPage(); mountBar(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

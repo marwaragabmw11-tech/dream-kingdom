@@ -141,13 +141,13 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
 <p class="bpg">Chapter ${c.n}: ${esc(c.title)} · <span dir="rtl" lang="ar">${c.ar}</span>${l.p ? ` · Pony p. ${l.p}` : ''}</p>
 ${l.words ? B.h('Main vocabulary', 'أهم الكلمات (اضغطي لتسمعي)') + `<div class="bwords">${l.words.map(w => ln(w[0], w[1])).join('')}</div>` : ''}
 <div id="bBody">${l.b.map(x => B[x[0]] ? B[x[0]](...x.slice(1)) : '').join('')}</div>
-${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt" dir="rtl"></p>` + quiz(l) : ''}
+${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt" dir="rtl"></p><button type="button" class="bookBtn" data-again dir="rtl">🔄 من جديد</button><div id="bQuiz">${quiz(l)}</div>` : ''}
 <div class="bend">${i > 0 ? `<button type="button" class="btn ghostb" data-l="${L[i - 1].id}">◀ Back</button>` : ''}${i < L.length - 1 ? `<button type="button" class="btn blue" data-l="${L[i + 1].id}">Next ▶</button>` : ''}${l.les ? `<button type="button" class="btn" data-anim="${l.les}">🎬 الدرس المتحرك</button>` : ''}</div>`;
     st(l); V.querySelectorAll('.bnav .cur').forEach(x => x.scrollIntoView({ block: 'nearest', inline: 'center' }));
     V.querySelectorAll('.bpic [data-r]').forEach(e => e.classList.add('shown')); V.querySelectorAll('.bpic [data-a]').forEach(e => e.classList.add('act'));
     V.querySelectorAll('.bpic .lstars').forEach(e => e.textContent = '');
     if (top) scrollTo(0, 0);
-    if (window.INK) INK.refresh();
+    if (window.INK) { INK.refresh(); setTimeout(() => INK.fresh(document.getElementById('bQuiz')), 500); }
   }
   const st = l => { const e = document.getElementById('bSt'); if (e) e.textContent = `نجومك هنا: ${Object.keys(S.stars[l.id] || {}).length} من ${l.q.length}`; };
   function readAll(btn) {
@@ -158,6 +158,7 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
   }
   function click(ev) {
     const t = ev.target, b = t.closest('button'); if (!b) return;
+    if ('again' in b.dataset) { const l = all().find(x => x.id === S.at), z = document.getElementById('bQuiz'); if (window.INK) INK.fresh(z, true); z.innerHTML = quiz(l); return; }
     if (b.dataset.l) return draw(b.dataset.l, true);
     if (b.dataset.anim) { P.close(); location.hash = '#lesson-' + b.dataset.anim; return; }
     if (b.id === 'bRead') return readAll(b);

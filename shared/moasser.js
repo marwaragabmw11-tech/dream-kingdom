@@ -69,14 +69,14 @@
     const arm = t => C.math ? esc(t).replace(/[A-Za-z0-9(][A-Za-z0-9 ,.:=+×÷−()²|≈\/]*[A-Za-z0-9)²]|\d/g, m => `<bdi dir="ltr">${m}</bdi>`) : esc(t);
     /* ---- كارت السؤال ---- */
     function card(q, s) {
-      const id = s.id + ':' + q.n, c = H('div', 'q' + (S.st[id] ? ' done' : '')), body = H('div', 'qb'), fb = H('div', 'fb'), bar = H('div', 'bar');
-      fb.setAttribute('aria-live', 'polite'); let miss = 0, over = false;
-      const head = H('div', 'qh', `<span class="n">${q.n}</span><span class="s">${S.st[id] ? '⭐' : '☆'}</span>`); const sb = H('button', 'ib', '🔊'); sb.type = 'button'; sb.title = 'Listen'; sb.setAttribute('aria-label', 'Listen');
+      const id = s.id + ':' + q.n, c = H('div', 'q'), body = H('div', 'qb'), fb = H('div', 'fb'), bar = H('div', 'bar');
+      if (S.st[id]) c.dataset.was = 1; fb.setAttribute('aria-live', 'polite'); let miss = 0, over = false;
+      const head = H('div', 'qh', `<span class="n">${q.n}</span><span class="s">☆</span>`); const sb = H('button', 'ib', '🔊'); sb.type = 'button'; sb.title = 'Listen'; sb.setAttribute('aria-label', 'Listen');
       sb.onclick = () => say(q.k === 'G' ? q.txt.replace(/\[.+?\]/g, '___') : q.k === 'W' ? q.q + '. ' + q.w.join(', ') : q.q + '. ' + (q.o || q.s || []).join('. ')); head.appendChild(sb); c.appendChild(head);
       if (q.k !== 'G') c.appendChild(H('div', 'qt', q.k === 'W' ? `✍️ ${fmt(q.q)}<div class="gw">${q.w.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : fmt(q.q)));
       if (q.arq) c.appendChild(H('div', 'arq', arm(q.arq).replace(/___/g, '……'))).dir = 'rtl';
       const extra = () => (q.ara ? `<div class="ara" dir="rtl">🇪🇬 ${arm(q.ara)}</div>` : '') + (q.note ? `<div class="note" dir="rtl">⚠️ ${arm(q.note)}</div>` : '');
-      const win = h => { over = true; fb.className = 'fb ok'; fb.innerHTML = (h || '✔ Bravo, Amina!') + extra(); if (miss < 2 && !S.st[id]) { S.st[id] = 1; save(); head.querySelector('.s').textContent = '⭐'; upd(); } c.classList.add('done'); ans.hidden = true; };
+      const win = h => { over = true; fb.className = 'fb ok'; fb.innerHTML = (h || '✔ Bravo, Amina!') + extra(); if (miss < 2) { S.st[id] = 1; save(); head.querySelector('.s').textContent = '⭐'; upd(); } c.dataset.now = 1; c.classList.add('done'); ans.hidden = true; };
       const lose = h => { miss++; fb.className = 'fb no'; fb.innerHTML = h || 'Not yet — try again 💪 · <span dir="rtl">جرّبي تاني</span>'; if (miss > 1) ans.hidden = false; };
       const reveal = h => { over = true; fb.className = 'fb inf'; fb.innerHTML = '<b>Answer:</b> ' + h + extra(); ans.hidden = true; };
       const ans = H('button', 'b gh', '👀 Answer · الإجابة'); ans.type = 'button'; ans.hidden = true;
@@ -116,7 +116,7 @@
         const show = btn('✍️ I wrote it — compare · <span dir="rtl">قارني</span>', () => {
           show.remove(); const m = H('div', 'model', q.k === 'W' ? q.a.map((p, i) => `<div class="mp"><b>Model ${i + 1}:</b> ${esc(p)}</div>`).join('') : `<div class="mp"><b>Model answer:</b> ${esc(q.a[0])}</div>` + (q.a.length > 1 ? `<div class="mp"><b>Also accepted · <span dir="rtl">صيغ أخرى مقبولة</span>:</b><ul>${q.a.slice(1).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''));
           m.insertAdjacentHTML('beforeend', extra() + `<div class="mini" dir="rtl">${q.k === 'W' ? 'أي أربع جمل صحيحة فيها الكلمات المساعدة تُقبل.' : 'إجابتك صحيحة لو فيها نفس الفكرة، حتى لو بكلماتك.'}</div>`);
-          const y = btn('✔ Mine is right', () => { y.remove(); no.remove(); over = true; const e = extra; fb.className = 'fb ok'; fb.textContent = '✔ Bravo, Amina!'; if (!S.st[id]) { S.st[id] = 1; save(); head.querySelector('.s').textContent = '⭐'; upd(); } c.classList.add('done'); }), no = btn('↺ I’ll try again', () => { m.remove(); y.remove(); no.remove(); bar.prepend(show); ta.focus(); }, 'b gh');
+          const y = btn('✔ Mine is right', () => { y.remove(); no.remove(); over = true; const e = extra; fb.className = 'fb ok'; fb.textContent = '✔ Bravo, Amina!'; S.st[id] = 1; save(); head.querySelector('.s').textContent = '⭐'; upd(); c.dataset.now = 1; c.classList.add('done'); }), no = btn('↺ I’ll try again', () => { m.remove(); y.remove(); no.remove(); bar.prepend(show); ta.focus(); }, 'b gh');
           body.appendChild(m); bar.prepend(y, no);
         }); bar.appendChild(show);
       }
@@ -170,9 +170,9 @@
         pl.onclick = () => { if (on) { try { speechSynthesis.cancel(); } catch (e) {} on = false; pl.innerHTML = lb; return; } on = true; pl.textContent = '⏹ Stop'; say(q.t, 'en', () => { on = false; pl.innerHTML = lb; }); }; d.appendChild(pl);
         if (lis) { const sh = H('button', 'b gh', '👀 Text · النص (لماما)'); sh.type = 'button'; sh.onclick = () => { t.hidden = !t.hidden; }; d.appendChild(sh); } d.appendChild(t); app.appendChild(d);
       });
-      const i = MO.sets.indexOf(s), nx = MO.sets[i + 1], e = H('div', 'top'); if (nx) { const b = H('button', 'b', esc(nx.t) + ' →'); b.type = 'button'; b.onclick = () => go(nx.id); e.appendChild(b); } const rs = H('button', 'b gh', '↺ أعيدي من الأول'); rs.type = 'button'; rs.onclick = () => { if (confirm('نمسح نجوم المجموعة دي ونبدأ من جديد؟')) { Object.keys(S.st).forEach(k => { if (k.startsWith(s.id + ':')) delete S.st[k]; }); save(); upd(); show(s); scrollTo(0, 0); } }; e.appendChild(rs); app.appendChild(e);
+      const i = MO.sets.indexOf(s), nx = MO.sets[i + 1], e = H('div', 'top'); if (nx) { const b = H('button', 'b', esc(nx.t) + ' →'); b.type = 'button'; b.onclick = () => go(nx.id); e.appendChild(b); } const rs = H('button', 'b gh', '↺ أعيدي من الأول'); rs.type = 'button'; rs.onclick = () => { window.INK ? INK.again() : (show(s), scrollTo(0, 0)); }; e.appendChild(rs); app.appendChild(e);
     }
     const route = () => { try { speechSynthesis.cancel(); } catch (e) {} const m = location.hash.match(/^#set-(.+)$/), s = m && MO.sets.find(x => x.id === m[1]); s ? show(s) : home(); scrollTo(0, 0); if (window.INK) setTimeout(INK.refresh, 0); };
-    addEventListener('hashchange', route); upd(); route();
+    window.INK_AGAIN = route; addEventListener('hashchange', route); upd(); route();
   };
 })();

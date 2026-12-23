@@ -417,9 +417,9 @@ const CHEERS_EN = ['Bravo, Amina! 🎉', 'Super chef! 👩‍🍳', 'Brilliant! 
 const TRY_EN = ['So close! Try again 💪', 'No problem — mistakes help us learn. Look at the first step 👣', 'Take a breath and try again 🌸'];
 const pickL = (en, ar, i) => { const L = S.ar ? ar : en; return L[i == null ? Math.floor(Math.random() * L.length) : i]; };
 E.card = (q, key, num) => {
-  const c = H('div', 'qcard' + (S.stars[key] ? ' done' : ''));
+  const c = H('div', 'qcard'); if (S.stars[key]) c.dataset.was = 1;
   const head = H('div', 'qhead');
-  head.append(H('span', 'qn', num || ''), H('span', 'qstar', S.stars[key] ? '⭐' : '☆'));
+  head.append(H('span', 'qn', num || ''), H('span', 'qstar', '☆'));
   const say = H('button', 'icon', '🔊'); say.title = 'Listen to the question'; say.onclick = () => E.speak(q.q); head.appendChild(say);
   c.appendChild(head);
   const qt = H('div', 'qtext', q.q); qt.dir = 'auto'; c.appendChild(qt);
@@ -437,7 +437,7 @@ E.card = (q, key, num) => {
     b.tries++;
     if (r) {
       fb.className = 'fb good'; fb.dir = S.ar ? 'rtl' : 'ltr'; fb.textContent = pickL(CHEERS_EN, CHEERS); E.ding(); E.onResult(q, key, true, b.tries);
-      if (!S.stars[key] && b.tries <= 2) { S.stars[key] = 1; E.save(); head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); E.onStar(); }
+      if (b.tries <= 2) { const nw = !S.stars[key]; if (nw) { S.stars[key] = 1; E.save(); } c.dataset.now = 1; head.querySelector('.qstar').textContent = '⭐'; c.classList.add('done', 'pulse'); if (nw) E.onStar(); }
       if (steps.length) { sb.classList.remove('hide'); fb.appendChild(E.tx(' — here is the recipe (the steps) to write in the exam:', ' — دي الوصفة (الخطوات) علشان تكتبيها في الامتحان:', 'mini')); sb.all(); }
       b.locked = q.t === 'mcq' || q.t === 'pick';
     } else {

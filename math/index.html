@@ -402,7 +402,7 @@ const tabs = document.getElementById('tabs');
 tabs.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
 document.getElementById('home-t').onclick = () => go('home');
 let cur = { v: 'home' };
-function go(v, a, b, keepScroll) { if (window.INK) INK.view(v, a, b);
+function go(v, a, b, keepScroll) { if (window.INK) INK.view(v, a, b, () => go(v, a, b));
   try { speechSynthesis.cancel(); } catch(e) {}
   const y = window.scrollY;
   cur = { v, a, b };

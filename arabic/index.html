@@ -220,7 +220,7 @@ if (!S.welcomed) Wl.classList.remove('hide');
 const tabs = document.getElementById('tabs');
 tabs.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
 document.getElementById('home-t').onclick = () => go('home');
-function go(v, a, b) { if (window.INK) INK.view(v, a, b);
+function go(v, a, b) { if (window.INK) INK.view(v, a, b, () => go(v, a, b));
   try { speechSynthesis.cancel(); } catch(e) {}
   [...tabs.children].forEach(t => t.classList.toggle('on', t.dataset.v === v || (v === 'unit' && t.dataset.v === 'learn') || (v === 'week' && t.dataset.v === 'quiz')));
   app.innerHTML = ''; window.scrollTo(0, 0); (V[v] || V.home)(a, b);

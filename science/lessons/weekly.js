@@ -59,14 +59,14 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
 @media print{#weekly .wbtn,#weekly .wbar button,#weekly .wself,#weekly .wshow,#weekly .wreset{display:none}}`;
   document.head.appendChild(css);
 
-  let gi = 0, all = false;
+  let gi = 0, all = false; const NOW = {}; /* حل الزيارة دي بس: الصفحة تُفتح نظيفة كل مرة، والنتيجة السابقة تفضل في العدّاد */
 
   window.renderWeekly = function (l) {
     let box = document.getElementById('weekly');
     if (!box) { const t = document.getElementById('teach'); if (!t) return; box = document.createElement('section'); box.id = 'weekly'; box.dir = 'rtl'; box.lang = 'ar'; t.after(box); }
     box.innerHTML = '';
     const W = D.find(w => w.lessons.includes(l.id)); if (!W) return;
-    const rec = S[W.key] || (S[W.key] = {});
+    const rec = S[W.key] || (S[W.key] = {}); let now = NOW[W.key] || (NOW[W.key] = {});
     let open = true; try { open = localStorage.getItem(OPEN) !== '0'; } catch (e) {}
     const total = W.groups.reduce((a, g) => a + g.length, 0);
     const score = () => Object.values(rec).filter(v => v === 1).length;
@@ -82,13 +82,14 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
       const wrap = document.createElement('div'); wrap.className = 'wbox';
       const g = W.groups[gi];
       wrap.innerHTML = `<p class="wintro">من كتاب التقييمات (Performance and reviews). أسئلة <b>الاختيار</b>: اضغطي الإجابة الصحيحة. باقي الأسئلة: <b>اكتبي إجابتك في الكراسة أولًا</b>، ثم اضغطي «أظهري الإجابة» وقارني، وقولي بصراحة: صح أم أحتاج مراجعة.${W.lessons.length > 1 ? ' هذا التقييم يغطي كل دروس الأسبوع، فهو نفسه تحت كل درس منها.' : ''}</p>
-<div class="wbar">${['A', 'B', 'C'].map((x, i) => `<button type="button" class="wg${i === gi ? ' cur' : ''}" data-g="${i}">Group ${x}</button>`).join('')}<span class="wscore">✓ ${score()} / ${total}</span><button type="button" class="wall${all ? ' on' : ''}">👁️ ${all ? 'إخفاء الإجابات' : 'إظهار كل الإجابات'}</button>${window.PRINT ? `<button type="button" class="wall wpr" data-p="g">🖨️ ⬇️ PDF · Group ${'ABC'[gi]}</button><button type="button" class="wall wpr" data-p="all">🖨️ ⬇️ PDF · A + B + C</button>` : ''}</div>`;
+<div class="wbar">${['A', 'B', 'C'].map((x, i) => `<button type="button" class="wg${i === gi ? ' cur' : ''}" data-g="${i}">Group ${x}</button>`).join('')}<button type="button" class="wall wagain">🔄 من جديد</button><span class="wscore">✓ ${score()} / ${total}</span><button type="button" class="wall${all ? ' on' : ''}">👁️ ${all ? 'إخفاء الإجابات' : 'إظهار كل الإجابات'}</button>${window.PRINT ? `<button type="button" class="wall wpr" data-p="g">🖨️ ⬇️ PDF · Group ${'ABC'[gi]}</button><button type="button" class="wall wpr" data-p="all">🖨️ ⬇️ PDF · A + B + C</button>` : ''}</div>`;
       wrap.querySelectorAll('.wg').forEach(x => x.onclick = () => { gi = +x.dataset.g; draw(); });
-      wrap.querySelector('.wall').onclick = () => { all = !all; draw(); };
+      wrap.querySelector('.wagain').onclick = () => { now = NOW[W.key] = {}; all = false; if (window.INK) { INK.fresh(box, true); INK.toast('الصفحة نضيفة، حلّي من جديد ✏️'); } draw(); };
+      wrap.querySelector('.wall:not(.wagain)').onclick = () => { all = !all; draw(); };
       wrap.querySelectorAll('.wpr').forEach(x => x.onclick = () => printSheet(x.dataset.p === 'all' ? [0, 1, 2] : [gi]));
       g.forEach((q, qi) => wrap.appendChild(card(q, gi + '_' + qi, qi)));
-      const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'wreset'; rs.textContent = 'إعادة هذا التقييم من الأول';
-      rs.onclick = () => { if (confirm('نمسح علامات هذا التقييم ونبدأ من جديد؟')) { S[W.key] = {}; save(); window.renderWeekly(l); } };
+      const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'wreset'; rs.textContent = 'تصفير عدّاد ✓ لهذا التقييم';
+      rs.onclick = () => { if (confirm('نصفّر عدّاد ✓ لهذا التقييم ونبدأ من جديد؟')) { S[W.key] = {}; NOW[W.key] = {}; save(); window.renderWeekly(l); } };
       wrap.appendChild(rs);
       body.appendChild(wrap); head();
     }
@@ -116,11 +117,11 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
         note: '✍️ Answer in full sentences. Any answer with the same idea is correct. Mum checks with the answer key on the last page.' });
     }
 
-    function mark(k, v, el) { rec[k] = v; S[W.key] = rec; save(); el.classList.toggle('ok', v === 1); el.classList.toggle('no', v === 0); head(); const sc = body.querySelector('.wscore'); if (sc) sc.textContent = `✓ ${score()} / ${total}`; }
+    function mark(k, v, el) { now[k] = v; rec[k] = v; S[W.key] = rec; save(); el.classList.toggle('ok', v === 1); el.classList.toggle('no', v === 0); head(); const sc = body.querySelector('.wscore'); if (sc) sc.textContent = `✓ ${score()} / ${total}`; }
 
     function card(q, k, n) {
       const TR = window.sciAr ? sciAr(q.q, q.a || (q.o && q.o[0]) || '') : null;
-      const el = document.createElement('div'); el.className = 'wq' + (rec[k] === 1 ? ' ok' : rec[k] === 0 ? ' no' : '');
+      const el = document.createElement('div'); el.className = 'wq' + (now[k] === 1 ? ' ok' : now[k] === 0 ? ' no' : '');
       el.innerHTML = `<div class="wqh"><span class="wn">${n + 1}</span><span class="wt"><bdi dir="ltr">${esc(q.t)}</bdi> · ${AR[q.t] || ''}</span></div><p class="wtxt">${esc(q.q)} <button type="button" class="wsay" title="اسمعي السؤال بالإنجليزية">🔊</button></p>${TR ? `<p class="wtr">🇪🇬 ${esc(TR[0])}</p>` : ''}${q.fig ? `<div class="wfig">${q.fig}</div>` : ''}`;
       el.querySelector('.wsay').onclick = () => say(q.q);
       const arA = TR ? `<div class="wara">🇪🇬 بالعربية: ${esc(TR[1])}</div>` : '';
@@ -130,29 +131,29 @@ window.SCI_WEEKLY_DATA=[{"key":"w1","name":"Lessons 1-1/1-2","ar":"1-1 و 1-2","
       if (q.o) {
         const ops = document.createElement('div'); ops.className = 'wopts'; el.appendChild(ops);
         const fb = document.createElement('div'); el.appendChild(fb);
-        let done = rec[k] !== undefined || all;
+        let done = now[k] !== undefined || all;
         const btns = shuffle(q.o).map(([txt, i]) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'wopt'; x.textContent = txt; x.dataset.i = i; ops.appendChild(x); return x; });
         const reveal = () => { btns.forEach(x => { if (+x.dataset.i === 0) x.classList.add('right'); }); fb.innerHTML = `<div class="wans"><b>الإجابة الصحيحة</b><div class="en">${esc(q.o[0])}</div>${why}</div>`; };
         if (done) reveal();
         let first = true;
         btns.forEach(x => x.onclick = () => {
           if (done) return;
-          if (+x.dataset.i === 0) { done = true; if (rec[k] === undefined) mark(k, first ? 1 : 0, el); reveal(); }
+          if (+x.dataset.i === 0) { done = true; if (now[k] === undefined) mark(k, first ? 1 : 0, el); reveal(); }
           else { first = false; x.classList.add('wrong'); fb.innerHTML = '<div class="wwhy" dir="rtl" style="text-align:right">ليست هذه. اقرئي السؤال مرة أخرى وحاولي من جديد.</div>'; }
         });
       } else {
         const area = document.createElement('div'); el.appendChild(area);
         const show = () => {
-          area.innerHTML = `<div class="wans"><b>الإجابة النموذجية (من ورقة الإجابات)</b><div class="en">${esc(q.a)}</div>${extra}${why}</div><p class="wtip">إجابتك صحيحة لو فيها نفس الفكرة، حتى لو كتبتِها بكلماتك.</p><div class="wself"><button type="button" class="y${rec[k] === 1 ? ' on' : ''}">✓ إجابتي صحيحة</button><button type="button" class="n${rec[k] === 0 ? ' on' : ''}">✗ أحتاج مراجعة</button></div>`;
+          area.innerHTML = `<div class="wans"><b>الإجابة النموذجية (من ورقة الإجابات)</b><div class="en">${esc(q.a)}</div>${extra}${why}</div><p class="wtip">إجابتك صحيحة لو فيها نفس الفكرة، حتى لو كتبتِها بكلماتك.</p><div class="wself"><button type="button" class="y${now[k] === 1 ? ' on' : ''}">✓ إجابتي صحيحة</button><button type="button" class="n${now[k] === 0 ? ' on' : ''}">✗ أحتاج مراجعة</button></div>`;
           const [y, no] = area.querySelectorAll('.wself button');
           y.onclick = () => { mark(k, 1, el); y.classList.add('on'); no.classList.remove('on'); };
           no.onclick = () => { mark(k, 0, el); no.classList.add('on'); y.classList.remove('on'); };
         };
-        if (all || rec[k] !== undefined) show();
+        if (all || now[k] !== undefined) show();
         else { const s = document.createElement('button'); s.type = 'button'; s.className = 'wshow'; s.textContent = '✍️ كتبت إجابتي · أظهري الإجابة'; s.onclick = show; area.appendChild(s); }
       }
       return el;
     }
-    head(); draw();
+    head(); draw(); setTimeout(() => window.INK && INK.fresh(box), 600);
   };
 })();
