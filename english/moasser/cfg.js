@@ -1,0 +1,3 @@
+window.MOCFG = { key: 'eng2', printSub: 'English · Primary 4 · Term 2 · El-Moasser Interactive Notebook', figs: {},
+  intro: '📒 أسئلة كراسة <b>المعاصر</b> للإنجليزي، <b>الفصل الدراسي الثاني</b>. ابدئي بمراجعة الوحدة، وبعدها الأسئلة العامة، ثم امتحانات المحافظات. الإجابات النموذجية مكتوبة لهذه الصفحة لأن الكراسة ليس فيها نموذج إجابة.',
+  groups: [['units', 'Units review', 'مراجعة الوحدات: كلمات وقواعد وأسئلة'], ['general', 'General exercises', 'أسئلة عامة على شكل الورقة الامتحانية'], ['gov', '20 Governorate exams', '٢٠ امتحان محافظات'], ['azhar', 'Al-Azhar sample tests', 'اختبارات الأزهر الشريف'], ['incl', 'Inclusion tests', 'اختبارات طلاب الدمج']] };

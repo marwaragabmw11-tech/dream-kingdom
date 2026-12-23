@@ -135,6 +135,7 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
     document.body.classList.toggle('hidear', S.hide);
     V.innerHTML = `<nav class="bnav" aria-label="Chapters">${P.ch.map(x => `<button type="button" data-l="${x.lessons[0].id}" class="${x === c ? 'cur' : ''}">Chapter ${x.n}</button>`).join('')}</nav>
 <nav class="bnav bl" aria-label="Lessons">${c.lessons.map(x => `<button type="button" data-l="${x.id}" class="${x === l ? 'cur' : ''}">${esc(x.t)}<small dir="rtl" lang="ar">${x.ar}</small></button>`).join('')}</nav>
+<a class="moaGo" href="../moasser/" dir="rtl" lang="ar" style="margin:0 0 10px">🦊 أسئلة كتاب المعاصر — اختبار نوفمبر <small>(في مكان منفصل)</small></a>
 <div class="btools" dir="rtl"><button type="button" id="bRead">🔊 اقرأ الدرس كله</button><button type="button" id="bSlow" class="${S.slow ? 'on' : ''}">🐢 بطيء</button><button type="button" id="bHide" class="${S.hide ? 'on' : ''}">🙈 إخفاء الترجمة</button></div>
 <h2 class="btitle">${esc(l.t)}<span class="ar" dir="rtl" lang="ar">${l.ar}</span></h2>
 <p class="bpg">Chapter ${c.n}: ${esc(c.title)} · <span dir="rtl" lang="ar">${c.ar}</span>${l.p ? ` · Pony p. ${l.p}` : ''}</p>

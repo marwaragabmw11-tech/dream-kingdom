@@ -164,19 +164,22 @@ let cur = { v: 'home' };
 function go(v, a, b, keep) { if (window.INK) INK.view(v, a, b); try { speechSynthesis.cancel(); } catch (e) {} const y = window.scrollY; cur = { v, a, b }; [...tabs.children].forEach(t => t.classList.toggle('on', t.dataset.v === v || (v === 'set' && t.dataset.v === (b || 'practice')))); app.innerHTML = ''; (V[v] || V.home)(a, b); window.scrollTo(0, keep ? y : 0); }
 const back = (label, fn) => { const b = H('button', 'back', '← ' + label); b.onclick = fn; app.appendChild(b); };
 const V = {};
+/* 🦊 ركن أسئلة المعاصر (صفحة مستقلة) */
+const moasser = () => { const b = H('button', 'item', '<b>🦊</b><div><span style="display:block;font-weight:800">El-Moasser · Second Term · أسئلة المعاصر</span><small dir="rtl" style="text-align:left">الترم الثاني: مراجعة الوحدات + ٢٠ امتحان محافظات (ركن منفصل)</small></div><span class="pill">↗</span>'); b.style.border = '3px solid #0b6fa8'; b.onclick = () => { location.href = 'moasser/'; }; const w = H('div', 'list'); w.appendChild(b); return w; };
 V.home = () => {
   const n = E.count();
   app.appendChild(H('div', 'hero', `<img src="../social/img/explorer.webp" alt=""><div><b class="big">Hi, Amina! 🇬🇧</b><p>You have <b>${n}</b> star${n === 1 ? '' : 's'} ⭐ ${n ? '— amazing!' : '— let’s get the first one!'}</p><p style="font-size:15px">English · Primary 4 · First Term</p></div>`));
   const t = H('div', 'tiles');
   [['lessons', '📚', 'Lessons', '15 lessons, story + trick'], ['practice', '✏️', 'Practice', 'All the book tasks'], ['exams', '🏆', 'Exams', 'Weekly quizzes, reviews & model exams'], ['words', '🔤', 'Words', 'Important words in Arabic']].forEach(([v, e, a, s]) => { const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b); });
   app.appendChild(t);
+  app.appendChild(moasser());
   const sec = H('div', 'section'); sec.appendChild(H('h3', '', '🧭 How do I study here?'));
   sec.appendChild(bi('<ol><li>Read the lesson in <b>📚 Lessons</b>: start with <b>👩‍🏫 Teacher</b>, then story, points, trick and words.</li><li>Solve the lesson exercises in <b>✏️ Practice</b>. Stuck? Tap <b>🔗 In the lesson</b>.</li><li>At the end of each unit, do the <b>Weekly quiz</b> and the <b>Review</b> in 🏆 Exams.</li><li>Before the exam, print a model exam 🖨️ and solve it on paper.</li></ol>', '<ol><li>اقري الدرس في <b>📚 Lessons</b> (حكاية، نقط، حيلة، كلمات).</li><li>حلّي تمارين الدرس في <b>✏️ Practice</b>. لو وقفتي دوسي <b>🔗 في الدرس</b>.</li><li>في آخر كل وحدة حلّي <b>الكويز الأسبوعي</b> و<b>المراجعة</b> من 🏆 Exams.</li><li>قبل الامتحان اطبعي نموذج 🖨️ وحلّيه على الورق.</li></ol>'));
   app.appendChild(sec);
 };
 const WAYS = [['teach', '👩‍🏫 Teacher'], ['story', '📖 Story'], ['points', '📌 Key points'], ['trick', '⚡ Trick'], ['words', '🔤 Words'], ['try', '✏️ Exercises']];
 V.lessons = (uid) => {
-  app.appendChild(H('h2', '', '📚 Lessons'));
+  app.appendChild(H('h2', '', '📚 Lessons')); app.appendChild(moasser());
   UNITS.forEach(u => {
     app.appendChild(H('div', 'uhead', `${u.emoji} Unit ${u.n}: ${u.en}<small dir="rtl">${u.ar}</small>`)).style.background = u.color;
     const sumBox = window.UNITSUM && window.ENG_SUM && ENG_SUM[u.id] ? app.appendChild(UNITSUM.render(ENG_SUM[u.id], { top: true })) : null;
@@ -206,7 +209,7 @@ V.practice = () => {
   UNITS.forEach(u => { app.appendChild(H('div', 'uhead', `${u.emoji} Unit ${u.n}: ${u.en}`)).style.background = u.color; const Lst = H('div', 'list'); SETS.filter(s => s.unit === u.n && s.kind === 'ex').forEach(s => Lst.appendChild(setItem(s, 'practice'))); app.appendChild(Lst); });
 };
 V.exams = () => {
-  app.appendChild(H('h2', '', '🏆 Exams'));
+  app.appendChild(H('h2', '', '🏆 Exams')); app.appendChild(moasser());
   const fin = H('div', 'section', '<h3>🎲 Surprise final exam</h3>'); fin.appendChild(bi('A new exam every time, from all the questions of all units: 10 choose · 8 true/false · 4 complete · 1 match.', 'امتحان جديد كل مرة من كل أسئلة الوحدات: 10 اختيار · 8 صح وغلط · 4 أكمل · 1 توصيل.', 'mini'));
   const fb = H('button', 'btn', '🎲 Start a final exam'); fb.onclick = () => go('final'); fin.appendChild(fb); app.appendChild(fin);
   UNITS.forEach(u => { app.appendChild(H('div', 'uhead', `${u.emoji} Unit ${u.n}: ${u.en}`)).style.background = u.color; const Lst = H('div', 'list');
