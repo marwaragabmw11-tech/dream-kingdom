@@ -2,7 +2,7 @@
    الملف ده متولّد تلقائي من tools/sw.template.js بالأمر: python3 tools/build-offline.py — متعدّليهوش بإيدك.
    الفكرة: أول مرة الصفحة تتفتح والنت شغال، كل ملفات صفحات المذاكرة بتتحفظ على الجهاز.
    بعد كده: لو فيه نت بناخد أحدث نسخة (ونحدّث المحفوظ)، ولو مفيش نت بنفتح من المحفوظ. */
-const VERSION = '3da7b9cc4a';
+const VERSION = '43e17100be';
 const CACHE = 'amina-study-' + VERSION;
 const FONTS = 'amina-fonts';
 const FILES = [
@@ -19,6 +19,7 @@ const FILES = [
 "arabic/avocab.js",
 "arabic/index.html",
 "arabic/manifest.webmanifest",
+"arabic/summary.js",
 "arabic/teach.js",
 "english/e1.js",
 "english/e2.js",
@@ -29,6 +30,7 @@ const FILES = [
 "english/eshuf.js",
 "english/index.html",
 "english/manifest.webmanifest",
+"english/summary.js",
 "english/teach.js",
 "icons/arabic-192.png",
 "icons/arabic-512.png",
@@ -58,6 +60,7 @@ const FILES = [
 "ict/q1.js",
 "ict/q2.js",
 "ict/q3.js",
+"ict/summary.js",
 "ict/teach.js",
 "index.html",
 "manifest.webmanifest",
@@ -100,6 +103,7 @@ const FILES = [
 "religion/rprint.js",
 "religion/rquran.js",
 "religion/rshuf.js",
+"religion/summary.js",
 "religion/teach.js",
 "science/bank.js",
 "science/bank_ar.js",
@@ -173,6 +177,7 @@ const FILES = [
 "social/sm3.js",
 "social/spics.js",
 "social/sprint.js",
+"social/summary.js",
 "social/teach.js",
 "study-kingdom/data.js",
 "study-kingdom/game.js",
