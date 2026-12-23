@@ -413,6 +413,8 @@ function go(v, a, b, keepScroll) { if (window.INK) INK.view(v, a, b);
 }
 const back = (label, fn) => { const b = H('button', 'back', '← ' + label); b.onclick = fn; app.appendChild(b); };
 const V = {};
+/* 🦊 ركن أسئلة المعاصر (صفحة مستقلة) */
+const moasser = () => { const b = H('button', 'item', '<b>🦊</b><div><span style="display:block;font-weight:800">El-Moasser · أسئلة المعاصر</span><small dir="rtl" style="display:block;text-align:left">تقييمات ومراجعات و٢٠ امتحان محافظات، بالإجابات وشرح الحل (ركن منفصل)</small></div><span class="pill">↗</span>'); b.style.border = '3px solid #0b6fa8'; b.onclick = () => { location.href = 'moasser/'; }; const w = H('div', 'list'); w.style.margin = '14px 0'; w.appendChild(b); return w; };
 
 V.home = () => {
   const hero = H('div', 'hero');
@@ -424,6 +426,7 @@ V.home = () => {
     const b = H('button', 'tile', `<b>${e}</b><span>${a}</span><small>${s}</small>`); b.onclick = () => go(v); t.appendChild(b);
   });
   app.appendChild(t);
+  app.appendChild(moasser());
   const sec = H('div', 'section');
   sec.appendChild(H('h3', '', '🧭 How do I study here?'));
   sec.appendChild(biBlock(
@@ -534,7 +537,7 @@ V.uexam = (id) => {
   let last = null; ex.forEach((x, k) => { if (x.pq.sec && x.pq.sec !== last) { box.appendChild(H('h3', 'usec', x.pq.sec)); last = x.pq.sec; } box.appendChild(E.card(x.q, x.key, k + 1)); });
 };
 V.quiz = () => {
-  app.appendChild(H('h2', '', '📝 Weekly quizzes'));
+  app.appendChild(H('h2', '', '📝 Weekly quizzes')); app.appendChild(moasser());
   { const ux = H('div', 'section', '<h3>📝 Full unit exams (solve or print)</h3>'); const uxl = H('div', 'list'); UNITS.forEach(u => { if (WEEKS.some(w => w.unit.id === u.id)) uxl.appendChild(uexamBtn(u.id)); }); ux.appendChild(uxl); app.appendChild(ux); }
   app.appendChild(E.tx('Each quiz has 3 models, exactly like the book: Model A, Model B and Model C. Start with Model A 🌟', 'كل كويز فيه 3 نماذج زي الكتاب بالظبط: Model A و Model B و Model C. ابدأي بـ Model A 🌟', 'mini'));
   const L2 = H('div', 'list');
@@ -582,7 +585,7 @@ V.month = (id) => {
     const box = H('div'); app.appendChild(box); runList(mo.qs, `m:${mo.id}:`, box);
     return;
   }
-  app.appendChild(H('h2', '', '🏆 Monthly exams'));
+  app.appendChild(H('h2', '', '🏆 Monthly exams')); app.appendChild(moasser());
   const L2 = H('div', 'list');
   MONTH.forEach(mo => {
     const got = mStars(mo);

@@ -1,4 +1,4 @@
-/* 🦊 ركن أسئلة كتاب المعاصر — محرك مشترك (english/moasser · science/moasser)
+/* 🦊 ركن أسئلة كتاب المعاصر — محرك مشترك (english/moasser · science/moasser · math/moasser)
    الأسئلة تُكتب كنص بسيط داخل MO.load(`…`)، سطر لكل عنصر:
      = id | group | العنوان | بالعربي | صفحات الكتاب      مجموعة أسئلة جديدة
      # عنوان قسم
@@ -65,6 +65,8 @@
     const upd = () => { document.getElementById('stars').textContent = '⭐ ' + Object.keys(S.st).length + ' / ' + MO.sets.reduce((a, s) => a + s.n, 0); };
     const words = t => { const x = ' ' + loose(t) + ' ', out = [], seen = {}; MO.dict.forEach(([e, a]) => { const k = loose(e.split('/')[0]); if (k && !seen[k] && (x.includes(' ' + k + ' ') || x.includes(' ' + k + 's '))) { seen[k] = 1; out.push([e, a]); } }); return out.slice(0, 14); };
 
+    /* المعادلات جوه الكلام العربي تتقرأ من الشمال لليمين (للماث) */
+    const arm = t => C.math ? esc(t).replace(/[A-Za-z0-9(][A-Za-z0-9 ,.:=+×÷−()²|≈\/]*[A-Za-z0-9)²]|\d/g, m => `<bdi dir="ltr">${m}</bdi>`) : esc(t);
     /* ---- كارت السؤال ---- */
     function card(q, s) {
       const id = s.id + ':' + q.n, c = H('div', 'q' + (S.st[id] ? ' done' : '')), body = H('div', 'qb'), fb = H('div', 'fb'), bar = H('div', 'bar');
@@ -72,8 +74,8 @@
       const head = H('div', 'qh', `<span class="n">${q.n}</span><span class="s">${S.st[id] ? '⭐' : '☆'}</span>`); const sb = H('button', 'ib', '🔊'); sb.type = 'button'; sb.title = 'Listen'; sb.setAttribute('aria-label', 'Listen');
       sb.onclick = () => say(q.k === 'G' ? q.txt.replace(/\[.+?\]/g, '___') : q.k === 'W' ? q.q + '. ' + q.w.join(', ') : q.q + '. ' + (q.o || q.s || []).join('. ')); head.appendChild(sb); c.appendChild(head);
       if (q.k !== 'G') c.appendChild(H('div', 'qt', q.k === 'W' ? `✍️ ${fmt(q.q)}<div class="gw">${q.w.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : fmt(q.q)));
-      if (q.arq) c.appendChild(H('div', 'arq', esc(q.arq).replace(/___/g, '……'))).dir = 'rtl';
-      const extra = () => (q.ara ? `<div class="ara" dir="rtl">🇪🇬 ${esc(q.ara)}</div>` : '') + (q.note ? `<div class="note" dir="rtl">⚠️ ${esc(q.note)}</div>` : '');
+      if (q.arq) c.appendChild(H('div', 'arq', arm(q.arq).replace(/___/g, '……'))).dir = 'rtl';
+      const extra = () => (q.ara ? `<div class="ara" dir="rtl">🇪🇬 ${arm(q.ara)}</div>` : '') + (q.note ? `<div class="note" dir="rtl">⚠️ ${arm(q.note)}</div>` : '');
       const win = h => { over = true; fb.className = 'fb ok'; fb.innerHTML = (h || '✔ Bravo, Amina!') + extra(); if (miss < 2 && !S.st[id]) { S.st[id] = 1; save(); head.querySelector('.s').textContent = '⭐'; upd(); } c.classList.add('done'); ans.hidden = true; };
       const lose = h => { miss++; fb.className = 'fb no'; fb.innerHTML = h || 'Not yet — try again 💪 · <span dir="rtl">جرّبي تاني</span>'; if (miss > 1) ans.hidden = false; };
       const reveal = h => { over = true; fb.className = 'fb inf'; fb.innerHTML = '<b>Answer:</b> ' + h + extra(); ans.hidden = true; };
@@ -94,8 +96,8 @@
         bar.appendChild(btn('Check ✔', () => { if (over) return; if (val.includes(null)) { fb.className = 'fb inf'; fb.textContent = 'Fill all the gaps first 🙂'; return; } let ok = true; gaps.forEach((g, i) => { const y = q.w[val[i]] === q.a[i]; g.classList.toggle('r', y); g.classList.toggle('w', !y); ok = ok && y; }); ok ? (win(), draw()) : lose(); }));
         ans.onclick = () => { over = true; q.a.forEach((x, i) => { val[i] = q.w.indexOf(x); gaps[i].classList.remove('w'); gaps[i].classList.add('r'); }); draw(); reveal(q.a.map((x, i) => `(${i + 1}) ${esc(x)}`).join(' · ')); };
       } else if (q.k === 'B') {
-        const ins = q.a.map((_, i) => input(q.a.length > 1 ? `Word ${i + 1}` : 'Write the answer…')); body.append(...ins);
-        const chk = () => { if (over) return; if (ins.some(i => !i.value.trim())) { fb.className = 'fb inf'; fb.textContent = 'Write your answer first 🙂'; return; } let ok = true; ins.forEach((e, i) => { const y = q.a[i].some(x => loose(x) === loose(e.value)); e.classList.toggle('r', y); e.classList.toggle('w', !y); ok = ok && y; }); ok ? win(alt ? '✔ Bravo, Amina! <small>Also accepted: ' + alt + '</small>' : '') : lose(); };
+        const ins = q.a.map((_, i) => input(q.a.length > 1 ? `${C.math ? 'Answer' : 'Word'} ${i + 1}` : 'Write the answer…')); body.append(...ins);
+        const chk = () => { if (over) return; if (ins.some(i => !i.value.trim())) { fb.className = 'fb inf'; fb.textContent = 'Write your answer first 🙂'; return; } let ok = true; ins.forEach((e, i) => { const y = q.a[i].some(x => C.eq ? C.eq(x, e.value, q) : loose(x) === loose(e.value)); e.classList.toggle('r', y); e.classList.toggle('w', !y); ok = ok && y; }); ok ? win(alt ? '✔ Bravo, Amina! <small>Also accepted: ' + alt + '</small>' : '') : lose(); };
         const alt = q.a.some(x => x.length > 1) ? q.a.map(x => x.map(esc).join(' / ')).join(' — ') : '';
         ins.forEach(e => e.onkeydown = ev => { if (ev.key === 'Enter') chk(); }); bar.appendChild(btn('Check ✔', chk)); ans.onclick = () => reveal('<b>' + q.a.map(x => x.map(esc).join(' / ')).join(' — ') + '</b>');
       } else if (q.k === 'P') {
@@ -134,7 +136,7 @@
         if (q.k === '?') { h += P.opts(q.o.map((o, i) => 'abcd'[i] + ') ' + esc(o)), q.o.every(o => o.length < 16)); key = 'abcd'[q.a] + ') ' + esc(q.o[q.a]); }
         if (q.k === 'T') { h += '<div class="pwRow">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>'; key = q.a ? 'T' : 'F' + (q.fix ? ' — ' + esc(q.fix) : ''); }
         if (q.k === 'G') { let k = 0; h += `<div style="line-height:2">${fmt(q.txt).replace(/\[(.+?)\]/g, () => `(${++k}) ` + P.blank())}</div>`; key = q.a.map((x, i) => `(${i + 1}) ${esc(x)}`).join(' · '); }
-        if (q.k === 'B') { if (!/___/.test(q.q)) h += P.lines(1); key = q.a.map(x => x.map(esc).join(' / ')).join(' — '); }
+        if (q.k === 'B') { if (!/___/.test(q.q)) h += P.lines(C.math && q.arq ? 2 : 1); else if (C.math && q.arq) h += P.lines(1); key = q.a.map(x => x.map(esc).join(' / ')).join(' — '); }
         if (q.k === 'P') { h += P.lines(1); key = q.a.map(esc).join(' / '); }
         if (q.k === 'A') { h += P.lines(Math.max(1, Math.min(4, Math.ceil(q.a[0].length / 60)))); key = esc(q.a[0]) + (q.a[1] ? ' <small>— or: ' + q.a.slice(1).map(esc).join(' · ') + '</small>' : ''); }
         if (q.k === 'W') { h += `<div class="pwRow">Guiding words: ( ${q.w.map(esc).join(' – ')} )</div>` + P.lines(6); key = esc(q.a[0]); }
