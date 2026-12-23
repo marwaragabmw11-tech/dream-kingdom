@@ -324,6 +324,8 @@ header h1 .face{width:42px;height:42px;border-radius:50%;object-fit:cover;border
 <script src="steps_en.js"></script>
 <script src="../shared/print.js"></script>
 <script src="mprint.js"></script>
+<script src="../shared/unitsum.js"></script>
+<script src="summary.js"></script>
 <script>
 (function(){
 const E = ENG, H = E.H, S = E.S, L = E.L, app = document.getElementById('app');
@@ -469,6 +471,7 @@ V.unit = (id) => {
     WAYS.forEach(([k, lab]) => { const b = H('button', '', lab); b.dataset.k = k; b.onclick = () => { show(k); E.pop(); }; ways.appendChild(b); });
     c.append(hd, ways, body); app.appendChild(c); show((window.MATH_TEACH || {})[u.id + 'l' + (li + 1)] ? 'teach' : 'story');
   });
+  if (window.UNITSUM && window.MATH_SUM && MATH_SUM[id]) app.appendChild(UNITSUM.render(MATH_SUM[id]));
   const qs = WEEKS.filter(w => w.unit.id === id);
   if (qs.length) {
     const s = H('div', 'section', '<h3>📝 Quizzes for this unit</h3>');
