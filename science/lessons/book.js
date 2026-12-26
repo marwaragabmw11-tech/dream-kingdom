@@ -22,9 +22,10 @@ body:not(.bookmode)>#bookView{display:none}
 .bookBtn{border:0;background:#ffd166;color:#1d2a3a;border-radius:99px;padding:4px 14px;font:800 15px "Baloo Bhaijaan 2","Baloo 2",sans-serif;cursor:pointer;min-height:40px}
 #bookGo{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#0f7f78;color:#fff;cursor:pointer;margin-top:14px}
 #bookGo small,#sumGo small{opacity:.9;font-size:13px}
+#storyGo{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#7b5cd6;color:#fff;cursor:pointer;margin-top:10px}#storyGo small{display:block;font-size:13px}
 #sumGo{width:100%;text-align:right;border:0;border-radius:16px;padding:12px 16px;font:700 18px 'Baloo Bhaijaan 2',sans-serif;background:#f2a900;color:#1d2a3a;cursor:pointer;margin-top:10px}#sumGo small{display:block}
 .les.sumchip{background:#fff1c9!important;border-color:#f2a900!important;color:#1d2a3a!important}
-#bookView .bl button[data-l$='-S'],#bookView .bl button[data-l$='-W']{background:#fff1c9;border-color:#f2a900;color:#1d2a3a}#bookView .bl button.cur[data-l$='-S'],#bookView .bl button.cur[data-l$='-W']{background:#f2a900}
+#bookView .bl button[data-l$='-S'],#bookView .bl button[data-l$='-W'],#bookView .bl button[data-l$='-T']{background:#fff1c9;border-color:#f2a900;color:#1d2a3a}#bookView .bl button.cur[data-l$='-S'],#bookView .bl button.cur[data-l$='-W'],#bookView .bl button.cur[data-l$='-T']{background:#f2a900}
 #bookView{--bk:light-dark(#0f7f78,#4fc4bb);--hl:light-dark(#fff3cf,#3b3218);max-width:860px;margin:0 auto;padding:12px max(3vw,12px) 60px}
 #bookView .ar{display:block;font-family:"Baloo Bhaijaan 2","Baloo 2",sans-serif}
 #bookView .bnav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
@@ -86,6 +87,15 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
 .bq .bo .right{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok)}
 .bq .bo .wrong{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:var(--bad)}
 .bq .fbk{padding:6px 12px 0;font-weight:700}
+.ssc{display:flex;align-items:center;gap:10px;margin:30px 0 4px}.ssc>i{flex:none;width:38px;height:38px;border-radius:50%;background:#f2a900;color:#1d2a3a;font:800 20px/38px var(--f);text-align:center}
+.ssc h3{margin:0;font-size:21px;font-weight:800;line-height:1.3;color:var(--bk)}.ssc h3 .ar{font-size:17px;color:var(--muted);font-weight:700}
+.ss{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.ss .who{flex:none;width:66px;text-align:center;font:700 11px/1.2 var(--f);color:var(--muted);overflow-wrap:anywhere}.ss .who i{display:block;font-style:normal;font-size:32px;line-height:1.15}
+.ss .ln{flex:1;width:auto;margin:0;background:var(--card);border:2px solid var(--line);border-radius:4px 18px 18px 18px}.ss.me .ln{border-color:#f2a900}
+.ss .ln.now{background:var(--hl)}
+.sch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.sch .ln{width:auto;margin:0;background:var(--hl);text-align:center;font-weight:800}.sch .ln .ar{text-align:center}.sch>span{font-size:20px;font-weight:800;color:var(--bk)}
+.stb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;direction:rtl}.stb button{border:0;border-radius:99px;background:#7b5cd6;color:#fff;font:700 16px "Baloo Bhaijaan 2",sans-serif;min-height:46px;padding:0 18px;cursor:pointer}.stb button.on{background:#f2a900;color:#1d2a3a}
+.stb p{flex-basis:100%;margin:0;text-align:right;font:600 16px/1.7 "Baloo Bhaijaan 2",sans-serif;color:var(--muted)}
+.cloze .ss .ln:not(.op) .e b{color:transparent;background:color-mix(in srgb,#7b5cd6 24%,var(--card));border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bend{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 @media(prefers-reduced-motion:reduce){body.hidear #bookView .ln .ar{transition:none}}`;
   document.head.appendChild(css);
@@ -102,6 +112,7 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
   const hush = () => { run++; try { syn && syn.cancel(); } catch (e) {} document.querySelectorAll('.ln.now').forEach(x => x.classList.remove('now')); const r = document.getElementById('bRead'); if (r) { r.classList.remove('on'); r.textContent = '🔊 اقرأ الدرس كله'; } };
 
   const ln = (en, ar, cls) => `<button type="button" class="ln ${cls || ''}" lang="en"><span class="e">${md(en)}</span>${ar ? `<span class="ar" lang="ar">${md(ar)}</span>` : ''}</button>`;
+  const WHO = { Grasshopper: '🦗', 'Pill bug': '🪲', Frog: '🐸', 'Fennec fox': '🦊', Jerboa: '🐭', Acacia: '🌳', Larva: '🐛', Butterfly: '🦋', Spider: '🕷️', Fofa: '🌱', Roots: '🥕', Stem: '🎋', Leaves: '🍃', Father: '👨', Wind: '💨', Sailor: '⛵', Band: '➰', Grandfather: '👴', Sand: '🏜️', Mud: '🟤', Farmer: '👨‍🌾', Leader: '👷' };
   const cell = c => Array.isArray(c) ? ln(c[0], c[1]) : md(c);
   const scenes = () => (window.CHAPTERS || []).flatMap(c => c.lessons);
   const pic = (id, i, en, ar) => { const l = scenes().find(x => x.id === id), s = l && l.scenes[i]; if (!s) return ''; let g = ''; try { g = s.svg(); } catch (e) { return ''; }
@@ -116,6 +127,10 @@ body.hidear #bookView .ln .ar{filter:blur(7px);transition:filter .2s}body.hidear
     bc: (e, a, alt) => `<div class="bbc">${ln(e, a)}${alt ? `<div class="balt"><span dir="rtl" lang="ar">إجابة مقبولة أيضًا:</span>${alt.map(x => ln(x[0], x[1])).join('')}</div>` : ''}</div>`,
     rs: (e, a, alt) => `<div class="brs">${ln(e, a)}${alt ? `<div class="balt"><span dir="rtl" lang="ar">إجابة مقبولة أيضًا:</span>${alt.map(x => ln(x[0], x[1])).join('')}</div>` : ''}</div>`,
     qw: w => `<div class="bwords">${w.map(x => ln(x[0], x[1])).join('')}</div>`,
+    ssc: (n, e, a, id, i) => `<div class="ssc"><i>${n}</i><h3>${md(e)}<span class="ar" dir="rtl" lang="ar">${md(a)}</span></h3></div>${pic(id, i)}`,
+    ss: (ic, who, e, a) => who ? `<div class="ss${ic ? ' me' : ''}"><span class="who"><i aria-hidden="true">${ic || WHO[who] || '💬'}</i>${esc(who)}</span>${ln(e, a)}</div>` : `<div class="ss">${ln(e, a)}</div>`,
+    sch: x => `<div class="sch">${x.map(y => ln(y[0], y[1])).join('<span aria-hidden="true">→</span>')}</div>`,
+    stb: () => `<div class="stb"><p>١) اسمعي القصة واقرئيها مرتين. ٢) اضغطي «أخفي الكلمات» وقولي الكلمة من ذاكرتك، ثم المسي الجملة لتتأكدي. ٣) أجيبي عن الأسئلة في الآخر بنفس الجمل.</p><button type="button" data-cloze>🙈 أخفي الكلمات المهمة</button></div>`,
     pic, note: a => `<div class="bnote">🐱 ${md(a)}</div>`,
     gr: (q, qa, an) => `<div class="bgr">${ln(q, qa)}<button type="button" class="show">فكّري ثم اضغطي: ${an.length > 1 ? 'إجابات مقبولة' : 'الإجابة'}</button><div class="ans" hidden>${an.map(x => ln(x[0], x[1])).join('')}</div></div>`
   };
@@ -158,6 +173,8 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
   }
   function click(ev) {
     const t = ev.target, b = t.closest('button'); if (!b) return;
+    if ('cloze' in b.dataset) { const y = document.getElementById('bBody'), on = y.classList.toggle('cloze'); y.querySelectorAll('.op').forEach(x => x.classList.remove('op')); b.classList.toggle('on', on); b.textContent = on ? '👁️ أظهري الكلمات' : '🙈 أخفي الكلمات المهمة'; return; }
+    if (b.classList.contains('ln') && b.closest('.cloze')) b.classList.add('op');
     if ('again' in b.dataset) { const l = all().find(x => x.id === S.at), z = document.getElementById('bQuiz'); if (window.INK) INK.fresh(z, true); z.innerHTML = quiz(l); return; }
     if (b.dataset.l) return draw(b.dataset.l, true);
     if (b.dataset.anim) { P.close(); location.hash = '#lesson-' + b.dataset.anim; return; }
@@ -180,7 +197,8 @@ ${l.q ? B.h('Check yourself', 'اختبري نفسك') + `<p class="bpg" id="bSt
     if (!sb) { sb = document.createElement('button'); sb.type = 'button'; sb.id = 'sumGo'; sb.dir = 'rtl'; sb.lang = 'ar'; const g = document.getElementById('bookGo'); if (g) g.after(sb); }
     if (c && c.lessons.some(x => x.id === c.n + '-S')) {
       sb.hidden = false; sb.innerHTML = `📝 ملخص Chapter ${c.n} (علّلي + النتيجة) <small>و🔤 كلمات الكويزات المترجمة</small>`; sb.onclick = () => P.open(c.n + '-S');
-      if (nav && !nav.querySelector('.sumchip')) [[c.n + '-S', '📝 Summary', 'ملخص الشابتر'], [c.n + '-W', '🔤 Quiz Words', 'كلمات الكويزات']].forEach(([id, t, a]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'les sumchip'; b.innerHTML = `<b>${t}</b><span dir="rtl">${a}</span><i></i>`; b.onclick = () => P.open(id); nav.appendChild(b); });
+      let ty = document.getElementById('storyGo'); if (!ty) { ty = document.createElement('button'); ty.type = 'button'; ty.id = 'storyGo'; ty.dir = 'rtl'; ty.lang = 'ar'; sb.before(ty); } ty.innerHTML = `📖 قصة Chapter ${c.n} مع مشمش <small>احفظي الكلمات وجمل الإجابات من القصة</small>`; ty.onclick = () => P.open(c.n + '-T');
+      if (nav && !nav.querySelector('.sumchip')) [[c.n + '-T', '📖 Story', 'قصة الوحدة'], [c.n + '-S', '📝 Summary', 'ملخص الشابتر'], [c.n + '-W', '🔤 Quiz Words', 'كلمات الكويزات']].forEach(([id, t, a]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'les sumchip'; b.innerHTML = `<b>${t}</b><span dir="rtl">${a}</span><i></i>`; b.onclick = () => P.open(id); nav.appendChild(b); });
     } else sb.hidden = true;
     const b = document.getElementById('bookGo'); if (!b) return; const m = all().find(x => x.id === l.id) || all().find(x => x.les === l.id); b.hidden = !m; if (m) { b.innerHTML = `◂ 📘 نفس الدرس من كتاب Pony <small>(إنجليزي وترجمة · ص ${m.p})</small>`; b.onclick = () => P.open(m.id); } };
   window.INK_KEY = () => document.body.classList.contains('bookmode') ? 'sci-book-' + S.at : location.pathname + location.hash;
